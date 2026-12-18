@@ -507,6 +507,7 @@ export default function Sidebar({
 
   useEffect(() => {
     const hasFiles = (event) => Array.from(event.dataTransfer?.types || []).includes('Files');
+    const hide = () => setBrowserDropActive(false);
     const onDragOver = (event) => {
       if (!hasFiles(event)) return;
       event.preventDefault();
@@ -519,16 +520,23 @@ export default function Sidebar({
     const onDrop = (event) => {
       if (!hasFiles(event) || uploadDialog || event.defaultPrevented) return;
       event.preventDefault();
-      setBrowserDropActive(false);
       handleDroppedUpload('', event.dataTransfer);
     };
+    // A drag can end without a dragleave reaching the window (a drop on a
+    // folder row or the editor, Escape, a drag that leaves through the
+    // title bar). Hide the overlay on any sign that the drag is over.
+    const hideEvents = ['drop', 'dragend', 'pointermove', 'pointerdown', 'keydown'];
     window.addEventListener('dragover', onDragOver);
     window.addEventListener('dragleave', onDragLeave);
     window.addEventListener('drop', onDrop);
+    window.addEventListener('blur', hide);
+    hideEvents.forEach((type) => window.addEventListener(type, hide, true));
     return () => {
       window.removeEventListener('dragover', onDragOver);
       window.removeEventListener('dragleave', onDragLeave);
       window.removeEventListener('drop', onDrop);
+      window.removeEventListener('blur', hide);
+      hideEvents.forEach((type) => window.removeEventListener(type, hide, true));
     };
   }, [handleDroppedUpload, uploadDialog]);
 
