@@ -1,3 +1,4 @@
+# TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 name: Desktop builds
 
 # Push a version tag (git tag v1.0.3 && git push origin v1.0.3) to build,
@@ -32,7 +33,7 @@ jobs:
             python3 .github/scripts/finalize_release.py --notes "$TAG" > notes.md
             # Take the id from the create call: a new draft can take a while
             # to appear in the release list.
-            id=$(gh api -X POST "repos/$GH_REPO/releases" -f tag_name="$TAG" -f name="TexOwl $TAG" \
+            id=$(gh api -X POST "repos/$GH_REPO/releases" -f tag_name="$TAG" -f name="TypeTeX $TAG" \
               -F draft=true -F body=@notes.md --jq .id)
           fi
           if [ -z "$id" ]; then
@@ -113,7 +114,7 @@ jobs:
             echo "::warning::No Apple signing secrets; the Mac build will not be signed or notarized."
             exit 0
           fi
-          kc="$RUNNER_TEMP/texowl-native.keychain-db"
+          kc="$RUNNER_TEMP/typetex-native.keychain-db"
           kcpw=$(openssl rand -hex 16)
           printf '%s' "$APPLE_CERTIFICATE" | tr -d ' \r\n' | base64 --decode > "$RUNNER_TEMP/cert.p12"
           old_keychains=$(security list-keychains -d user | tr -d '"')
@@ -179,7 +180,7 @@ jobs:
             exit 0
           fi
           endpoint="${ENDPOINT:-https://eus.codesigning.azure.net}"
-          printf '{"bundle":{"windows":{"signCommand":"trusted-signing-cli -e %s -a %s -c %s -d TexOwl %%1"}}}\n' \
+          printf '{"bundle":{"windows":{"signCommand":"trusted-signing-cli -e %s -a %s -c %s -d TypeTeX %%1"}}}\n' \
             "$endpoint" "$ACCOUNT" "$PROFILE" > src-tauri/release-signing-windows.json
           cat src-tauri/release-signing-windows.json
           echo "args=--config src-tauri/release-signing-windows.json" >> "$GITHUB_OUTPUT"
@@ -227,7 +228,7 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@v4
         with:
-          name: texowl-${{ matrix.target }}
+          name: typetex-${{ matrix.target }}
           path: |
             src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
             src-tauri/target/${{ matrix.target }}/release/bundle/appimage/*.AppImage

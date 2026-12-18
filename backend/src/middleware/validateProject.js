@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import fs from 'fs';
 import db from '../db/database.js';
 import { projectPath } from '../config/paths.js';
@@ -11,7 +12,7 @@ export function projectFolderExists(projectId) {
 }
 
 /**
- * The project is in TexOwl's list. Attaches it to req.project. For the few
+ * The project is in TypeTeX's list. Attaches it to req.project. For the few
  * actions that make sense without its folder (removing it from the list).
  */
 export function validateProjectRecord(req, res, next) {
@@ -28,7 +29,7 @@ export function validateProjectRecord(req, res, next) {
 }
 
 /**
- * The project is in TexOwl's list and its folder is on disk. Without the
+ * The project is in TypeTeX's list and its folder is on disk. Without the
  * folder nothing can be read, and a save would quietly create a new folder
  * holding that one file.
  */

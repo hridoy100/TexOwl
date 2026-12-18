@@ -1,15 +1,16 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * "Sign in with GitHub" for the desktop app (OAuth device flow).
  *
  * The user sees a short code, enters it at github.com/login/device, and
- * TexOwl receives a token it uses for private-repository imports and for
+ * TypeTeX receives a token it uses for private-repository imports and for
  * pushing projects to GitHub. The token never reaches the web page.
  *
  * Storage: the token is encrypted (AES-256-GCM) into DATA_DIR/github-account.json
  * with a key the desktop shell keeps in the OS keychain (Windows Credential
  * Manager, macOS Keychain, Secret Service on Linux) and passes in
- * TEXOWL_VAULT_KEY. Without that key (running from source), the sign-in is
- * kept in memory only and lasts until TexOwl restarts.
+ * TYPETEX_VAULT_KEY. Without that key (running from source), the sign-in is
+ * kept in memory only and lasts until TypeTeX restarts.
  */
 import fs from 'fs';
 import path from 'path';
@@ -19,20 +20,20 @@ import { GITHUB_CLIENT_ID } from '../../../shared/constants.js';
 
 // Read once, then remove it from the environment so compilers and Git,
 // which inherit process.env, never see it.
-const VAULT_HEX = process.env.TEXOWL_VAULT_KEY || '';
-delete process.env.TEXOWL_VAULT_KEY;
+const VAULT_HEX = process.env.TYPETEX_VAULT_KEY || '';
+delete process.env.TYPETEX_VAULT_KEY;
 const VAULT_KEY = /^[0-9a-f]{64}$/i.test(VAULT_HEX) ? Buffer.from(VAULT_HEX, 'hex') : null;
 
 // Read lazily: .env (dotenv) is loaded after the modules are imported.
-const clientId = () => process.env.TEXOWL_GITHUB_CLIENT_ID ?? GITHUB_CLIENT_ID ?? '';
+const clientId = () => process.env.TYPETEX_GITHUB_CLIENT_ID ?? GITHUB_CLIENT_ID ?? '';
 // "repo" is the only OAuth scope that can read private repositories; it is
 // also the one that allows creating a repository and pushing to it.
 const SCOPE = 'repo';
 const ACCOUNT_FILE = () => path.join(dataDir, 'github-account.json');
 const VERIFY_EVERY_MS = 10 * 60 * 1000;
-const UA = 'TexOwl';
+const UA = 'TypeTeX';
 // Tests point these at a fake GitHub on 127.0.0.1; nothing else is accepted.
-const TEST_BASE = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.TEXOWL_TEST_GITHUB || '') ? process.env.TEXOWL_TEST_GITHUB : null;
+const TEST_BASE = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.TYPETEX_TEST_GITHUB || '') ? process.env.TYPETEX_TEST_GITHUB : null;
 const WEB = TEST_BASE || 'https://github.com';
 const API = TEST_BASE ? `${TEST_BASE}/api` : 'https://api.github.com';
 
@@ -97,7 +98,7 @@ async function githubForm(url, body) {
       signal: AbortSignal.timeout(15000),
     });
   } catch {
-    throw fail(503, 'TexOwl could not reach github.com. Check your internet connection.');
+    throw fail(503, 'TypeTeX could not reach github.com. Check your internet connection.');
   }
   const json = await res.json().catch(() => ({}));
   if (!res.ok && !json.error) throw fail(502, `GitHub answered ${res.status}.`);
@@ -117,7 +118,7 @@ async function githubApi(pathname, token) {
       signal: AbortSignal.timeout(15000),
     });
   } catch {
-    throw fail(503, 'TexOwl could not reach GitHub. Check your internet connection.');
+    throw fail(503, 'TypeTeX could not reach GitHub. Check your internet connection.');
   }
   if (res.status === 401) throw fail(401, 'Your GitHub sign-in has expired or was revoked.', 'GITHUB_SIGNED_OUT');
   if (!res.ok) throw fail(502, `GitHub answered ${res.status}.`);
@@ -159,10 +160,10 @@ export async function getStatus({ verify = false } = {}) {
 
 /** Step 1: ask GitHub for a device code. */
 export async function startSignIn() {
-  if (!isConfigured()) throw fail(501, 'GitHub sign-in is not set up in this copy of TexOwl.', 'GITHUB_NOT_CONFIGURED');
+  if (!isConfigured()) throw fail(501, 'GitHub sign-in is not set up in this copy of TypeTeX.', 'GITHUB_NOT_CONFIGURED');
   const r = await githubForm(`${WEB}/login/device/code`, { client_id: clientId(), scope: SCOPE });
   if (r.error || !r.device_code) {
-    throw fail(502, r.error_description || 'GitHub did not start the sign-in. Is device flow enabled for the TexOwl OAuth app?');
+    throw fail(502, r.error_description || 'GitHub did not start the sign-in. Is device flow enabled for the TypeTeX OAuth app?');
   }
   for (const [key, flow] of pending) if (flow.expiresAt < Date.now()) pending.delete(key);
   const id = crypto.randomUUID();
@@ -276,7 +277,7 @@ export async function githubRequest(pathname, { method = 'GET', body } = {}) {
       signal: AbortSignal.timeout(20000),
     });
   } catch {
-    throw fail(503, 'TexOwl could not reach GitHub. Check your internet connection.');
+    throw fail(503, 'TypeTeX could not reach GitHub. Check your internet connection.');
   }
   if (res.status === 401) {
     disconnect();

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Cloud folder sync API.
  *
@@ -10,8 +11,8 @@
  *   POST /api/sync/projects/:id/resolve     { paths, action: 'import'|'keep' }
  *   POST /api/sync/projects/:id/open        show the folder in the file manager
  *
- * Writes touch folders outside TexOwl's data directory, so every non-GET
- * request must come from TexOwl's own page (guardWrites).
+ * Writes touch folders outside TypeTeX's data directory, so every non-GET
+ * request must come from TypeTeX's own page (guardWrites).
  */
 import express from 'express';
 import { guardWrites } from '../middleware/localAction.js';

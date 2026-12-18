@@ -1,16 +1,17 @@
 <!doctype html>
+<!-- TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TexOwl — LaTeX Editor</title>
-    <meta name="application-name" content="TexOwl" />
-    <meta name="description" content="TexOwl — the smarter TeX workspace." />
+    <title>TypeTeX — LaTeX Editor</title>
+    <meta name="application-name" content="TypeTeX" />
+    <meta name="description" content="TypeTeX — the smarter TeX workspace." />
     <script>
       // Apply the persisted theme before first paint (default: dark).
       try {
-        var s = JSON.parse(localStorage.getItem('texowl-settings'));
+        var s = JSON.parse(localStorage.getItem('typetex-settings'));
         if (s && s.state && s.state.theme === 'light') {
           document.documentElement.classList.add('light');
         }

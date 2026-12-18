@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Unit tests for project import (zip reading, file selection, detection).
  *   node --test test/import.test.js
@@ -9,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import archiver from 'archiver';
 
-process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'texowl-import-unit-'));
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'typetex-import-unit-'));
 const {
   readZipEntries, selectProjectFiles, detectMainFile, detectCompiler, parseGithubSource,
 } = await import('../src/services/projectImport.js');
@@ -50,7 +51,7 @@ test('a zip that lies about its sizes cannot inflate past them', async () => {
   assert.throws(() => entry.read());
 });
 
-test('selectProjectFiles strips one wrapper folder and skips what TexOwl does not accept', async () => {
+test('selectProjectFiles strips one wrapper folder and skips what TypeTeX does not accept', async () => {
   const zip = await makeZip({
     'repo-main/main.tex': doc(),
     'repo-main/refs.bib': '@book{a, title={T}}',

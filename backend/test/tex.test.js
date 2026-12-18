@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Unit tests for TeX setup helpers (no TeX installation needed).
  *   node --test test/tex.test.js
@@ -76,7 +77,7 @@ test('install plans: runnable on Windows with winget, manual elsewhere', () => {
       const plans = installPlans({ platform, packageManagers: pms });
       for (const plan of [plans.lite, plans.full]) {
         assert.ok(plan.steps.length > 0, `${platform} ${pms} ${plan.id}`);
-        assert.ok(plan.steps.every((s) => s.kind === 'manual'), 'admin installs are never run by TexOwl');
+        assert.ok(plan.steps.every((s) => s.kind === 'manual'), 'admin installs are never run by TypeTeX');
         assert.ok(plan.license?.url);
       }
     }

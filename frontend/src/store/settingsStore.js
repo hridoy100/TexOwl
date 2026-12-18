@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -18,7 +19,7 @@ export const useSettingsStore = create(
       setMissingPackages: (missingPackages) => set({ missingPackages }),
     }),
     {
-      name: 'texowl-settings', // localStorage unique key
+      name: 'typetex-settings', // localStorage unique key
     }
   )
 );

@@ -1,7 +1,8 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Find the folders that cloud storage desktop apps keep in sync.
- * TexOwl syncs into one of these; the provider's own app does the upload,
- * so TexOwl needs no account, password or API access.
+ * TypeTeX syncs into one of these; the provider's own app does the upload,
+ * so TypeTeX needs no account, password or API access.
  */
 import fs from 'fs';
 import os from 'os';
@@ -17,7 +18,7 @@ function readJson(file) {
 
 /**
  * @returns {{id, name, path, suggested}[]} existing folders only;
- *   `suggested` is where TexOwl would keep projects (path/TexOwl)
+ *   `suggested` is where TypeTeX would keep projects (path/TypeTeX)
  */
 export function detectCloudFolders({ platform = process.platform, env = process.env, home = os.homedir() } = {}) {
   const found = [];
@@ -25,7 +26,7 @@ export function detectCloudFolders({ platform = process.platform, env = process.
     if (!isDir(dir)) return;
     const resolved = path.resolve(dir);
     if (found.some((f) => f.path.toLowerCase() === resolved.toLowerCase())) return;
-    found.push({ id, name, path: resolved, suggested: path.join(resolved, 'TexOwl') });
+    found.push({ id, name, path: resolved, suggested: path.join(resolved, 'TypeTeX') });
   };
 
   // OneDrive (personal and work/school)

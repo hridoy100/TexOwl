@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import Database from 'better-sqlite3';
 import path from 'path';
 import fs from 'fs';
@@ -27,7 +28,7 @@ try {
   if (!cols.includes('user_id')) {
     db.exec('ALTER TABLE projects ADD COLUMN user_id TEXT REFERENCES users(id)');
   }
-  // Folder chosen by the user for the project's files (NULL: TexOwl's own
+  // Folder chosen by the user for the project's files (NULL: TypeTeX's own
   // projects folder).
   if (!cols.includes('location')) {
     db.exec('ALTER TABLE projects ADD COLUMN location TEXT');

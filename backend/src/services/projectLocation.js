@@ -1,9 +1,10 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Projects saved in a folder the user chose.
  *
  * The user picks a parent folder (for example D:\Papers or a Dropbox
- * folder); TexOwl creates a new sub-folder named after the project there
- * and keeps the project's files in it, edited in place. TexOwl's own data
+ * folder); TypeTeX creates a new sub-folder named after the project there
+ * and keeps the project's files in it, edited in place. TypeTeX's own data
  * (history, build files) stays in the data directory.
  */
 import fs from 'fs';
@@ -28,7 +29,7 @@ export function validateParentFolder(input) {
   try { stat = fs.statSync(parent); } catch { throw fail(400, `The folder ${parent} does not exist.`); }
   if (!stat.isDirectory()) throw fail(400, `${parent} is not a folder.`);
   if (inside(parent, dataDir)) {
-    throw fail(400, 'Choose a folder outside TexOwl\'s own data folder.');
+    throw fail(400, 'Choose a folder outside TypeTeX\'s own data folder.');
   }
   return parent;
 }
@@ -48,7 +49,7 @@ export function createProjectFolder(parentInput, projectName) {
     } catch (error) {
       if (error.code === 'EEXIST') continue;
       if (error.code === 'EACCES' || error.code === 'EPERM') {
-        throw fail(400, `TexOwl may not write in ${parent}. Choose another folder.`);
+        throw fail(400, `TypeTeX may not write in ${parent}. Choose another folder.`);
       }
       throw error;
     }

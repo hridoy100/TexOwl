@@ -1,10 +1,11 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { visibleLogEntries } from './logEntries.js';
 
 // The log's height is the user's to choose, like the width of the editor and
 // the PDF: drag its top edge, or use the arrow keys on it. Kept across
 // sessions; double-click goes back to the default.
-const HEIGHT_KEY = 'texowl-log-height';
+const HEIGHT_KEY = 'typetex-log-height';
 const DEFAULT_HEIGHT = 128;
 const MIN_HEIGHT = 64;
 const KEY_STEP = 24;

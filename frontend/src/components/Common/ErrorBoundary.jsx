@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React from 'react';
 
 /**
@@ -16,7 +17,7 @@ export default class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('[TexOwl] A page could not be shown:', error, info?.componentStack);
+    console.error('[TypeTeX] A page could not be shown:', error, info?.componentStack);
   }
 
   render() {
@@ -26,7 +27,7 @@ export default class ErrorBoundary extends React.Component {
         <div className="max-w-md text-center space-y-4">
           <h1 className="text-lg font-semibold text-ink">This page could not be shown</h1>
           <p className="text-sm text-muted">
-            Something went wrong while TexOwl was drawing this page. Your files are safe.
+            Something went wrong while TypeTeX was drawing this page. Your files are safe.
             Reload the page, or go back to your projects.
           </p>
           <div className="flex items-center justify-center gap-3">

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import api from '../../services/api.js';
@@ -51,7 +52,7 @@ export default function ProjectSettingsModal({ projectId, project, onClose, onSa
     } catch (err) {
       await dialog.alert({
         title: 'Settings not saved',
-        message: err.response?.data?.message || 'TexOwl could not save these project settings.',
+        message: err.response?.data?.message || 'TypeTeX could not save these project settings.',
         tone: 'danger',
       });
     } finally {

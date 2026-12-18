@@ -1,4 +1,5 @@
-# Contributing to TexOwl
+<!-- TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md. -->
+# Contributing to TypeTeX
 
 Thanks for helping. Bug reports, ideas and pull requests are welcome.
 
@@ -19,10 +20,10 @@ Please don't attach documents you can't share; a small example that shows the pr
 
 ## Licence of contributions
 
-TexOwl is released under the GNU AGPL v3 with the additional terms in [NOTICE](NOTICE).
+TypeTeX is released under the GNU AGPL v3 with the additional terms in [NOTICE](NOTICE).
 
 By opening a pull request you confirm that:
 - the contribution is your own work, or you have the right to submit it; and
-- you license it under the GNU AGPL v3 **and** grant Ripon Chandra Malo and Matily a perpetual, worldwide, royalty-free right to use, change and relicense your contribution, including under other licences.
+- you license it under the GNU AGPL v3 (AGPL-3.0-only) with the additional terms in NOTICE, the same licence as the rest of TypeTeX.
 
 You keep the copyright in your contribution. If you can't agree to this, please say so in the pull request before it is merged.

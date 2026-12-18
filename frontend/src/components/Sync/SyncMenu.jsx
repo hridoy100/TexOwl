@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -73,7 +74,7 @@ export default function SyncMenu({ projectId }) {
 
   const resolve = async (paths, action) => {
     const result = await act(`${action}:${paths.join('|')}`, () => resolveSyncChanges(projectId, paths, action));
-    if (result && action === 'import') window.dispatchEvent(new CustomEvent('texowl:project-files-changed'));
+    if (result && action === 'import') window.dispatchEvent(new CustomEvent('typetex:project-files-changed'));
     if (result?.skipped?.length) setError(`Not imported: ${result.skipped.map((s) => `${s.path} (${s.reason})`).join('; ')}`);
   };
 
@@ -93,7 +94,7 @@ export default function SyncMenu({ projectId }) {
     paused: 'Cloud sync is off for this project',
     syncing: 'Syncing…',
     error: `Sync problem: ${status?.error}`,
-    pending: `${pending.length} change${pending.length === 1 ? '' : 's'} made outside TexOwl`,
+    pending: `${pending.length} change${pending.length === 1 ? '' : 's'} made outside TypeTeX`,
     ok: `Synced to ${providerLabel(status?.provider)} ${timeAgo(status?.lastSyncedAt)}`,
   };
 
@@ -159,7 +160,7 @@ export default function SyncMenu({ projectId }) {
               {pending.length > 0 && (
                 <div className="rounded-lg border border-warn/40 bg-warn/5">
                   <p className="px-3 pt-2.5 text-xs font-semibold text-ink">
-                    {pending.length} change{pending.length === 1 ? '' : 's'} made outside TexOwl
+                    {pending.length} change{pending.length === 1 ? '' : 's'} made outside TypeTeX
                   </p>
                   <ul className="max-h-48 overflow-y-auto px-3 py-2 space-y-1.5">
                     {pending.map((p) => (
@@ -171,7 +172,7 @@ export default function SyncMenu({ projectId }) {
                         <button onClick={() => resolve([p.path], 'import')} disabled={Boolean(busy)} title="Use the folder version" className="text-muted hover:text-accent disabled:opacity-40">
                           <ArrowDownToLine size={13} />
                         </button>
-                        <button onClick={() => resolve([p.path], 'keep')} disabled={Boolean(busy)} title="Keep the TexOwl version" className="text-muted hover:text-ink disabled:opacity-40">
+                        <button onClick={() => resolve([p.path], 'keep')} disabled={Boolean(busy)} title="Keep the TypeTeX version" className="text-muted hover:text-ink disabled:opacity-40">
                           <Undo2 size={13} />
                         </button>
                       </li>
@@ -190,7 +191,7 @@ export default function SyncMenu({ projectId }) {
                       disabled={Boolean(busy)}
                       className="flex-1 rounded-md border border-line py-1.5 text-xs font-semibold text-ink hover:bg-sel disabled:opacity-50"
                     >
-                      Keep TexOwl versions
+                      Keep TypeTeX versions
                     </button>
                   </div>
                   <p className="px-3 pb-2.5 text-[11px] text-muted">

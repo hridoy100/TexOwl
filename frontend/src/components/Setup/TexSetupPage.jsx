@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -48,7 +49,7 @@ function StatusCard({ report, onRecheck, checking, onStart }) {
     ? `${report.dist.name} ${report.dist.version || ''} · a test document compiled in ${(report.smokeTest.durationMs / 1000).toFixed(1)} s`
     : report.status === 'almost'
       ? `${report.dist.name} ${report.dist.version || ''} is installed, but ${errors} ${errors === 1 ? 'thing needs' : 'things need'} fixing before documents compile.`
-      : 'TexOwl needs a TeX distribution to turn your source into a PDF. Choose a package below and TexOwl will help you install it.';
+      : 'TypeTeX needs a TeX distribution to turn your source into a PDF. Choose a package below and TypeTeX will help you install it.';
   return (
     <section className={`rounded-2xl border ${s.ring} p-6`}>
       <div className="flex items-start gap-4">
@@ -235,7 +236,7 @@ function PlanChooser({ report, onJob, defaultPlan = 'lite', heading, choices = [
 
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-muted mb-3">
-          {runnable ? 'TexOwl will run these steps' : 'Steps'}
+          {runnable ? 'TypeTeX will run these steps' : 'Steps'}
         </p>
         <ol className="space-y-3">{plan.steps.map((s, i) => <PlanStep key={i} step={s} index={i} />)}</ol>
         {plan.notes?.map((n) => <p key={n} className="text-xs text-muted mt-3">{n}</p>)}
@@ -246,8 +247,8 @@ function PlanChooser({ report, onJob, defaultPlan = 'lite', heading, choices = [
         <span>
           Everything comes from official {plan.license.name} sources{plan.steps.some((st) => /^(winget|brew|sudo apt|sudo dnf|sudo pacman)/.test(st.display)) ? ", through your system's package manager" : ''}.
           {runnable
-            ? ' TexOwl runs only the commands shown above, without administrator rights.'
-            : ' These steps need your password, so you run them in your own terminal. TexOwl never sees your password.'}
+            ? ' TypeTeX runs only the commands shown above, without administrator rights.'
+            : ' These steps need your password, so you run them in your own terminal. TypeTeX never sees your password.'}
         </span>
       </div>
 
@@ -303,8 +304,8 @@ function Preferences({ report, onJob }) {
         <h3 className="text-base font-bold text-ink">When a document needs a package you don't have</h3>
         <p className="text-xs text-muted mt-1">
           {report.dist?.kind === 'miktex'
-            ? 'MiKTeX downloads most packages during the compile by itself. TexOwl steps in when that fails, for example when you were offline.'
-            : 'TexOwl finds the package that contains the missing file and installs it.'}
+            ? 'MiKTeX downloads most packages during the compile by itself. TypeTeX steps in when that fails, for example when you were offline.'
+            : 'TypeTeX finds the package that contains the missing file and installs it.'}
         </p>
         <div className="inline-flex mt-3 rounded-lg border border-line p-0.5 bg-well">
           {options.map((o) => (
@@ -347,9 +348,9 @@ export default function TexSetupPage() {
     try {
       const r = await fetchTexStatus({ refresh });
       setReport(r);
-      try { sessionStorage.setItem('texowl-doctor', JSON.stringify(r)); } catch { /* ignore */ }
+      try { sessionStorage.setItem('typetex-doctor', JSON.stringify(r)); } catch { /* ignore */ }
     } catch (err) {
-      setLoadError(errorMessage(err, 'Could not reach the TexOwl backend.'));
+      setLoadError(errorMessage(err, 'Could not reach the TypeTeX backend.'));
     } finally {
       setChecking(false);
     }
@@ -367,7 +368,7 @@ export default function TexSetupPage() {
             <Loader2 size={24} className="animate-spin text-accent" />
             <div>
               <p className="font-semibold">Checking your computer…</p>
-              <p className="text-sm text-muted">TexOwl looks for a TeX installation and compiles a short test document. This takes a few seconds.</p>
+              <p className="text-sm text-muted">TypeTeX looks for a TeX installation and compiles a short test document. This takes a few seconds.</p>
             </div>
           </div>
         )}

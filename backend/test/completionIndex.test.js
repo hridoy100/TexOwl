@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { scanCompletionIndex } from '../src/services/completionIndex.js';
 
 test('indexes project symbols and completable file paths without returning source', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'texowl-completions-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'typetex-completions-'));
   try {
     fs.mkdirSync(path.join(root, 'chapters'));
     fs.mkdirSync(path.join(root, 'figures'));

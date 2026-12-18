@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import SplitPane from './SplitPane.jsx';
@@ -70,7 +71,7 @@ export default function EditorView() {
   // The open file could not be read: { path, message, unreadable }.
   const [fileLoadError, setFileLoadError] = useState(null);
   const [workspaceMode, setWorkspaceMode] = useState(() => {
-    const saved = localStorage.getItem('texowl-workspace-layout');
+    const saved = localStorage.getItem('typetex-workspace-layout');
     return ['split', 'source', 'pdf'].includes(saved) ? saved : 'split';
   });
   const [focusMode, setFocusMode] = useState(false);
@@ -144,7 +145,7 @@ export default function EditorView() {
     const failed = (status, message) => ({
       type: 'failed',
       status,
-      message: message || 'TexOwl could not reach its local server.',
+      message: message || 'TypeTeX could not reach its local server.',
     });
     // The server's answer to a save over HTTP, as the tracker expects it.
     const outcomeOf = (status, data) => {
@@ -175,7 +176,7 @@ export default function EditorView() {
             res = await fetch(`${api.defaults.baseURL}${url}`, {
               method: 'PUT',
               keepalive: true,
-              headers: { 'Content-Type': 'application/json', 'X-TexOwl': '1' },
+              headers: { 'Content-Type': 'application/json', 'X-TypeTeX': '1' },
               body: text,
             });
           } catch { /* refused by the browser: sent the normal way below */ }
@@ -213,7 +214,7 @@ export default function EditorView() {
       } catch (error) {
         // No such file (or a folder has its name now).
         if (error.response && [400, 404].includes(error.response.status)) return { found: false };
-        // There, but no longer text TexOwl can read.
+        // There, but no longer text TypeTeX can read.
         if (error.response?.status === 415) {
           return { found: true, unreadable: true, message: error.response.data?.message };
         }
@@ -255,7 +256,7 @@ export default function EditorView() {
         // No main document (it was deleted): open nothing rather than a
         // made-up main.tex that does not exist.
         const main = proj.main_file || null;
-        // A file opened from the computer ("Open with TexOwl") comes in the navigation state.
+        // A file opened from the computer ("Open with TypeTeX") comes in the navigation state.
         const wanted = typeof location.state?.file === 'string' ? location.state.file : null;
         setActiveFile(wanted || main);
         setOpenTabs([...new Set([main, wanted].filter(Boolean))]);
@@ -269,7 +270,7 @@ export default function EditorView() {
         if (error.response?.status === 404) trackerRef.current?.abandon();
         setProjectLoadError(error.response?.status === 404
           ? 'This project does not exist. It may have been deleted, or the link is out of date.'
-          : (error.response?.data?.message || 'TexOwl could not open this project. Check that TexOwl is running, then try again.'));
+          : (error.response?.data?.message || 'TypeTeX could not open this project. Check that TypeTeX is running, then try again.'));
       });
     return () => { current = false; };
   }, [id]);
@@ -443,7 +444,7 @@ export default function EditorView() {
       // are kept and retried). Reconnect, or autosave would die silently.
       ws.onclose = () => {
         for (const seq of [...replies.keys()]) {
-          answer(seq, { type: 'failed', message: 'TexOwl lost the connection to its local server.' });
+          answer(seq, { type: 'failed', message: 'TypeTeX lost the connection to its local server.' });
         }
         if (!disposed) retryTimer = setTimeout(connect, 2000);
       };
@@ -458,13 +459,13 @@ export default function EditorView() {
         message: `${count.toLocaleString()} ${count === 1 ? 'word' : 'words'} in the active file. Commands, comments and maths are not counted.`,
       });
     };
-    window.addEventListener('texowl:request-word-count', handleWordCountReq);
+    window.addEventListener('typetex:request-word-count', handleWordCountReq);
 
     return () => {
       disposed = true;
       clearTimeout(retryTimer);
       socketRef.current?.ws.close(); // legal in any readyState, incl. CONNECTING
-      window.removeEventListener('texowl:request-word-count', handleWordCountReq);
+      window.removeEventListener('typetex:request-word-count', handleWordCountReq);
     };
   }, [dialog, id]);
 
@@ -540,12 +541,12 @@ export default function EditorView() {
           setContent('');
           setFileLoadError({
             path: requested,
-            // The file is there but is not text TexOwl can show (not UTF-8).
+            // The file is there but is not text TypeTeX can show (not UTF-8).
             unreadable: err.response?.status === 415,
             message: err.response?.data?.message
               || (err.response?.status === 404
                 ? 'This file is no longer in the project.'
-                : 'TexOwl could not read this file from its local server.'),
+                : 'TypeTeX could not read this file from its local server.'),
           });
           setLoadKey((key) => key + 1);
         })
@@ -562,8 +563,8 @@ export default function EditorView() {
   // update (src-tauri/src/main.rs), then waits briefly.
   useEffect(() => {
     // Also used by the app menu before the project is copied or downloaded.
-    window.texowlBeforeUpdate = () => flushBeforeFileChange();
-    return () => { delete window.texowlBeforeUpdate; };
+    window.typetexBeforeUpdate = () => flushBeforeFileChange();
+    return () => { delete window.typetexBeforeUpdate; };
   });
 
   // Reloading or closing the window. Both events usually fire, and after
@@ -599,12 +600,12 @@ export default function EditorView() {
     const name = path.split('/').pop();
     return dialog.alert(status === 413 ? {
       title: `${name} is too large to save`,
-      message: `${message || 'This file is larger than TexOwl can save.'} Changes to this file are not saved. `
+      message: `${message || 'This file is larger than TypeTeX can save.'} Changes to this file are not saved. `
         + 'Make it smaller (for example, split it into files joined with \\input), or edit it in another program.',
       tone: 'danger',
     } : {
       title: `${name} cannot be saved`,
-      message: `${message || 'TexOwl cannot save this file.'} Changes to this file are not saved.`,
+      message: `${message || 'TypeTeX cannot save this file.'} Changes to this file are not saved.`,
       tone: 'danger',
     });
   };
@@ -619,7 +620,7 @@ export default function EditorView() {
       // the one way out that needs nothing from the file or the server.
       const copy = await dialog.confirm({
         title: `Unsaved edit of ${path} cannot be saved`,
-        message: `TexOwl kept an edit of this file that was never saved, and it cannot be saved to the file now. ${message || ''} `
+        message: `TypeTeX kept an edit of this file that was never saved, and it cannot be saved to the file now. ${message || ''} `
           + 'Copy your edit to the clipboard to keep it (paste it into a new file), or discard it.',
         confirmLabel: 'Copy my edit',
         cancelLabel: 'Discard my edit',
@@ -631,7 +632,7 @@ export default function EditorView() {
           await navigator.clipboard.writeText(tracker.pendingText(path) ?? '');
         } catch {
           // Still kept: the question comes again.
-          await dialog.alert({ title: 'Could not copy', message: 'TexOwl could not put your edit on the clipboard. It is still kept.', tone: 'danger' });
+          await dialog.alert({ title: 'Could not copy', message: 'TypeTeX could not put your edit on the clipboard. It is still kept.', tone: 'danger' });
           return;
         }
       }
@@ -647,8 +648,8 @@ export default function EditorView() {
       const useMine = await dialog.confirm({
         title: deleted ? `${path} was deleted` : `Unsaved edit of ${path}`,
         message: deleted
-          ? 'TexOwl kept an edit of this file that was never saved, and the file has been deleted or renamed since. Save your edit as this file again, or discard it.'
-          : 'TexOwl kept an edit of this file that was never saved, and the file has changed since. Use your edit to save it over the file as it is now (that version stays in History), or keep the file as it is and discard your edit.',
+          ? 'TypeTeX kept an edit of this file that was never saved, and the file has been deleted or renamed since. Save your edit as this file again, or discard it.'
+          : 'TypeTeX kept an edit of this file that was never saved, and the file has changed since. Use your edit to save it over the file as it is now (that version stays in History), or keep the file as it is and discard your edit.',
         confirmLabel: deleted ? 'Save my edit' : 'Use my edit',
         cancelLabel: deleted ? 'Discard my edit' : 'Keep the file as it is',
         tone: 'warning',
@@ -684,12 +685,12 @@ export default function EditorView() {
     const outcome = await tracker.resolveConflict(path, 'mine');
     if (trackerRef.current !== tracker) return;
     if (outcome?.type === 'saved') {
-      // The file is back in the tree; whatever else changed outside TexOwl
+      // The file is back in the tree; whatever else changed outside TypeTeX
       // (a renamed file is a deleted one plus a new one) shows up as well.
       if (deleted) setTreeVersion((version) => version + 1);
     } else if (outcome?.type === 'failed' && !outcome.refused) {
       // Kept and retried until it lands.
-      await dialog.alert({ title: 'Document not saved', message: outcome.message || 'TexOwl could not save the file.', tone: 'danger' });
+      await dialog.alert({ title: 'Document not saved', message: outcome.message || 'TypeTeX could not save the file.', tone: 'danger' });
     }
   };
 
@@ -871,40 +872,40 @@ export default function EditorView() {
         if (!dialogOpen) saveShortcutRef.current?.();
       }
     };
-    window.addEventListener('texowl:toggle-sidebar', toggleSidebar);
-    window.addEventListener('texowl:search-editor', searchEditor);
-    window.addEventListener('texowl:project-settings', openProjectSettings);
+    window.addEventListener('typetex:toggle-sidebar', toggleSidebar);
+    window.addEventListener('typetex:search-editor', searchEditor);
+    window.addEventListener('typetex:project-settings', openProjectSettings);
     window.addEventListener(GITHUB_PUSH_EVENT, openGithubPush);
-    window.addEventListener('texowl:compile', compileFromMenu);
-    // Files changed on disk by TexOwl itself (cloud sync import): reload them
+    window.addEventListener('typetex:compile', compileFromMenu);
+    // Files changed on disk by TypeTeX itself (cloud sync import): reload them
     const filesChanged = () => {
       trackerRef.current?.dropWaiting(); // typed on top of files that were just replaced
       setProjectContentVersion((version) => version + 1);
       setTreeVersion((version) => version + 1);
     };
-    window.addEventListener('texowl:project-files-changed', filesChanged);
+    window.addEventListener('typetex:project-files-changed', filesChanged);
     window.addEventListener('keydown', compileShortcut);
     return () => {
-      window.removeEventListener('texowl:toggle-sidebar', toggleSidebar);
-      window.removeEventListener('texowl:search-editor', searchEditor);
-      window.removeEventListener('texowl:project-settings', openProjectSettings);
+      window.removeEventListener('typetex:toggle-sidebar', toggleSidebar);
+      window.removeEventListener('typetex:search-editor', searchEditor);
+      window.removeEventListener('typetex:project-settings', openProjectSettings);
       window.removeEventListener(GITHUB_PUSH_EVENT, openGithubPush);
-      window.removeEventListener('texowl:compile', compileFromMenu);
-      window.removeEventListener('texowl:project-files-changed', filesChanged);
+      window.removeEventListener('typetex:compile', compileFromMenu);
+      window.removeEventListener('typetex:project-files-changed', filesChanged);
       window.removeEventListener('keydown', compileShortcut);
     };
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('texowl-workspace-layout', workspaceMode);
+    localStorage.setItem('typetex-workspace-layout', workspaceMode);
   }, [workspaceMode]);
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent('texowl:focus-mode-change', { detail: { active: focusMode } }));
+    window.dispatchEvent(new CustomEvent('typetex:focus-mode-change', { detail: { active: focusMode } }));
   }, [focusMode]);
 
   useEffect(() => () => {
-    window.dispatchEvent(new CustomEvent('texowl:focus-mode-change', { detail: { active: false } }));
+    window.dispatchEvent(new CustomEvent('typetex:focus-mode-change', { detail: { active: false } }));
   }, []);
 
   useEffect(() => {
@@ -934,7 +935,7 @@ export default function EditorView() {
       // Kept and retried until it lands.
       await dialog.alert({
         title: 'Document not saved',
-        message: outcome.message || 'TexOwl could not save the active document.',
+        message: outcome.message || 'TypeTeX could not save the active document.',
         tone: 'danger',
       });
     } else if ((outcome.refused || outcome.state === 'refused') && refusalsToldRef.current === told) {

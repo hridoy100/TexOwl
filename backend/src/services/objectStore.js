@@ -1,8 +1,9 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import fs from 'fs';
 import path from 'path';
 import { objectStoreDir } from '../config/paths.js';
 
-const DRIVER = (process.env.TEXOWL_OBJECT_STORE || 'filesystem').toLowerCase();
+const DRIVER = (process.env.TYPETEX_OBJECT_STORE || 'filesystem').toLowerCase();
 
 function safeObjectPath(key) {
   if (typeof key !== 'string' || !key || key.includes('\\') || key.startsWith('/')) {
@@ -115,7 +116,7 @@ export function getObjectStore() {
   if (!store) {
     if (DRIVER === 'r2') store = new R2ObjectStore();
     else if (DRIVER === 'filesystem') store = new FilesystemObjectStore();
-    else throw new Error(`Unsupported TEXOWL_OBJECT_STORE driver: ${DRIVER}`);
+    else throw new Error(`Unsupported TYPETEX_OBJECT_STORE driver: ${DRIVER}`);
   }
   return store;
 }

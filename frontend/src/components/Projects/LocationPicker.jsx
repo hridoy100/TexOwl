@@ -1,8 +1,9 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useState } from 'react';
 import { FolderOpen, HardDrive } from 'lucide-react';
 import { isDesktop, pickFolder } from '../../services/desktop.js';
 
-const LAST_FOLDER_KEY = 'texowl-last-project-folder';
+const LAST_FOLDER_KEY = 'typetex-last-project-folder';
 
 /** Same idea as the server's folder naming: a name valid on every system. */
 const folderName = (name) => String(name || '')
@@ -17,11 +18,11 @@ export function rememberedFolder() {
 }
 
 /**
- * Where a new project is saved: TexOwl's own projects folder (default), or a
+ * Where a new project is saved: TypeTeX's own projects folder (default), or a
  * folder the user picks. The project gets its own sub-folder there, named
  * after it, and its files stay in that folder.
  *
- * value: null for TexOwl's folder, or the chosen parent folder.
+ * value: null for TypeTeX's folder, or the chosen parent folder.
  */
 export default function LocationPicker({ value, onChange, projectName }) {
   const desktop = isDesktop();
@@ -50,7 +51,7 @@ export default function LocationPicker({ value, onChange, projectName }) {
         <button type="button" onClick={() => onChange(null)} className={option(!custom)}>
           <HardDrive size={18} className={`mt-0.5 flex-shrink-0 ${!custom ? 'text-accent' : 'text-muted'}`} />
           <span>
-            <span className="block text-sm font-bold text-ink">TexOwl projects</span>
+            <span className="block text-sm font-bold text-ink">TypeTeX projects</span>
             <span className="mt-0.5 block text-xs text-muted">Saved automatically. Cloud sync can keep a copy in your Dropbox or OneDrive.</span>
           </span>
         </button>

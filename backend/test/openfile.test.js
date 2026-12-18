@@ -1,5 +1,6 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * "Open with TexOwl": opening a .tex file from the computer.
+ * "Open with TypeTeX": opening a .tex file from the computer.
  */
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,7 +32,7 @@ async function start() {
   return async (url, { method = 'GET', body, local = true } = {}) => {
     const resp = await fetch(`${base}${url}`, {
       method,
-      headers: { 'Content-Type': 'application/json', ...(local ? { 'X-TexOwl': '1' } : {}) },
+      headers: { 'Content-Type': 'application/json', ...(local ? { 'X-TypeTeX': '1' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
     const text = await resp.text();

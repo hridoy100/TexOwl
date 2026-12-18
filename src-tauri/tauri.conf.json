@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TexOwl",
+  "productName": "TypeTeX",
   "version": "1.0.3",
-  "identifier": "org.matily.texowl",
+  "identifier": "io.github.hridoy100.typetex",
   "build": {
     "frontendDist": "splash"
   },
@@ -16,14 +16,14 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "publisher": "Matily",
-    "homepage": "https://github.com/MatilyLabs/TexOwl",
-    "copyright": "Copyright © 2026 Ripon Chandra Malo and Matily. GNU AGPL v3.",
+    "publisher": "TypeTeX",
+    "homepage": "https://github.com/hridoy100/TexOwl",
+    "copyright": "Copyright © 2026 the TypeTeX contributors. Based on TexOwl, copyright © 2026 Ripon Chandra Malo and Matily. GNU AGPL v3.",
     "license": "AGPL-3.0-only",
     "licenseFile": "../build/desktop/installer-terms.txt",
     "category": "Productivity",
     "shortDescription": "Free, offline LaTeX editor",
-    "longDescription": "TexOwl is a free, offline LaTeX editor and Overleaf alternative. Write LaTeX with a live PDF preview and compile on your own computer with MiKTeX, TeX Live or MacTeX.",
+    "longDescription": "TypeTeX is a free, offline LaTeX editor and Overleaf alternative. Write LaTeX with a live PDF preview and compile on your own computer with MiKTeX, TeX Live or MacTeX.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -32,7 +32,7 @@
       "icons/icon.ico"
     ],
     "externalBin": [
-      "binaries/texowl-node"
+      "binaries/typetex-node"
     ],
     "resources": {
       "../build/desktop/app/": "app/"
@@ -64,7 +64,7 @@
         "installerIcon": "icons/icon.ico",
         "headerImage": "installer/header.bmp",
         "sidebarImage": "installer/sidebar.bmp",
-        "startMenuFolder": "TexOwl"
+        "startMenuFolder": "TypeTeX"
       }
     },
     "fileAssociations": [

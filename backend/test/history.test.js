@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 
 const testDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data-history-test');
 process.env.DATA_DIR = testDir;
-process.env.TEXOWL_OBJECT_STORE = 'filesystem';
-process.env.TEXOWL_HISTORY_IDLE_MS = '5000';
-process.env.TEXOWL_BACKUP_DELAY_MS = '5000';
+process.env.TYPETEX_OBJECT_STORE = 'filesystem';
+process.env.TYPETEX_HISTORY_IDLE_MS = '5000';
+process.env.TYPETEX_BACKUP_DELAY_MS = '5000';
 
 const projectId = 'history-test-project';
 let history;
@@ -85,7 +86,7 @@ test('restoring a version that held a folder as a repository link keeps the fold
   fs.writeFileSync(path.join(dir, 'figs', 'a.tex'), 'Figure\n');
   await history.ensureProjectHistory(id);
 
-  // A version as older TexOwl made it: "figs", a Git repository of its own,
+  // A version as older TypeTeX made it: "figs", a Git repository of its own,
   // recorded as one link to a commit instead of its files.
   const scratch = {
     ...process.env,

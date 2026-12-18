@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Copy, Download, Loader2, Package, X, XCircle } from 'lucide-react';
@@ -86,7 +87,7 @@ export default function MissingPackagesCard({ missingFiles, onRecompile }) {
           {job && (
             <div className="space-y-2">
               <p className="text-xs inline-flex items-center gap-1.5">
-                {job.status === 'running' && <><Loader2 size={12} className="animate-spin text-accent" /> Installing… TexOwl recompiles when it finishes.</>}
+                {job.status === 'running' && <><Loader2 size={12} className="animate-spin text-accent" /> Installing… TypeTeX recompiles when it finishes.</>}
                 {job.status === 'succeeded' && <><CheckCircle2 size={12} className="text-good" /> Installed. Recompiling…</>}
                 {['failed', 'cancelled'].includes(job.status) && <><XCircle size={12} className="text-danger" /> {job.failure?.message || 'The install did not finish.'}</>}
               </p>
@@ -113,7 +114,7 @@ export default function MissingPackagesCard({ missingFiles, onRecompile }) {
               </div>
             ) : (
               <p className="text-xs text-muted">
-                {mode === 'never' ? 'Automatic installs are turned off. ' : 'TexOwl cannot install packages into this TeX installation. '}
+                {mode === 'never' ? 'Automatic installs are turned off. ' : 'TypeTeX cannot install packages into this TeX installation. '}
                 <Link to="/app/setup" className="text-accent hover:underline">Open TeX setup</Link>
               </p>
             )

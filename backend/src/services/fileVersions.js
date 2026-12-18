@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import fs from 'fs';
 import { isUtf8 } from 'node:buffer';
 
@@ -24,7 +25,7 @@ export function contentVersion(text) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
-// absolute path -> { clientId, version } of the last save through TexOwl
+// absolute path -> { clientId, version } of the last save through TypeTeX
 const lastWriter = new Map();
 
 /**
@@ -64,11 +65,11 @@ export function checkSaveConflict(absolutePath, {
   return { reason: 'changed', message: 'This file was changed in another window or program.', version: current };
 }
 
-export const NOT_UTF8_MESSAGE = 'This file is not saved as UTF-8 (it may be Latin-1 or Windows-1252), so TexOwl cannot '
+export const NOT_UTF8_MESSAGE = 'This file is not saved as UTF-8 (it may be Latin-1 or Windows-1252), so TypeTeX cannot '
   + 'show or edit it without damaging its accented letters. It still compiles as it is. To edit it here, save it as UTF-8 '
   + 'in another editor first.';
 
-export const NOT_TEXT_MESSAGE = 'This file contains data that is not text (null bytes), so TexOwl cannot show or edit '
+export const NOT_TEXT_MESSAGE = 'This file contains data that is not text (null bytes), so TypeTeX cannot show or edit '
   + 'it. It is left exactly as it is.';
 
 /** Why these bytes cannot be shown and edited as text, or null: { code, message }. */

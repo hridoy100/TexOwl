@@ -1,24 +1,25 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Cloud folder sync.
  *
  * Every synced project gets a readable folder named after it inside the
- * chosen sync root (for example OneDrive/TexOwl/Thesis 2026/). The provider's
- * desktop app uploads it; TexOwl only reads and writes local files.
+ * chosen sync root (for example OneDrive/TypeTeX/Thesis 2026/). The provider's
+ * desktop app uploads it; TypeTeX only reads and writes local files.
  *
  *   Thesis 2026/
  *     main.tex, chapters/, figures/ …   the project source
  *     main.pdf                          latest compiled PDF (optional)
- *     .texowl/project.json              which TexOwl project this folder is
+ *     .texowl/project.json              which TypeTeX project this folder is
  *     .texowl/history.bundle            full version history, one file
  *
  * The Git repository itself is never placed in the cloud folder: sync
  * clients corrupt live .git directories. One bundle file syncs safely.
  *
- * TexOwl is the source of truth. A per-project manifest records each file as
- * TexOwl last wrote it, so a file that differs from the manifest was changed
- * outside TexOwl (another computer, the cloud web UI). Such changes are never
+ * TypeTeX is the source of truth. A per-project manifest records each file as
+ * TypeTeX last wrote it, so a file that differs from the manifest was changed
+ * outside TypeTeX (another computer, the cloud web UI). Such changes are never
  * overwritten: they wait in "pending" until the user imports them or keeps
- * the TexOwl version. Both choices are recoverable from project history.
+ * the TypeTeX version. Both choices are recoverable from project history.
  */
 import crypto from 'crypto';
 import fs from 'fs';
@@ -37,7 +38,7 @@ import { providerFor } from './cloudFolders.js';
 import { chooseMainFile } from './projectImport.js';
 
 const META_DIR = '.texowl';
-const SYNC_DELAY_MS = Math.max(500, Number(process.env.TEXOWL_SYNC_DELAY_MS) || 4000);
+const SYNC_DELAY_MS = Math.max(500, Number(process.env.TYPETEX_SYNC_DELAY_MS) || 4000);
 
 // ---------------------------------------------------------------------------
 // Settings
@@ -73,14 +74,14 @@ const FORBIDDEN_ROOTS = () => [
 export function validateSyncRoot(input) {
   if (typeof input !== 'string' || !input.trim()) throw new Error('Choose a folder.');
   const raw = input.trim().replace(/^"(.*)"$/, '$1');
-  if (!path.isAbsolute(raw)) throw new Error('Use a full folder path, for example C:\\Users\\you\\OneDrive\\TexOwl.');
+  if (!path.isAbsolute(raw)) throw new Error('Use a full folder path, for example C:\\Users\\you\\OneDrive\\TypeTeX.');
   const root = path.resolve(raw);
   if (path.parse(root).root === root) throw new Error('Choose a folder, not the top of a drive.');
   if (root.length > 200) throw new Error('That path is too long.');
   const lower = root.toLowerCase();
   for (const bad of FORBIDDEN_ROOTS()) {
     if (lower === bad || lower.startsWith(bad + path.sep) || bad.startsWith(lower + path.sep)) {
-      throw new Error('TexOwl cannot sync into a system folder or its own data folder.');
+      throw new Error('TypeTeX cannot sync into a system folder or its own data folder.');
     }
   }
   fs.mkdirSync(root, { recursive: true });
@@ -88,7 +89,7 @@ export function validateSyncRoot(input) {
   try {
     fs.writeFileSync(probe, 'ok');
   } catch {
-    throw new Error('TexOwl cannot write to that folder.');
+    throw new Error('TypeTeX cannot write to that folder.');
   } finally {
     fs.rmSync(probe, { force: true });
   }
@@ -174,10 +175,10 @@ function readMarker(folder) {
 function writeMarker(folder, project) {
   fs.mkdirSync(path.join(folder, META_DIR), { recursive: true });
   const marker = JSON.stringify({
-    app: 'TexOwl',
+    app: 'TypeTeX',
     projectId: project.id,
     name: project.name,
-    note: 'This folder is a synced copy of a TexOwl project. Edit it in TexOwl; changes made here are offered for import.',
+    note: 'This folder is a synced copy of a TypeTeX project. Edit it in TypeTeX; changes made here are offered for import.',
   }, null, 2);
   const file = path.join(folder, META_DIR, 'project.json');
   let existing = null;
@@ -187,13 +188,13 @@ function writeMarker(folder, project) {
   const readme = path.join(folder, META_DIR, 'README.txt');
   if (!fs.existsSync(readme)) {
     fs.writeFileSync(readme, [
-      'TexOwl sync data',
+      'TypeTeX sync data',
       '',
-      'project.json    tells TexOwl which project this folder belongs to.',
+      'project.json    tells TypeTeX which project this folder belongs to.',
       'history.bundle  the project\'s complete version history. To restore it',
       '                anywhere:  git clone history.bundle restored-project',
       'replaced/       folder copies of files you chose to replace with the',
-      '                TexOwl version, kept in case you need them.',
+      '                TypeTeX version, kept in case you need them.',
       '',
     ].join('\n'));
   }
@@ -243,7 +244,7 @@ function atomicWrite(dest, buffer) {
   fs.renameSync(partial, dest);
 }
 
-/** Move a folder file aside before TexOwl replaces or removes it. */
+/** Move a folder file aside before TypeTeX replaces or removes it. */
 function stashFolderFile(folder, rel) {
   const from = path.join(folder, ...rel.split('/'));
   if (!fs.existsSync(from)) return;
@@ -361,7 +362,7 @@ async function syncCore(projectId, { dryRun = false } = {}) {
       const t = target.get(rel);
       const m = manifest[rel];
       if (s && !t) {
-        if (!m) writes.push(rel); // new in TexOwl
+        if (!m) writes.push(rel); // new in TypeTeX
         else if (hashOf(s) === m.hash) pending.push({ path: rel, change: 'deleted', conflict: false });
         else pending.push({ path: rel, change: 'deleted', conflict: true }); // deleted there, edited here
       } else if (s && t) {
@@ -369,12 +370,12 @@ async function syncCore(projectId, { dryRun = false } = {}) {
         if (hs === hashOf(t)) {
           manifest[rel] = { hash: hs, size: t.size, mtimeMs: t.mtimeMs };
         } else if (targetUnchanged(t, m)) {
-          writes.push(rel); // edited in TexOwl
+          writes.push(rel); // edited in TypeTeX
         } else {
           pending.push({ path: rel, change: 'modified', conflict: !m || hs !== m.hash });
         }
       } else if (!s && t) {
-        if (m && targetUnchanged(t, m)) deletes.push(rel); // deleted in TexOwl
+        if (m && targetUnchanged(t, m)) deletes.push(rel); // deleted in TypeTeX
         else pending.push({ path: rel, change: m ? 'modified' : 'added', conflict: Boolean(m) });
       } else {
         delete manifest[rel]; // gone on both sides
@@ -396,7 +397,7 @@ async function syncCore(projectId, { dryRun = false } = {}) {
         fs.rmSync(path.join(folder, ...rel.split('/')), { force: true });
         delete manifest[rel];
       }
-      // Remove folders that became empty because TexOwl deleted their files
+      // Remove folders that became empty because TypeTeX deleted their files
       for (const rel of deletes) {
         let dir = path.dirname(path.join(folder, ...rel.split('/')));
         while (dir.length > folder.length && isEmptyDir(dir)) {
@@ -513,7 +514,7 @@ export function listProjectSync() {
 
 /**
  * Bring folder changes into the project ("import") or overwrite them with
- * the TexOwl version ("keep"). Imports are saved as a history checkpoint.
+ * the TypeTeX version ("keep"). Imports are saved as a history checkpoint.
  */
 export function resolveChanges(projectId, paths, action) {
   return enqueue(projectId, async () => {

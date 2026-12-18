@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle, CheckCircle2, ExternalLink, Github, Info, Loader2, Lock, Unlink, Upload, X,
@@ -78,7 +79,7 @@ function ChooseRepository({ projectId, projectName, onLinked }) {
         : await linkGithubRepo(projectId, existing.trim());
       onLinked(link);
     } catch (err) {
-      setError(errorMessage(err, 'TexOwl could not connect the project to this repository.'));
+      setError(errorMessage(err, 'TypeTeX could not connect the project to this repository.'));
     } finally {
       setBusy(false);
     }
@@ -146,7 +147,7 @@ function ChooseRepository({ projectId, projectName, onLinked }) {
             </datalist>
           </div>
           <p className="text-xs text-muted">
-            If the repository already has files, TexOwl asks before it puts this project on top of them.
+            If the repository already has files, TypeTeX asks before it puts this project on top of them.
           </p>
         </div>
       )}
@@ -196,7 +197,7 @@ export default function GithubPushDialog({ projectId, projectName, onClose, befo
         setPreview(await previewGithubPush(projectId));
       }
     } catch (err) {
-      setLoadError(errorMessage(err, 'TexOwl could not read the GitHub connection of this project.'));
+      setLoadError(errorMessage(err, 'TypeTeX could not read the GitHub connection of this project.'));
     }
   }, [projectId]);
 
@@ -215,7 +216,7 @@ export default function GithubPushDialog({ projectId, projectName, onClose, befo
     } catch (err) {
       const code = err?.response?.data?.code;
       if (code === 'GITHUB_REMOTE_CHANGED') {
-        setRemoteChanged(errorMessage(err, 'The repository on GitHub has changes that were not pushed from TexOwl.'));
+        setRemoteChanged(errorMessage(err, 'The repository on GitHub has changes that were not pushed from TypeTeX.'));
       } else if (code === 'GITHUB_SIGNED_OUT') {
         setError(errorMessage(err, 'Your GitHub sign-in is no longer accepted. Sign in again.'));
         await load();
@@ -235,7 +236,7 @@ export default function GithubPushDialog({ projectId, projectName, onClose, befo
       setRemoteChanged(null);
       await load();
     } catch (err) {
-      setError(errorMessage(err, 'TexOwl could not disconnect the repository.'));
+      setError(errorMessage(err, 'TypeTeX could not disconnect the repository.'));
     }
   };
 
@@ -257,14 +258,14 @@ export default function GithubPushDialog({ projectId, projectName, onClose, befo
   } else if (!state) {
     body = <p className="flex items-center gap-2 py-8 text-sm text-muted"><Loader2 size={16} className="animate-spin text-accent" /> Checking the project…</p>;
   } else if (!state.configured) {
-    body = <Notice>GitHub sign-in is not set up in this copy of TexOwl, so projects cannot be pushed from here.</Notice>;
+    body = <Notice>GitHub sign-in is not set up in this copy of TypeTeX, so projects cannot be pushed from here.</Notice>;
   } else if (state.ownRepository) {
     body = <Notice>{state.ownRepositoryMessage}</Notice>;
   } else if (!state.connected) {
     body = (
       <div className="space-y-4">
         <p className="text-sm text-muted">
-          Sign in to GitHub to push this project to a repository of yours. TexOwl pushes only when you press Push;
+          Sign in to GitHub to push this project to a repository of yours. TypeTeX pushes only when you press Push;
           every change stays in the project history on this computer either way.
         </p>
         {error && <Notice tone="danger">{error}</Notice>}
@@ -354,7 +355,7 @@ export default function GithubPushDialog({ projectId, projectName, onClose, befo
           <Notice tone="ask">
             <b>{remoteChanged}</b>
             <p className="mt-1">
-              Pushing puts this project on top of them: the branch will then hold the project as it is in TexOwl.
+              Pushing puts this project on top of them: the branch will then hold the project as it is in TypeTeX.
               The commits already on GitHub stay in the repository&apos;s history and can be brought back there.
             </p>
             <div className="mt-3 flex gap-2">
@@ -379,7 +380,7 @@ export default function GithubPushDialog({ projectId, projectName, onClose, befo
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !pushing) push(); }}
                 maxLength={200}
-                placeholder="Update from TexOwl"
+                placeholder="Update from TypeTeX"
                 className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
               />
             </div>

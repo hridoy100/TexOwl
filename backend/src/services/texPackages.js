@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Missing-package support: find "file not found" errors in a compile log,
  * map each file to the TeX package that contains it, and build the install
@@ -158,7 +159,7 @@ export async function resolvePackages(files, distribution) {
         results.push({
           file,
           error: /tlmgr is disabled|distribution-managed|not supported/i.test(text)
-            ? 'This TeX Live is managed by your system package manager, so TexOwl cannot look packages up. Install the matching texlive-* package with apt, dnf or pacman, or switch to the Full package.'
+            ? 'This TeX Live is managed by your system package manager, so TypeTeX cannot look packages up. Install the matching texlive-* package with apt, dnf or pacman, or switch to the Full package.'
             : /unable to download|Network|cannot contact|host/i.test(text)
               ? 'Could not reach the TeX Live package server. Check your internet connection.'
               : `Package lookup failed: ${text.split('\n').find((x) => x.trim()) || 'unknown error'}`,
@@ -188,10 +189,10 @@ export function installPackageSteps(packages, distribution) {
   if (distribution?.kind === 'texlive') {
     return [{ title: `Install ${names.join(', ')}`, tool: 'tlmgr', args: ['install', ...names] }];
   }
-  throw new Error('No TeX distribution that TexOwl can install packages into.');
+  throw new Error('No TeX distribution that TypeTeX can install packages into.');
 }
 
-/** The command a user can run themselves when TexOwl cannot (admin rights). */
+/** The command a user can run themselves when TypeTeX cannot (admin rights). */
 export function manualInstallCommand(packages, distribution) {
   const names = packages.filter((p) => PACKAGE_NAME.test(p)).join(' ');
   if (distribution?.kind === 'miktex') return `miktex packages install ${names}`;
@@ -226,5 +227,5 @@ export async function commonPackages(distribution) {
     return { packages: missing, alreadyInstalled: COMMON_MIKTEX.length - missing.length };
   }
   if (distribution?.kind === 'texlive') return { packages: COMMON_TEXLIVE, alreadyInstalled: 0 };
-  throw new Error('No TeX distribution that TexOwl can install packages into.');
+  throw new Error('No TeX distribution that TypeTeX can install packages into.');
 }

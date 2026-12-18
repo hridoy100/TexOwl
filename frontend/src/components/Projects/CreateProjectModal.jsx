@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useRef, useState } from 'react';
 import {
   X, Plus, Upload, Github, ChevronRight,
@@ -21,7 +22,7 @@ export default function CreateProjectModal({ isOpen, initialStep = 'select', onC
   const [projectName, setProjectName] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState('article');
   const [selectedCompiler, setSelectedCompiler] = useState(DEFAULT_COMPILER);
-  const [location, setLocation] = useState(null); // null: TexOwl's projects folder
+  const [location, setLocation] = useState(null); // null: TypeTeX's projects folder
 
   // Opening straight at a step (e.g. "Import from GitHub" on the dashboard).
   useEffect(() => {

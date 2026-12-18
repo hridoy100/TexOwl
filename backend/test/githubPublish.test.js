@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Pushing a project to GitHub, against a fake GitHub API on 127.0.0.1 and
  * bare repositories in a folder standing in for github.com.
@@ -65,7 +66,7 @@ const remoteCommits = (fullName) => git(remote(fullName), 'rev-list', 'main').sp
 const call = async (url, { method = 'GET', body, local = true } = {}) => {
   const resp = await fetch(`${BASE}${url}`, {
     method,
-    headers: { 'Content-Type': 'application/json', ...(local ? { 'X-TexOwl': '1' } : {}) },
+    headers: { 'Content-Type': 'application/json', ...(local ? { 'X-TypeTeX': '1' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await resp.text();
@@ -163,11 +164,11 @@ before(async () => {
       PORT: String(PORT),
       DATA_DIR: DATA,
       NODE_ENV: 'test',
-      TEXOWL_GITHUB_CLIENT_ID: 'test-client',
-      TEXOWL_TEST_GITHUB: `http://127.0.0.1:${fake.address().port}`,
-      TEXOWL_TEST_GITHUB_REMOTES: REMOTES,
-      TEXOWL_TEST_GITHUB_REFUSED_BYTES: String(REFUSED),
-      TEXOWL_TEST_GITHUB_WARNED_BYTES: String(WARNED),
+      TYPETEX_GITHUB_CLIENT_ID: 'test-client',
+      TYPETEX_TEST_GITHUB: `http://127.0.0.1:${fake.address().port}`,
+      TYPETEX_TEST_GITHUB_REMOTES: REMOTES,
+      TYPETEX_TEST_GITHUB_REFUSED_BYTES: String(REFUSED),
+      TYPETEX_TEST_GITHUB_WARNED_BYTES: String(WARNED),
       GIT_CONFIG_GLOBAL: USER_GITCONFIG,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -191,7 +192,7 @@ after(async () => {
   fs.rmSync(ROOT, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
 });
 
-test('pushing needs TexOwl itself, a sign-in and a connected repository', async () => {
+test('pushing needs TypeTeX itself, a sign-in and a connected repository', async () => {
   const project = await newProject('Guards');
   assert.equal((await call(gh(project.id), { local: false })).status, 403);
   assert.equal((await call(gh(project.id, '/push'), { method: 'POST', local: false })).status, 403);
@@ -276,7 +277,7 @@ test('a new repository receives the project as one commit; later pushes go on to
   assert.equal(commits[0], second.body.data.commit);
   assert.equal(commits[1], first.body.data.commit, 'the first commit is the parent of the second');
   assert.match(git(remote(repo), 'show', 'main:main.tex'), /Second\./);
-  assert.equal(git(remote(repo), 'log', '-1', '--format=%s', 'main'), 'Update from TexOwl');
+  assert.equal(git(remote(repo), 'log', '-1', '--format=%s', 'main'), 'Update from TypeTeX');
   git(remote(repo), 'fsck', '--strict');
 });
 
@@ -316,7 +317,7 @@ test('files over GitHub\'s limit stay local and are named; the history keeps the
   assert.ok(!remoteFiles('octo-test/large').includes('data/big.txt'));
 });
 
-test('content on GitHub that TexOwl did not push is never replaced without asking', async () => {
+test('content on GitHub that TypeTeX did not push is never replaced without asking', async () => {
   // A repository that already has content.
   const project = await newProject('Existing');
   const linked = await call(gh(project.id, '/link'), { method: 'POST', body: { repo: 'https://github.com/octo-test/existing.git' } });
@@ -336,7 +337,7 @@ test('content on GitHub that TexOwl did not push is never replaced without askin
   assert.equal(commits[1], before[0], 'what was there stays in the repository\'s history');
   assert.ok(!remoteFiles('octo-test/existing').includes('README.md'), 'the branch now holds the project');
 
-  // Someone commits on GitHub after TexOwl's push.
+  // Someone commits on GitHub after TypeTeX's push.
   commitOutside('octo-test/existing', 'notes.md', 'From elsewhere\n', 'Edit on GitHub');
   await save(project.id, 'main.tex', '\\documentclass{article}\n\\begin{document}\nMine.\n\\end{document}\n');
   const outside = remoteCommits('octo-test/existing')[0];
@@ -373,7 +374,7 @@ test('a branch renamed on GitHub is followed, not made a second time', async () 
   };
   const text = (line) => `\\documentclass{article}\n\\begin{document}\n${line}\n\\end{document}\n`;
 
-  // main becomes trunk on GitHub, with the commit TexOwl pushed: no question, one branch.
+  // main becomes trunk on GitHub, with the commit TypeTeX pushed: no question, one branch.
   rename('main', 'trunk', first.body.data.commit);
   await save(project.id, 'main.tex', text('After the rename.'));
   const second = await push(project.id);
@@ -402,7 +403,7 @@ test('a branch renamed on GitHub is followed, not made a second time', async () 
   assert.equal(git(remote(repo), 'rev-parse', 'release^'), elsewhere, 'their commit stays in the history');
 });
 
-test('a project that is a Git repository of the user\'s own is not pushed by TexOwl', async () => {
+test('a project that is a Git repository of the user\'s own is not pushed by TypeTeX', async () => {
   const project = await newProject('Own repository');
   await call(gh(project.id, '/link'), { method: 'POST', body: { create: { name: 'own' } } });
   fs.mkdirSync(path.join(DATA, 'projects', project.id, '.git'));
@@ -430,7 +431,7 @@ test('disconnecting and deleting leave nothing behind, and no reply carried the 
   assert.ok(!fs.existsSync(publish), 'the push repository is removed with the connection');
   assert.equal(remoteCommits('octo-test/leaving').length, 1, 'the repository on GitHub is not touched');
 
-  // Connecting again to the repository TexOwl pushed to: same content, nothing to ask.
+  // Connecting again to the repository TypeTeX pushed to: same content, nothing to ask.
   await call(gh(project.id, '/link'), { method: 'POST', body: { repo: 'octo-test/leaving' } });
   const same = await push(project.id);
   assert.equal(same.status, 200, same.text);

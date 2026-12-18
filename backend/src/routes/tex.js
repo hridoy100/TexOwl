@@ -1,8 +1,9 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * /api/tex — TeX installation status, installs and missing packages.
  *
  * These routes start programs on the user's computer, so every POST must
- * come from TexOwl's own page: it must carry the X-TexOwl header (a web
+ * come from TypeTeX's own page: it must carry the X-TypeTeX header (a web
  * page on another site cannot add a custom header without a CORS preflight,
  * which the server refuses) and, when the browser sends an Origin, that
  * origin must be local. Commands are fixed server-side templates; requests
@@ -127,7 +128,7 @@ router.post('/packages/install', route(async (req, res) => {
   }
   const report = await status();
   if (!report.canInstallPackages) {
-    return res.status(400).json({ error: true, message: 'TexOwl cannot install packages into this TeX installation.' });
+    return res.status(400).json({ error: true, message: 'TypeTeX cannot install packages into this TeX installation.' });
   }
   try {
     const job = startJob({
@@ -152,7 +153,7 @@ router.post('/packages/install', route(async (req, res) => {
 router.post('/packages/common', route(async (req, res) => {
   const report = await status();
   if (!report.canInstallPackages) {
-    return res.status(400).json({ error: true, message: 'TexOwl cannot install packages into this TeX installation.' });
+    return res.status(400).json({ error: true, message: 'TypeTeX cannot install packages into this TeX installation.' });
   }
   try {
     const { packages, alreadyInstalled } = await commonPackages(report.dist);

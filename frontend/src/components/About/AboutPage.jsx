@@ -1,9 +1,12 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle, Bug, CheckCircle2, Download, ExternalLink, FileText, Github, Heart, Lightbulb, Loader2,
   RefreshCw, Scale, Settings, Star,
 } from 'lucide-react';
-import TexOwlLogo from '../Brand/TexOwlLogo.jsx';
+import TypeTeXLogo from '../Brand/TypeTeXLogo.jsx';
+
+const UPSTREAM_URL = 'https://github.com/MatilyLabs/TexOwl';
 import {
   APP_VERSION, BUG_URL, FEATURE_URL, RELEASES_URL, REPO_URL,
   checkForUpdate, getAppInfo, installUpdate, isDesktop, openDefaultAppsSettings, openExternal,
@@ -28,20 +31,20 @@ function LinkCard({ icon: Icon, title, text, href, tint = 'text-accent' }) {
   );
 }
 
-/** How to make TexOwl the app that opens .tex files, for this system. */
+/** How to make TypeTeX the app that opens .tex files, for this system. */
 function FileAssociationCard({ platform }) {
   const [failed, setFailed] = useState(false);
   const steps = {
     windows: [
-      'TexOwl is already in the "Open with" menu of every .tex file.',
-      'To open .tex files with TexOwl on double-click, choose TexOwl for .tex in Default apps.',
+      'TypeTeX is already in the "Open with" menu of every .tex file.',
+      'To open .tex files with TypeTeX on double-click, choose TypeTeX for .tex in Default apps.',
     ],
     macos: [
       'In Finder, select any .tex file and choose File → Get Info.',
-      'Under "Open with", choose TexOwl, then click "Change All…".',
+      'Under "Open with", choose TypeTeX, then click "Change All…".',
     ],
     linux: [
-      'Right-click any .tex file and choose Open With → TexOwl.',
+      'Right-click any .tex file and choose Open With → TypeTeX.',
       'Tick "Always use for this file type", or set it in the file manager under Properties → Open With.',
     ],
   }[platform] || [];
@@ -52,12 +55,12 @@ function FileAssociationCard({ platform }) {
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-sel text-accent"><FileText size={20} /></span>
           <div>
-            <h2 className="font-bold text-ink">Open .tex files with TexOwl</h2>
-            <p className="mt-1 text-sm text-muted">Double-click a .tex file, or right-click it and choose Open with → TexOwl. Its folder opens as a project, edited where it is.</p>
+            <h2 className="font-bold text-ink">Open .tex files with TypeTeX</h2>
+            <p className="mt-1 text-sm text-muted">Double-click a .tex file, or right-click it and choose Open with → TypeTeX. Its folder opens as a project, edited where it is.</p>
             <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-muted">
               {steps.map((step) => <li key={step}>{step}</li>)}
             </ol>
-            {failed && <p className="mt-2 text-xs text-warn">Settings did not open. Open Settings → Apps → Default apps and search for TexOwl.</p>}
+            {failed && <p className="mt-2 text-xs text-warn">Settings did not open. Open Settings → Apps → Default apps and search for TypeTeX.</p>}
           </div>
         </div>
         {platform === 'windows' && (
@@ -73,7 +76,7 @@ function FileAssociationCard({ platform }) {
   );
 }
 
-/** Version, updates, feedback links and the licence notice (Help → About TexOwl). */
+/** Version, updates, feedback links and the licence notice (Help → About TypeTeX). */
 export default function AboutPage() {
   const desktop = isDesktop();
   const [info, setInfo] = useState(null);
@@ -93,7 +96,7 @@ export default function AboutPage() {
   useEffect(() => {
     getAppInfo().then(setInfo);
     check();
-    fetch('https://api.github.com/repos/MatilyLabs/TexOwl', { headers: { Accept: 'application/vnd.github+json' } })
+    fetch('https://api.github.com/repos/hridoy100/TexOwl', { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : null))
       .then((repo) => repo && setStars(repo.stargazers_count))
       .catch(() => {});
@@ -102,7 +105,7 @@ export default function AboutPage() {
   const install = async () => {
     setUpdate((u) => ({ ...u, state: 'installing' }));
     try {
-      await installUpdate(); // restarts TexOwl when done
+      await installUpdate(); // restarts TypeTeX when done
     } catch (error) {
       setUpdate((u) => ({ ...u, state: 'error', message: error?.message || String(error) }));
     }
@@ -117,7 +120,7 @@ export default function AboutPage() {
       <section className="rounded-2xl border border-line bg-panel p-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <TexOwlLogo className="h-12 w-auto text-ink" />
+            <TypeTeXLogo className="h-12 w-auto text-ink" />
             <p className="mt-3 text-sm text-muted">A free, offline LaTeX editor that compiles on your own computer.</p>
             <p className="mt-2 font-mono text-xs text-muted">Version {version} · {platform}</p>
           </div>
@@ -135,7 +138,7 @@ export default function AboutPage() {
             <span className="flex items-center gap-2 text-muted"><Loader2 size={16} className="animate-spin" /> Checking for a newer version…</span>
           )}
           {update.state === 'current' && (
-            <span className="flex items-center gap-2 text-good"><CheckCircle2 size={16} /> TexOwl is up to date.</span>
+            <span className="flex items-center gap-2 text-good"><CheckCircle2 size={16} /> TypeTeX is up to date.</span>
           )}
           {update.state === 'error' && (
             <span className="flex flex-wrap items-center gap-2 text-muted">
@@ -146,10 +149,10 @@ export default function AboutPage() {
           {(update.state === 'available' || update.state === 'installing') && (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="font-semibold text-ink">TexOwl {update.version} is available</p>
+                <p className="font-semibold text-ink">TypeTeX {update.version} is available</p>
                 <p className="text-xs text-muted">
                   {update.canInstall
-                    ? 'It installs in a moment and TexOwl restarts. Your projects are kept.'
+                    ? 'It installs in a moment and TypeTeX restarts. Your projects are kept.'
                     : 'Download the new version and install it over this one. Your projects are kept.'}
                 </p>
               </div>
@@ -175,7 +178,7 @@ export default function AboutPage() {
           {update.state === 'idle' && <span className="text-muted">&nbsp;</span>}
         </div>
         {!desktop && (
-          <p className="mt-3 text-xs text-muted">Running TexOwl from source: update with <span className="font-mono">git pull</span> and <span className="font-mono">npm run setup</span>.</p>
+          <p className="mt-3 text-xs text-muted">Running TypeTeX from source: update with <span className="font-mono">git pull</span> and <span className="font-mono">npm run setup</span>.</p>
         )}
       </section>
 
@@ -185,9 +188,9 @@ export default function AboutPage() {
           <div className="flex items-start gap-4">
             <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink"><Star size={22} fill="currentColor" /></span>
             <div>
-              <h2 className="text-lg font-bold text-ink">Enjoying TexOwl? Give it a star on GitHub</h2>
+              <h2 className="text-lg font-bold text-ink">Enjoying TypeTeX? Give it a star on GitHub</h2>
               <p className="mt-1 max-w-xl text-sm text-muted">
-                TexOwl is free and made by a small team. A star takes one click and helps other students and
+                TypeTeX is free and made by a small team. A star takes one click and helps other students and
                 researchers find a free, offline alternative to Overleaf.
               </p>
             </div>
@@ -203,32 +206,37 @@ export default function AboutPage() {
 
       {/* Feedback */}
       <section>
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-muted">Help make TexOwl better</h2>
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-muted">Help make TypeTeX better</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <LinkCard icon={Bug} tint="text-warn" title="Report a bug" href={BUG_URL}
             text="Something broke or looks wrong? Tell us what you did and, for compile problems, attach the log." />
           <LinkCard icon={Lightbulb} title="Request a feature" href={FEATURE_URL}
             text="Missing something you used in Overleaf or another editor? Suggest it." />
           <LinkCard icon={Github} title="Source code" href={REPO_URL}
-            text="TexOwl is open source. Read the code, follow development or contribute." />
+            text="TypeTeX is open source. Read the code, follow development or contribute." />
           <LinkCard icon={Heart} tint="text-good" title="What's new" href={`${REPO_URL}/releases`}
-            text="Release notes for every version of TexOwl." />
+            text="Release notes for every version of TypeTeX." />
         </div>
       </section>
 
-      {/* Open .tex files with TexOwl */}
+      {/* Open .tex files with TypeTeX */}
       {desktop && info && <FileAssociationCard platform={info.platform} />}
 
       {/* Legal notices (AGPL section 5(d)) */}
       <section className="rounded-2xl border border-line bg-panel p-6 text-sm text-muted">
         <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted"><Scale size={14} /> Licence</h2>
-        <p className="text-ink">TexOwl by Ripon Chandra Malo and Matily</p>
-        <p>Copyright © 2026 Ripon Chandra Malo and Matily (matily.org)</p>
+        <p className="text-ink">TypeTeX</p>
+        <p>Copyright © 2026 the TypeTeX contributors</p>
+        <p className="mt-3 text-ink">Based on TexOwl by Ripon Chandra Malo and Matily</p>
+        <p>
+          <button onClick={() => openExternal(UPSTREAM_URL)} className="font-mono text-xs text-accent hover:underline">{UPSTREAM_URL}</button>
+        </p>
+        <p>TexOwl is copyright © 2026 Ripon Chandra Malo and Matily (matily.org). TypeTeX is a modified version and is not made or endorsed by them.</p>
         <p className="mt-3">Free to use for any purpose, including commercial work. The documents you write belong to you.</p>
         <p className="mt-3">
-          TexOwl is free software under the GNU Affero General Public License v3, with the additional terms in the NOTICE file.
-          It comes with ABSOLUTELY NO WARRANTY. If you copy or change TexOwl's code, the licence asks you to credit
-          TexOwl, mark your changes and share your source.
+          TypeTeX is free software under the GNU Affero General Public License v3, with the additional terms in the NOTICE file.
+          It comes with ABSOLUTELY NO WARRANTY. If you copy or change TypeTeX's code, the licence asks you to keep
+          the credit to TexOwl, mark your changes and share your source.
         </p>
         <p className="mt-3">
           The desktop app includes Node.js (MIT licence) and, on Windows, Git for Windows (GNU GPL v2). TeX distributions
@@ -237,6 +245,7 @@ export default function AboutPage() {
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
           <button onClick={() => openExternal(`${REPO_URL}/blob/main/LICENSE`)} className="font-semibold text-accent hover:underline">GNU AGPL v3</button>
           <button onClick={() => openExternal(`${REPO_URL}/blob/main/NOTICE`)} className="font-semibold text-accent hover:underline">NOTICE</button>
+          <button onClick={() => openExternal(`${REPO_URL}/blob/main/CHANGES.md`)} className="font-semibold text-accent hover:underline">Changes from TexOwl</button>
           <button onClick={() => openExternal(REPO_URL)} className="font-semibold text-accent hover:underline">Source code</button>
         </div>
       </section>

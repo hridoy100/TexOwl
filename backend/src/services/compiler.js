@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { spawn } from 'child_process';
 import { createHash } from 'crypto';
 import path from 'path';
@@ -267,7 +268,7 @@ function inputClosure(projectId, entryPath) {
   return files;
 }
 
-/** Find file-backed document parts that TexOwl can isolate safely. */
+/** Find file-backed document parts that TypeTeX can isolate safely. */
 export function discoverCompileScopes(projectId, mainFile = 'main.tex') {
   const mainValidation = validateRelativePath(mainFile, { kind: 'file' });
   const mainAbsolute = mainValidation.ok && mainValidation.extension === '.tex'
@@ -918,7 +919,7 @@ async function doCompile(projectId, file, compiler, { draft = false, scope = nul
   if (draft || selectedScope) {
     // Generate an ephemeral source instead of touching the user's document.
     // Draft keeps image dimensions as labelled boxes; scope uses includeonly.
-    const wrapperPath = path.join(outDir, selectedScope ? '__texowl_scoped__.tex' : '__texowl_draft__.tex');
+    const wrapperPath = path.join(outDir, selectedScope ? '__typetex_scoped__.tex' : '__typetex_draft__.tex');
     const source = fs.readFileSync(absTarget, 'utf8');
     let generatedSource;
     try {

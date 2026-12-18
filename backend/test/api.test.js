@@ -1,5 +1,6 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * TexOwl backend integration tests.
+ * TypeTeX backend integration tests.
  *
  * Spawns the real server on a test port with an isolated DATA_DIR,
  * exercises the full API over HTTP — including a real latexmk compile
@@ -24,7 +25,7 @@ let server;
 
 const jfetch = async (url, opts = {}) => {
   const resp = await fetch(url, {
-    headers: { 'Content-Type': 'application/json', 'X-TexOwl': '1' }, // as TexOwl's own page sends
+    headers: { 'Content-Type': 'application/json', 'X-TypeTeX': '1' }, // as TypeTeX's own page sends
     ...opts,
   });
   let body = null;
@@ -452,7 +453,7 @@ test('multi-file upload into a folder', async () => {
   fd.append('files', new Blob(['not-allowed']), 'evil.exe');
   fd.append('path', 'uploads');
 
-  const resp = await fetch(`${BASE}/projects/${projectId}/files/upload`, { method: 'POST', headers: { 'X-TexOwl': '1' }, body: fd });
+  const resp = await fetch(`${BASE}/projects/${projectId}/files/upload`, { method: 'POST', headers: { 'X-TypeTeX': '1' }, body: fd });
   const body = await resp.json();
   assert.equal(resp.status, 200);
   assert.deepEqual(body.saved.sort(), [
@@ -538,7 +539,7 @@ test('upload verifies signatures, rejects active formats, and refuses overwrite'
   const bad = new FormData();
   bad.append('files', new Blob(['<script>alert(1)</script>']), 'pretend.png');
   bad.append('files', new Blob(['<svg onload="alert(1)"></svg>']), 'active.svg');
-  const badResp = await fetch(`${BASE}/projects/${projectId}/files/upload`, { method: 'POST', headers: { 'X-TexOwl': '1' }, body: bad });
+  const badResp = await fetch(`${BASE}/projects/${projectId}/files/upload`, { method: 'POST', headers: { 'X-TypeTeX': '1' }, body: bad });
   const badBody = await badResp.json();
   assert.equal(badResp.status, 400);
   assert.equal(badBody.rejected.length, 2);
@@ -547,7 +548,7 @@ test('upload verifies signatures, rejects active formats, and refuses overwrite'
   const overwrite = new FormData();
   overwrite.append('files', new Blob(['replacement']), 'a.txt');
   overwrite.append('path', 'attachments');
-  const overwriteResp = await fetch(`${BASE}/projects/${projectId}/files/upload`, { method: 'POST', headers: { 'X-TexOwl': '1' }, body: overwrite });
+  const overwriteResp = await fetch(`${BASE}/projects/${projectId}/files/upload`, { method: 'POST', headers: { 'X-TypeTeX': '1' }, body: overwrite });
   const overwriteBody = await overwriteResp.json();
   assert.equal(overwriteResp.status, 400);
   assert.match(overwriteBody.message, /already exists/i);
@@ -629,14 +630,14 @@ test('cross-origin requests from non-local origins get no CORS grant', async () 
   assert.equal(resp.headers.get('access-control-allow-origin'), null);
 });
 
-test('TeX install routes refuse requests that are not from TexOwl', async () => {
+test('TeX install routes refuse requests that are not from TypeTeX', async () => {
   const body = JSON.stringify({ packages: ['chemfig'] });
-  // A plain form-style request from another site carries no X-TexOwl header
+  // A plain form-style request from another site carries no X-TypeTeX header
   let r = await fetch(`${BASE}/tex/packages/install`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
   assert.equal(r.status, 403);
   // The header is not enough when the browser says the page is elsewhere
   r = await fetch(`${BASE}/tex/packages/install`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TexOwl': '1', Origin: 'https://evil.example.com' }, body,
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TypeTeX': '1', Origin: 'https://evil.example.com' }, body,
   });
   assert.equal(r.status, 403);
   for (const path of ['install', 'fix', 'packages/common', 'packages/resolve']) {
@@ -647,7 +648,7 @@ test('TeX install routes refuse requests that are not from TexOwl', async () => 
 
 test('TeX install routes validate their input', async () => {
   const post = (path, payload) => fetch(`${BASE}/tex/${path}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TexOwl': '1', Origin: 'http://localhost:5173' }, body: JSON.stringify(payload),
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TypeTeX': '1', Origin: 'http://localhost:5173' }, body: JSON.stringify(payload),
   });
   assert.equal((await post('packages/install', { packages: ['--evil'] })).status, 400);
   assert.equal((await post('packages/install', { packages: ['a b'] })).status, 400);
@@ -666,7 +667,7 @@ test('TeX status reports a ready, test-compiled installation', { timeout: 180000
   assert.equal(body.data.smokeTest.ok, true);
   assert.ok(body.data.plans.lite.steps.length > 0 && body.data.plans.full.steps.length > 0);
   const resolved = await fetch(`${BASE}/tex/packages/resolve`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TexOwl': '1' },
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TypeTeX': '1' },
     body: JSON.stringify({ files: ['chemfig.sty', 'my-own-style-xyz.sty'] }),
   }).then((r) => r.json());
   assert.equal(resolved.data.results[0].package, 'chemfig');
@@ -751,7 +752,7 @@ test('Git history API names, compares, previews, restores, and backs up a file',
 test('cloud folder sync: mirror, outside edits, import, keep, rename, delete', { timeout: 60000 }, async () => {
   const SYNC_ROOT = path.join(__dirname, '..', 'sync-test-root');
   fs.rmSync(SYNC_ROOT, { recursive: true, force: true });
-  const H = { 'Content-Type': 'application/json', 'X-TexOwl': '1', Origin: 'http://localhost:5173' };
+  const H = { 'Content-Type': 'application/json', 'X-TypeTeX': '1', Origin: 'http://localhost:5173' };
   const post = (url, body = {}) => fetch(`${BASE}${url}`, { method: 'POST', headers: H, body: JSON.stringify(body) })
     .then(async (r) => ({ status: r.status, body: await r.json() }));
   const status = () => jfetch(`${BASE}/sync/projects/${projectId}`).then((r) => r.body.data);
@@ -760,7 +761,7 @@ test('cloud folder sync: mirror, outside edits, import, keep, rename, delete', {
   const projectFile = (p) => fs.readFileSync(path.join(TEST_DATA_DIR, 'projects', projectId, p), 'utf8');
 
   try {
-    // Not set up, and only TexOwl's own page may change it
+    // Not set up, and only TypeTeX's own page may change it
     assert.equal((await jfetch(`${BASE}/sync`)).body.data.settings.root, null);
     const forged = await fetch(`${BASE}/sync/settings`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root: SYNC_ROOT }) });
     assert.equal(forged.status, 403);
@@ -780,13 +781,13 @@ test('cloud folder sync: mirror, outside edits, import, keep, rename, delete', {
     assert.ok(fs.statSync(path.join(folder, '.texowl', 'history.bundle')).size > 0);
     assert.ok(!fs.existsSync(path.join(folder, '.git')), 'never a live Git repo in the cloud folder');
 
-    // Edited in TexOwl -> written to the folder
+    // Edited in TypeTeX -> written to the folder
     await putFile('main.tex', '\\documentclass{article}\n\\begin{document}\nVersion two.\n\\end{document}\n');
     s = await syncNow();
     assert.match(fs.readFileSync(path.join(folder, 'main.tex'), 'utf8'), /Version two/);
     assert.deepEqual(s.pending, []);
 
-    // Edited outside TexOwl -> reported, never overwritten
+    // Edited outside TypeTeX -> reported, never overwritten
     fs.writeFileSync(path.join(folder, 'main.tex'), '\\documentclass{article}\n\\begin{document}\nEdited on the laptop.\n\\end{document}\n');
     fs.mkdirSync(path.join(folder, 'chapters'), { recursive: true });
     fs.writeFileSync(path.join(folder, 'chapters', 'notes.tex'), 'New chapter from the cloud.\n');
@@ -810,7 +811,7 @@ test('cloud folder sync: mirror, outside edits, import, keep, rename, delete', {
     const hist = await jfetch(`${BASE}/projects/${projectId}/history`);
     assert.match(hist.body.data[0].message, /Import 2 changes from the sync folder/);
 
-    // Keep the TexOwl version: the folder copy is moved aside, not deleted
+    // Keep the TypeTeX version: the folder copy is moved aside, not deleted
     fs.writeFileSync(path.join(folder, 'main.tex'), 'unwanted outside edit\n');
     const kept = await post(`/sync/projects/${projectId}/resolve`, { paths: ['main.tex'], action: 'keep' });
     assert.equal(kept.status, 200);
@@ -819,7 +820,7 @@ test('cloud folder sync: mirror, outside edits, import, keep, rename, delete', {
     const stamp = fs.readdirSync(replacedRoot)[0];
     assert.equal(fs.readFileSync(path.join(replacedRoot, stamp, 'main.tex'), 'utf8'), 'unwanted outside edit\n');
 
-    // Deleted in TexOwl -> deleted in the folder (with its empty directory)
+    // Deleted in TypeTeX -> deleted in the folder (with its empty directory)
     await jfetch(`${BASE}/projects/${projectId}/files/chapters`, { method: 'DELETE' });
     await syncNow();
     assert.ok(!fs.existsSync(path.join(folder, 'chapters')));
@@ -853,7 +854,7 @@ test('import: a zip becomes a project; GitHub input is validated', { timeout: 18
     for (const [name, content] of Object.entries(files)) archive.append(content, { name });
     archive.finalize();
   });
-  const upload = (buffer, fileName, fields = {}, headers = { 'X-TexOwl': '1' }) => {
+  const upload = (buffer, fileName, fields = {}, headers = { 'X-TypeTeX': '1' }) => {
     const form = new FormData();
     for (const [k, v] of Object.entries(fields)) form.append(k, v);
     form.append('file', new Blob([buffer]), fileName);
@@ -904,7 +905,7 @@ test('import: a zip becomes a project; GitHub input is validated', { timeout: 18
 
   // GitHub: input is checked before anything is downloaded
   const gh = (body) => fetch(`${BASE}/projects/import/github`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TexOwl': '1' }, body: JSON.stringify(body),
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-TypeTeX': '1' }, body: JSON.stringify(body),
   }).then(async (r) => ({ status: r.status, body: await r.json() }));
   assert.equal((await gh({ url: 'https://gitlab.com/a/b' })).status, 400);
   assert.equal((await gh({ url: 'octo/paper', branch: '--upload-pack=evil' })).status, 400);

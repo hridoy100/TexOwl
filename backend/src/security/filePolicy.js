@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import fs from 'fs';
 import path from 'path';
 import { TextDecoder } from 'util';
@@ -9,14 +10,14 @@ const envLimit = (name, fallback) => {
 };
 
 export const FILE_LIMITS = Object.freeze({
-  maxTextBytes: envLimit('TEXOWL_MAX_TEXT_BYTES', 2 * 1024 * 1024),
-  maxBinaryBytes: envLimit('TEXOWL_MAX_BINARY_BYTES', 10 * 1024 * 1024),
-  maxUploadFiles: envLimit('TEXOWL_MAX_UPLOAD_FILES', 20),
-  maxProjectBytes: envLimit('TEXOWL_MAX_PROJECT_BYTES', 250 * 1024 * 1024),
-  maxProjectFiles: envLimit('TEXOWL_MAX_PROJECT_FILES', 2000),
-  maxPathDepth: envLimit('TEXOWL_MAX_PATH_DEPTH', 15),
-  maxPathLength: envLimit('TEXOWL_MAX_PATH_LENGTH', 512),
-  maxSegmentLength: envLimit('TEXOWL_MAX_NAME_LENGTH', 120),
+  maxTextBytes: envLimit('TYPETEX_MAX_TEXT_BYTES', 2 * 1024 * 1024),
+  maxBinaryBytes: envLimit('TYPETEX_MAX_BINARY_BYTES', 10 * 1024 * 1024),
+  maxUploadFiles: envLimit('TYPETEX_MAX_UPLOAD_FILES', 20),
+  maxProjectBytes: envLimit('TYPETEX_MAX_PROJECT_BYTES', 250 * 1024 * 1024),
+  maxProjectFiles: envLimit('TYPETEX_MAX_PROJECT_FILES', 2000),
+  maxPathDepth: envLimit('TYPETEX_MAX_PATH_DEPTH', 15),
+  maxPathLength: envLimit('TYPETEX_MAX_PATH_LENGTH', 512),
+  maxSegmentLength: envLimit('TYPETEX_MAX_NAME_LENGTH', 120),
 });
 
 export const TEXT_EXTENSIONS = new Set([
@@ -101,7 +102,7 @@ export function validateRelativePath(input, { kind = 'file', requireAllowedExten
 
 /**
  * The path of something that is already in the project or in its history. A
- * folder opened from disk may hold names TexOwl would not make itself (a
+ * folder opened from disk may hold names TypeTeX would not make itself (a
  * leading dot or hyphen, accents written as two characters, as macOS does).
  * They are used exactly as they are: never refused for their looks, never
  * rewritten into another name.
@@ -127,7 +128,7 @@ export function validateExistingPath(input, { kind = 'file' } = {}) {
 
 /**
  * The path a save goes to. A file that is there keeps its name; only a new
- * file must have a name TexOwl makes.
+ * file must have a name TypeTeX makes.
  */
 export function validateSavePath(projectId, input) {
   const existing = validateExistingPath(input);

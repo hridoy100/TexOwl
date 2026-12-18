@@ -1,13 +1,14 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * How TexOwl's own Git commands talk to GitHub, whatever the user's Git is
+ * How TypeTeX's own Git commands talk to GitHub, whatever the user's Git is
  * set up to do. A user's global settings apply to every Git command on the
- * computer, TexOwl's included, and three of them matter here:
+ * computer, TypeTeX's included, and three of them matter here:
  *
  * - core.hooksPath: hooks of the user's (a secret scanner, a company
- *   pre-push check) would run inside TexOwl's command, with the sign-in in
- *   their environment, and could refuse a push TexOwl then cannot explain.
+ *   pre-push check) would run inside TypeTeX's command, with the sign-in in
+ *   their environment, and could refuse a push TypeTeX then cannot explain.
  * - url.<x>.insteadOf / pushInsteadOf: commonly set to turn
- *   https://github.com/ into SSH. TexOwl signs in over https only.
+ *   https://github.com/ into SSH. TypeTeX signs in over https only.
  * - protocols other than https are not used at all.
  */
 import fs from 'fs';

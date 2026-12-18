@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle, Check, CheckCircle2, Copy, ExternalLink, Github, Loader2, ShieldCheck, X,
@@ -10,7 +11,7 @@ import { openExternal } from '../../services/desktop.js';
 const errorMessage = (err, fallback) => err?.response?.data?.message || err?.message || fallback;
 
 /**
- * "Sign in with GitHub" (device flow): TexOwl shows a code, the user enters it
+ * "Sign in with GitHub" (device flow): TypeTeX shows a code, the user enters it
  * on github.com in their browser, and the dialog closes itself once GitHub
  * confirms. onConnected(status) receives the new connection state.
  */
@@ -69,7 +70,7 @@ export default function GithubConnectDialog({ open, onClose, onConnected }) {
       setPhase('code');
       poll(f.id, f.interval);
     } catch (err) {
-      setError(errorMessage(err, 'TexOwl could not start the GitHub sign-in.'));
+      setError(errorMessage(err, 'TypeTeX could not start the GitHub sign-in.'));
       setPhase('error');
     }
   }, [poll]);
@@ -113,7 +114,7 @@ export default function GithubConnectDialog({ open, onClose, onConnected }) {
           <div className="space-y-5">
             <ol className="space-y-1.5 text-sm text-muted">
               <li><b className="text-ink">1.</b> Copy this code and open GitHub in your browser.</li>
-              <li><b className="text-ink">2.</b> Paste the code and approve <b className="text-ink">TexOwl</b>.</li>
+              <li><b className="text-ink">2.</b> Paste the code and approve <b className="text-ink">TypeTeX</b>.</li>
             </ol>
             <div className="rounded-2xl border border-line bg-well py-5 text-center">
               <span className="select-all font-mono text-3xl font-bold tracking-[0.25em] text-ink">{flow.userCode}</span>
@@ -157,7 +158,7 @@ export default function GithubConnectDialog({ open, onClose, onConnected }) {
 
         <p className="mt-6 flex items-start gap-2 border-t border-line pt-4 text-[11px] leading-4 text-muted">
           <ShieldCheck size={14} className="mt-px flex-shrink-0" />
-          TexOwl downloads only the repositories you choose to import, and changes a repository only when you push a project to it. The sign-in stays on this computer, encrypted with a key in your system keychain.
+          TypeTeX downloads only the repositories you choose to import, and changes a repository only when you push a project to it. The sign-in stays on this computer, encrypted with a key in your system keychain.
         </p>
       </div>
     </div>

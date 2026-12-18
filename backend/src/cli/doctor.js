@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * texowl doctor — check (and optionally repair) the LaTeX environment.
+ * typetex doctor — check (and optionally repair) the LaTeX environment.
  *
  *   npm run doctor          report only
  *   npm run doctor -- --fix also enable MiKTeX auto-install if needed
@@ -21,7 +22,7 @@ const wantFix = process.argv.includes('--fix');
 
 const report = await runDoctor();
 
-console.log(`\n${BOLD}TexOwl Environment${RESET}\n`);
+console.log(`\n${BOLD}TypeTeX Environment${RESET}\n`);
 console.log(`  OS:   ${report.os}`);
 console.log(`  Node: ${report.node}`);
 console.log(`  TeX:  ${report.distribution || 'not found'}\n`);

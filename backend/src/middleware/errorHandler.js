@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { logger } from '../utils/logger.js';
 
 /**
@@ -24,7 +25,7 @@ export function errorHandler(err, req, res, _next) {
   }
   const explicit = err.status || err.statusCode;
   const status = explicit || 500;
-  // A program TexOwl ran (Git, SyncTeX) failed: its message is the command
+  // A program TypeTeX ran (Git, SyncTeX) failed: its message is the command
   // line with the folders of this computer, which no reply should carry.
   const internal = !explicit && (process.env.NODE_ENV === 'production' || err.cmd !== undefined);
   res.status(status).json({

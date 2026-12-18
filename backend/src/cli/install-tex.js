@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * texowl install-tex — guided LaTeX distribution setup.
+ * typetex install-tex — guided LaTeX distribution setup.
  *
  *   npm run install-tex
  *
@@ -27,7 +28,7 @@ function runLive(cmd, args) {
   });
 }
 
-console.log(`\n${BOLD}TexOwl — LaTeX Setup${RESET}\n`);
+console.log(`\n${BOLD}TypeTeX — LaTeX Setup${RESET}\n`);
 console.log('Checking your environment (first run can take ~30s)…\n');
 
 const report = await runDoctor();

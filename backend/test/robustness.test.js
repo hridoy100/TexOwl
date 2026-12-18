@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Regression tests for the crash, data-loss and safety fixes of 1.0.3:
  * a folder path crashing the server, DNS rebinding and cross-site form
@@ -18,7 +19,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 3797;
 const BASE = `http://localhost:${PORT}/api`;
 const DATA = path.join(__dirname, '..', 'data-robustness-test');
-const LOCAL = { 'Content-Type': 'application/json', 'X-TexOwl': '1' };
+const LOCAL = { 'Content-Type': 'application/json', 'X-TypeTeX': '1' };
 
 let server;
 
@@ -99,7 +100,7 @@ test('a socket from a rebound host name is refused', async () => {
   assert.equal(outcome, 'refused');
 });
 
-test('changes without TexOwl\'s header (a cross-site form post) are refused', async () => {
+test('changes without TypeTeX\'s header (a cross-site form post) are refused', async () => {
   const before = (await call('/projects')).body.data.length;
   const form = await fetch(`${BASE}/projects`, {
     method: 'POST',
@@ -403,7 +404,7 @@ test('an error in a draft or chapter-only compile names the main document and it
     assert.ok(error, `${JSON.stringify(options)}: ${result.text.slice(0, 400)}`);
     assert.equal(error.file, 'main.tex', JSON.stringify(options));
     assert.equal(error.line, 4, JSON.stringify(options));
-    assert.ok(!log.some((entry) => /__texowl_/.test(entry.file || '')), JSON.stringify(options));
+    assert.ok(!log.some((entry) => /__typetex_/.test(entry.file || '')), JSON.stringify(options));
   }
 });
 
@@ -544,7 +545,7 @@ test('a sub-folder that is a Git repository of its own is kept in History, file 
   assert.equal(changes['figures/plot.tex'], 'M', JSON.stringify(second.changedFiles));
   assert.equal(changes['figures/sub/deep.tex'], 'D', JSON.stringify(second.changedFiles));
 
-  // The folder is deleted in TexOwl; a restore brings its files back.
+  // The folder is deleted in TypeTeX; a restore brings its files back.
   const removed = await call(`/projects/${project.id}/files/figures`, { method: 'DELETE' });
   assert.equal(removed.status, 204, removed.text);
   assert.ok(!fs.existsSync(path.join(dir, 'figures')));
@@ -591,7 +592,7 @@ test('names Windows reserves for devices are refused, however they are written',
 test('a file Git cannot record does not stop History for the other files', { skip: process.platform !== 'win32' }, async () => {
   const project = await newProject('Unreadable file');
   const dir = projectDir(project.id);
-  // Made by another program (TexOwl refuses the name): Git cannot open it.
+  // Made by another program (TypeTeX refuses the name): Git cannot open it.
   fs.writeFileSync(`\\\\?\\${path.join(dir, 'CONIN$.tex')}`, 'device name\n');
   fs.writeFileSync(path.join(dir, 'chapter.tex'), 'chapter\n');
   const made = await call(`/projects/${project.id}/history/checkpoints`, { method: 'POST', body: { label: 'Still works' } });
@@ -675,7 +676,7 @@ test('small input checks: Git data, copies, wrong types and broken JSON', async 
   const project = await newProject('Input checks');
   const dir = projectDir(project.id);
 
-  // The user's own Git data is not deleted through TexOwl.
+  // The user's own Git data is not deleted through TypeTeX.
   fs.mkdirSync(path.join(dir, '.git'));
   fs.writeFileSync(path.join(dir, '.git', 'HEAD'), 'ref: refs/heads/main\n');
   const git = await call(`/projects/${project.id}/files/.git`, { method: 'DELETE' });

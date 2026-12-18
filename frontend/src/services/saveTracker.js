@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Tracks every edit of a project until the disk has it.
  *
@@ -40,7 +41,7 @@ const isFinalRefusal = (status) => status >= 400 && status < 500 && ![404, 408, 
  * { [path]: { content, baseVersion } }.
  */
 export function createUnsavedStorage(projectId, store = globalThis.localStorage) {
-  const key = `texowl-unsaved:${projectId}`;
+  const key = `typetex-unsaved:${projectId}`;
   return {
     read() {
       try {
@@ -245,12 +246,12 @@ export function createSaveTracker({
         if (entry.restored && !entry.shown && entry.content === entry.keptContent) {
           // Kept by an earlier window, not in the editor now, and impossible
           // to save here: the user decides.
-          askAboutConflict(path, entry, 'refused', null, outcome.message || 'TexOwl cannot save this file.');
+          askAboutConflict(path, entry, 'refused', null, outcome.message || 'TypeTeX cannot save this file.');
         } else {
           // Not saved, and said so: the badge stays and leaving the page
           // asks first, for as long as this text is in the editor.
           entry.state = STATE.REFUSED;
-          entry.problem = outcome.message || 'TexOwl cannot save this file.';
+          entry.problem = outcome.message || 'TypeTeX cannot save this file.';
           entry.refusedLength = outcome.status === 413 ? entry.content.length : null;
           if (!told.has(path)) {
             told.add(path);
@@ -259,7 +260,7 @@ export function createSaveTracker({
         }
       } else {
         entry.state = STATE.FAILED;
-        entry.problem = outcome.message || 'TexOwl could not write the file.';
+        entry.problem = outcome.message || 'TypeTeX could not write the file.';
         scheduleRetry();
         if (outcome.status === 404) notify(onNotFound);
       }
@@ -282,7 +283,7 @@ export function createSaveTracker({
       seq: entry.seq,
       finish,
       timer: timers.set(
-        () => finish(settle(id, { type: 'failed', message: 'TexOwl did not confirm the save.' }, { timedOut: true })),
+        () => finish(settle(id, { type: 'failed', message: 'TypeTeX did not confirm the save.' }, { timedOut: true })),
         REPLY_TIMEOUT_MS,
       ),
     };
@@ -511,12 +512,12 @@ export function createSaveTracker({
     if (!disk) {
       // Let the normal retry send it; the server then decides about conflicts.
       entry.state = STATE.FAILED;
-      entry.problem = 'TexOwl could not reach its local server.';
+      entry.problem = 'TypeTeX could not reach its local server.';
       scheduleRetry();
     } else if (disk.unreadable) {
-      // The file is no longer text TexOwl can read or write (another
+      // The file is no longer text TypeTeX can read or write (another
       // program saved it in another encoding).
-      askAboutConflict(path, entry, 'refused', null, disk.message || 'TexOwl cannot save this file.');
+      askAboutConflict(path, entry, 'refused', null, disk.message || 'TypeTeX cannot save this file.');
     } else if (!disk.found) {
       askAboutConflict(path, entry, 'deleted', null);
     } else if (disk.content === entry.content) {

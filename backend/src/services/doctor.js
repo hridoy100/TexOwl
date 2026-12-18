@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -50,10 +51,10 @@ export async function fixMiktexAutoInstall() {
  * came out, not just that an executable exists.
  */
 async function smokeTest(useLatexmk) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'texowl-check-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'typetex-check-'));
   try {
     fs.writeFileSync(path.join(dir, 'check.tex'),
-      '\\documentclass{article}\n\\begin{document}\nTexOwl check: $E=mc^2$.\n\\end{document}\n');
+      '\\documentclass{article}\n\\begin{document}\nTypeTeX check: $E=mc^2$.\n\\end{document}\n');
     const started = Date.now();
     const args = ['-interaction=nonstopmode', '-shell-restricted', 'check.tex'];
     let output = '';
@@ -111,7 +112,7 @@ export async function runDoctor() {
       issues.push({
         id: 'miktex-autoinstall',
         severity: 'error',
-        message: 'MiKTeX is set to ask before installing missing packages. TexOwl compiles in the background, so that question would never be seen and the compile would hang.',
+        message: 'MiKTeX is set to ask before installing missing packages. TypeTeX compiles in the background, so that question would never be seen and the compile would hang.',
         fix: { type: 'action', action: 'miktex-autoinstall', label: 'Turn on automatic install' },
       });
     }
@@ -129,7 +130,7 @@ export async function runDoctor() {
       issues.push({
         id: 'latexmk',
         severity: 'error',
-        message: 'latexmk is missing. TexOwl uses it to rerun LaTeX and biber as often as a document needs.',
+        message: 'latexmk is missing. TypeTeX uses it to rerun LaTeX and biber as often as a document needs.',
         fix: { type: 'packages', packages: ['latexmk'], label: 'Install latexmk' },
       });
     }

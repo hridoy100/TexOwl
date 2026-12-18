@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CloudUpload,
@@ -100,7 +101,7 @@ export default function HistoryPanel({ projectId, onBeforeRestore, onRestored })
     } catch (error) {
       await dialog.alert({
         title: 'History could not be opened',
-        message: error.response?.data?.message || 'Git history is unavailable. Check that Git is installed and restart TexOwl.',
+        message: error.response?.data?.message || 'Git history is unavailable. Check that Git is installed and restart TypeTeX.',
         tone: 'danger',
       });
     } finally {
@@ -133,7 +134,7 @@ export default function HistoryPanel({ projectId, onBeforeRestore, onRestored })
       await api.post(`/projects/${projectId}/history/checkpoints`, { label });
       await load();
     } catch (error) {
-      await dialog.alert({ title: 'Version not created', message: error.response?.data?.message || 'TexOwl could not create this version.', tone: 'danger' });
+      await dialog.alert({ title: 'Version not created', message: error.response?.data?.message || 'TypeTeX could not create this version.', tone: 'danger' });
     } finally {
       setBusy(false);
     }
@@ -166,7 +167,7 @@ export default function HistoryPanel({ projectId, onBeforeRestore, onRestored })
         content: response.data.data.patch,
       });
     } catch (error) {
-      await dialog.alert({ title: 'Comparison unavailable', message: error.response?.data?.message || 'TexOwl could not compare this version.', tone: 'danger' });
+      await dialog.alert({ title: 'Comparison unavailable', message: error.response?.data?.message || 'TypeTeX could not compare this version.', tone: 'danger' });
     } finally {
       setBusy(false);
     }
@@ -176,7 +177,7 @@ export default function HistoryPanel({ projectId, onBeforeRestore, onRestored })
     const target = filePath ? `“${filePath}”` : 'the complete project';
     const confirmed = await dialog.confirm({
       title: filePath ? 'Restore this file?' : 'Restore this project version?',
-      message: `Restore ${target} from ${relativeTime(revision.createdAt)}? TexOwl will create a safety checkpoint first, so this restoration can be undone.`,
+      message: `Restore ${target} from ${relativeTime(revision.createdAt)}? TypeTeX will create a safety checkpoint first, so this restoration can be undone.`,
       confirmLabel: 'Restore version',
     });
     if (!confirmed) return;

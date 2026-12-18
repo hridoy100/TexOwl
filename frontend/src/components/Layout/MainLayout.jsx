@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -6,11 +7,11 @@ import {
 import api from '../../services/api.js';
 import useTheme from '../../hooks/useTheme.js';
 import { useDialog } from '../Common/DialogProvider.jsx';
-import TexOwlLogo from '../Brand/TexOwlLogo.jsx';
+import TypeTeXLogo from '../Brand/TypeTeXLogo.jsx';
 import CreateProjectModal from '../Projects/CreateProjectModal.jsx';
 import { checkForUpdate, isDesktop } from '../../services/desktop.js';
 
-const UPDATE_KEY = 'texowl-update-available';
+const UPDATE_KEY = 'typetex-update-available';
 
 /** Desktop app: look for a new version once per session and remember the answer. */
 function useAvailableUpdate() {
@@ -43,7 +44,7 @@ const NAV = [
 ];
 
 const PROJECT_LIST_PATHS = ['/app/dashboard', '/app/projects'];
-const SIDEBAR_KEY = 'texowl-sidebar-open';
+const SIDEBAR_KEY = 'typetex-sidebar-open';
 
 const PageFallback = () => <div className="py-16 text-center text-sm font-medium text-muted animate-pulse">Loading…</div>;
 
@@ -97,7 +98,7 @@ export default function MainLayout() {
       const res = await api.post('/projects', { name: data.name, template: data.template, compiler: data.compiler, location: data.location });
       if (res.data?.data) navigate(`/app/editor/${res.data.data.id}`);
     } catch (err) {
-      await dialog.alert({ title: 'Project not created', message: err.response?.data?.message || 'TexOwl could not create the project.', tone: 'danger' });
+      await dialog.alert({ title: 'Project not created', message: err.response?.data?.message || 'TypeTeX could not create the project.', tone: 'danger' });
     }
   };
 
@@ -107,7 +108,7 @@ export default function MainLayout() {
       <aside className={`${sidebarOpen ? 'w-64' : 'w-0'} overflow-hidden bg-panel border-r border-line flex flex-col flex-shrink-0 h-full transition-all duration-300`}>
         <div className="w-64 flex flex-col h-full overflow-y-auto">
           <div className="h-20 flex items-center px-6 flex-shrink-0">
-            <NavLink to="/app/dashboard" aria-label="TexOwl dashboard"><TexOwlLogo className="h-10 w-auto text-ink" /></NavLink>
+            <NavLink to="/app/dashboard" aria-label="TypeTeX dashboard"><TypeTeXLogo className="h-10 w-auto text-ink" /></NavLink>
           </div>
 
           <button onClick={() => setSidebarOpen(false)} className="px-6 pb-4 cursor-pointer hover:opacity-70 transition-opacity text-left" title="Collapse sidebar">
@@ -132,7 +133,7 @@ export default function MainLayout() {
                   >
                     <Icon size={20} /><span>{label}</span>
                     {to === '/app/about' && updateVersion && (
-                      <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-ink" title={`TexOwl ${updateVersion} is available`}>Update</span>
+                      <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-ink" title={`TypeTeX ${updateVersion} is available`}>Update</span>
                     )}
                   </NavLink>
                 </li>

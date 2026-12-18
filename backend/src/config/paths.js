@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -124,7 +125,7 @@ const WINDOWS_REWRITES = process.platform === 'win32' ? /[:\\]|[. ]$/ : null;
  * may name is refused here, once: a path that steps out of or back through
  * folders, a name Windows would turn into another one, and Git data. A
  * project kept in the user's own folder may be a Git repository of theirs,
- * or hold one: its .git is never TexOwl's to read, change, move or delete.
+ * or hold one: its .git is never TypeTeX's to read, change, move or delete.
  */
 function namesProjectContent(relPath) {
   if (relPath === '') return true; // the project folder itself

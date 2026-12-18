@@ -1,8 +1,9 @@
 #!/bin/bash
-# TexOwl — First-time setup script
+# TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
+# TypeTeX — First-time setup script
 
 set -e
-echo "🔬 TexOwl Setup"
+echo "🔬 TypeTeX Setup"
 echo "=================="
 
 # Check Node.js

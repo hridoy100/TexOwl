@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import api from './api.js';
 
 /** { configured, connected, user: {login, name, avatarUrl, htmlUrl}, persistent } */
@@ -12,7 +13,7 @@ export const listGithubRepos = () => api.get('/github/repos').then((r) => r.data
 export const isFromGithub = (project) => /^Imported from github\.com\//.test(project?.description || '');
 
 /** Tell other parts of the page that the connection changed. */
-export const GITHUB_CHANGED = 'texowl:github-changed';
+export const GITHUB_CHANGED = 'typetex:github-changed';
 export const announceGithubChange = (status) => window.dispatchEvent(new CustomEvent(GITHUB_CHANGED, { detail: status }));
 
 /* Pushing a project to a repository (always on the user's click). */
@@ -31,8 +32,8 @@ export const pushToGithub = (projectId, { message = '', replaceRemote = false } 
 export function repositoryNameFor(projectName) {
   const name = String(projectName || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 100);
-  return name || 'texowl-project';
+  return name || 'typetex-project';
 }
 
 /** Ask the editor to open the "Push to GitHub" window of the open project. */
-export const GITHUB_PUSH_EVENT = 'texowl:github-push';
+export const GITHUB_PUSH_EVENT = 'typetex:github-push';

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Compile-log parsing against real MiKTeX/latexmk/BibTeX/Biber output.
  *   node --test test/logs.test.js
@@ -20,6 +21,7 @@ const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtur
 const fixture = (name) => fs.readFileSync(path.join(FIXTURES, name), 'utf8');
 
 // The redacted folder each fixture document was compiled in.
+// Matches the paths recorded in test/fixtures/logs, which keep the original TexOwl folder name.
 const ROOT = `C:/Users/user0/Documents/texowl-tests/${'p'.repeat(67)}/logs-fixtures`;
 const dirsFor = (name) => [`${ROOT}/${name}`, `${ROOT}/${name}/build`];
 const latex = (name) => parseLatexLog(fixture(`${name}.log.txt`), { rootDirs: dirsFor(name) });
@@ -100,7 +102,7 @@ test('an empty document body ("No pages of output.") is an error on the main fil
 });
 
 test('"No pages of output." from a generated draft/partial wrapper has no file', () => {
-  const log = ['(./__texowl_draft__.tex', '(./chapters/a.tex)', ')', 'No pages of output.'].join('\n');
+  const log = ['(./__typetex_draft__.tex', '(./chapters/a.tex)', ')', 'No pages of output.'].join('\n');
   assert.deepEqual(parseLatexLog(log).map((e) => [e.file, e.line]), [[null, null]]);
   const plain = ['(./thesis.tex', ')', 'No pages of output.'].join('\n');
   assert.deepEqual(parseLatexLog(plain).map((e) => [e.file, e.line]), [['thesis.tex', null]]);
@@ -178,7 +180,7 @@ test('BibTeX: errors we cannot read still fail the compile', () => {
 });
 
 test('BibTeX: a .bib found through the search path is reported relative to the project', () => {
-  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'texowl-bib-'));
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'typetex-bib-'));
   try {
     fs.mkdirSync(path.join(project, 'thesis'));
     fs.writeFileSync(path.join(project, 'thesis', 'refs.bib'), '@article{dup}\n@article{dup}\n');
@@ -253,7 +255,7 @@ test('latexmk skipping BibTeX/Biber because a .bib is missing is an error', () =
 });
 
 test('LuaTeX wraps a long error line after 80 characters: the file is still found', () => {
-  const root = 'C:/Users/someone/AppData/Roaming/org.matily.texowl/projects/0a9e7dac-82f0-428d-93d0-904e9ff8d8e1';
+  const root = 'C:/Users/someone/AppData/Roaming/io.github.hridoy100.typetex/projects/0a9e7dac-82f0-428d-93d0-904e9ff8d8e1';
   const error = `${root}/chapters/intro.tex:3: Undefined control sequence.`;
   const wrapped = [error.slice(0, 80), error.slice(80, 160), error.slice(160)].filter(Boolean);
   assert.equal(wrapped[0].length, 80);

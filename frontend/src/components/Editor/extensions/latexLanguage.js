@@ -1,8 +1,9 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { StreamLanguage } from '@codemirror/language';
 import { Tag } from '@lezer/highlight';
 
 /**
- * TexOwl's own LaTeX and BibTeX tokenizers.
+ * TypeTeX's own LaTeX and BibTeX tokenizers.
  *
  * The legacy stex mode only separates commands, brackets and comments. These
  * parsers tell apart the token kinds the Dusk Contrast palette colors:

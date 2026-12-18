@@ -1,6 +1,7 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * What a request may name, on the real server: never Git data, however the
- * path is spelled; files that are in the folder under names TexOwl would not
+ * path is spelled; files that are in the folder under names TypeTeX would not
  * make itself; a file standing where a folder is needed; text that is not
  * text; and names that change only their capitals.
  *
@@ -17,7 +18,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 3787;
 const BASE = `http://localhost:${PORT}/api`;
 const DATA = path.join(__dirname, '..', 'data-paths-test');
-const LOCAL = { 'Content-Type': 'application/json', 'X-TexOwl': '1' };
+const LOCAL = { 'Content-Type': 'application/json', 'X-TypeTeX': '1' };
 
 let server;
 
@@ -131,7 +132,7 @@ test('a file that is in the folder is saved under the name it has', async () => 
   assert.equal(shown.status, 200, shown.text);
   assert.equal(shown.body.data.content, 'after\n');
 
-  // A new file still needs a name TexOwl makes.
+  // A new file still needs a name TypeTeX makes.
   const fresh = await call(fileUrl(project.id, '-new.tex'), { method: 'PUT', body: { content: 'x\n' } });
   assert.equal(fresh.status, 400, fresh.text);
   assert.ok(!fs.existsSync(path.join(dir, '-new.tex')));

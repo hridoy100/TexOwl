@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * The save tracker's one rule: an edit is forgotten only when the disk has
  * it or the user dropped it. Each test below is a way that rule was (or
@@ -53,7 +54,7 @@ function fakeServer(files = {}) {
     save(client, request) {
       server.log.push({ client, ...request });
       const { path, content, baseVersion, force, overVersion } = request;
-      if (server.down) return { type: 'failed', message: 'TexOwl could not reach its local server.' };
+      if (server.down) return { type: 'failed', message: 'TypeTeX could not reach its local server.' };
       if (server.stale && !request.how?.http) return { type: 'stale', generation: 7 };
       if (server.status.has(path)) return { type: 'failed', status: server.status.get(path), message: `status ${server.status.get(path)}` };
       // As backend/src/services/fileVersions.js: a forced save replaces the
@@ -254,7 +255,7 @@ test('a normal leave saves the edit and leaves nothing behind for the next windo
   assert.equal(server.disk.get('main.tex'), 'new');
   // Even if the page died before the reply (storage still holds the text),
   // the next window sees it is on disk and asks nothing.
-  first.store.setItem('texowl-unsaved:p1', JSON.stringify({ 'main.tex': { content: 'new', baseVersion: versionOf('old') } }));
+  first.store.setItem('typetex-unsaved:p1', JSON.stringify({ 'main.tex': { content: 'new', baseVersion: versionOf('old') } }));
   const next = open(server, { store: first.store });
   await next.tracker.restore();
   assert.deepEqual(next.kept(), {});
@@ -308,7 +309,7 @@ test('kept entries that are not real file paths are dropped; one that can never 
   // text quietly lost it, so the user is asked once instead.
   const server = fakeServer({ 'main.tex': 'old', 'notes.exe': 'bin' });
   const store = fakeStore();
-  store.setItem('texowl-unsaved:p1', JSON.stringify({
+  store.setItem('typetex-unsaved:p1', JSON.stringify({
     null: { content: '', baseVersion: null },
     undefined: { content: 'x', baseVersion: null },
     'notes.exe': { content: 'x', baseVersion: versionOf('bin') },
@@ -988,7 +989,7 @@ test('kept text for a file that can no longer be read as text is asked about, no
   // server was down; the kept edit vanished without a word.
   const server = fakeServer({ 'sec.tex': 'old' });
   const store = fakeStore();
-  store.setItem('texowl-unsaved:p1', JSON.stringify({
+  store.setItem('typetex-unsaved:p1', JSON.stringify({
     'sec.tex': { content: 'old % KEPT', baseVersion: versionOf('old') },
   }));
   const { tracker, events, kept, clock } = open(server, {

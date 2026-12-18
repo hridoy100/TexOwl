@@ -1,12 +1,13 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Lite / Full TeX install plans for each platform.
  *
- * A plan is a list of steps. "run" steps TexOwl can execute itself: they
+ * A plan is a list of steps. "run" steps TypeTeX can execute itself: they
  * need no administrator password and go through a signed system package
  * manager or the distribution's own tool. "manual" steps need admin rights
- * (sudo, a macOS .pkg); TexOwl shows the exact command for the user to run
+ * (sudo, a macOS .pkg); TypeTeX shows the exact command for the user to run
  * in their own terminal, where the operating system asks for the password.
- * TexOwl never handles a password.
+ * TypeTeX never handles a password.
  */
 
 const WINGET_FLAGS = ['--exact', '--source', 'winget', '--accept-package-agreements', '--accept-source-agreements', '--disable-interactivity'];
@@ -32,7 +33,7 @@ function windowsPlans(managers, distKind) {
       run('Update the MiKTeX package database', 'miktex', ['packages', 'update-package-database'], { optional: true, timeoutMs: 15 * 60 * 1000 }),
     ]
     : [manual('Download and run the MiKTeX installer', 'https://miktex.org/download', { link: true })];
-  const perlNote = 'latexmk needs Perl. If TexOwl reports Perl as missing after the install, use the Install Strawberry Perl button.';
+  const perlNote = 'latexmk needs Perl. If TypeTeX reports Perl as missing after the install, use the Install Strawberry Perl button.';
   return {
     lite: {
       id: 'lite',
@@ -53,7 +54,7 @@ function windowsPlans(managers, distKind) {
       size: 'about 5 GB or more on disk',
       time: '30–90 minutes, depending on your connection',
       offline: true,
-      summary: 'Every package, downloaded once. After that, TexOwl works without internet.',
+      summary: 'Every package, downloaded once. After that, TypeTeX works without internet.',
       license: LICENSES.miktex,
       steps: hasWinget || haveMiktex
         ? [...miktexSteps, run('Download every MiKTeX package', 'miktex', ['packages', 'upgrade', 'complete'], { timeoutMs: 4 * 60 * 60 * 1000 })]
@@ -74,7 +75,7 @@ function macPlans(managers) {
       size: 'about 300 MB, growing as you add packages',
       time: 'a few minutes',
       offline: false,
-      summary: 'A small TeX Live. TexOwl offers to install any missing package when a compile needs it.',
+      summary: 'A small TeX Live. TypeTeX offers to install any missing package when a compile needs it.',
       license: LICENSES.texlive,
       steps: [
         brew
@@ -116,7 +117,7 @@ function linuxPlans(managers) {
     pacman: 'sudo pacman -S --needed texlive-meta biber',
   }[pm];
   const fallback = manual('Follow the TeX Live quick install guide', 'https://www.tug.org/texlive/quickinstall.html', { link: true });
-  const distroNote = 'Your system package manager owns this TeX Live, so TexOwl cannot add single packages to it later. Choose Full if you can spare the space.';
+  const distroNote = 'Your system package manager owns this TeX Live, so TypeTeX cannot add single packages to it later. Choose Full if you can spare the space.';
   return {
     lite: {
       id: 'lite',

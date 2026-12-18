@@ -1,4 +1,6 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import 'dotenv/config';
+import './config/legacyEnv.js';
 import app from './app.js';
 import { WebSocketServer } from 'ws';
 import http from 'http';
@@ -68,6 +70,6 @@ async function start() {
 }
 
 start().catch((error) => {
-  console.error('TexOwl startup failed:', error);
+  console.error('TypeTeX startup failed:', error);
   process.exitCode = 1;
 });

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -58,9 +59,9 @@ if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 app.use(express.json({ limit: '3mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Every request that changes something must come from TexOwl's own page
-// (X-TexOwl header, local Origin). Otherwise any web site could create,
-// edit or delete projects with a plain form post while TexOwl is running.
+// Every request that changes something must come from TypeTeX's own page
+// (X-TypeTeX header, local Origin). Otherwise any web site could create,
+// edit or delete projects with a plain form post while TypeTeX is running.
 app.use('/api', guardWrites);
 
 // Routes
@@ -76,7 +77,7 @@ app.use('/api/sync', syncRouter);
 app.use('/api/github', githubRouter);
 
 // Mirror projects into the cloud sync folder after changes
-if (process.env.NODE_ENV !== 'test' || process.env.TEXOWL_SYNC_IN_TESTS === '1') startSyncService();
+if (process.env.NODE_ENV !== 'test' || process.env.TYPETEX_SYNC_IN_TESTS === '1') startSyncService();
 
 // A project's "last modified" follows its content: every edit, upload, rename,
 // delete, restore or import passes through the history service.
@@ -96,7 +97,7 @@ app.get('/api/doctor', async (req, res, next) => {
 
 // Healthcheck
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'TexOwl backend is running' });
+  res.json({ status: 'ok', message: 'TypeTeX backend is running' });
 });
 
 // An unknown API address is "not found" in JSON. Without this the

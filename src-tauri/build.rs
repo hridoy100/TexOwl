@@ -1,5 +1,6 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 fn main() {
-    // TexOwl's own commands are listed here so that they can be allowed for
+    // TypeTeX's own commands are listed here so that they can be allowed for
     // the local backend's page only (see capabilities/app.json).
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
         tauri_build::AppManifest::new().commands(&[

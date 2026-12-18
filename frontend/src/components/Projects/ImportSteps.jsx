@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle, CheckCircle2, ChevronRight, FileArchive, Github, KeyRound, Loader2, Lock, Plus, Search, Upload,
@@ -8,7 +9,7 @@ import api from '../../services/api.js';
 import { COMPILERS } from '../../../../shared/constants.js';
 import LocationPicker from './LocationPicker.jsx';
 
-const errorMessage = (err, fallback) => err?.response?.data?.message || (err?.code === 'ERR_NETWORK' ? 'TexOwl could not reach its backend.' : fallback);
+const errorMessage = (err, fallback) => err?.response?.data?.message || (err?.code === 'ERR_NETWORK' ? 'TypeTeX could not reach its backend.' : fallback);
 
 const sizeLabel = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
 
@@ -116,7 +117,7 @@ export function UploadImportStep({ onBack, onImported }) {
       <div className="mb-8">
         <h3 className="text-2xl font-bold text-ink mb-2">Upload a project</h3>
         <p className="text-muted text-sm">
-          A .zip downloaded from Overleaf (Menu → Download → Source), from GitHub, or any zipped folder. TexOwl finds the main file and compiler for you.
+          A .zip downloaded from Overleaf (Menu → Download → Source), from GitHub, or any zipped folder. TypeTeX finds the main file and compiler for you.
         </p>
       </div>
 
@@ -240,7 +241,7 @@ export function GithubImportStep({ onBack, onImported }) {
       <BackButton onClick={onBack} disabled={busy} />
       <div className="mb-8">
         <h3 className="text-2xl font-bold text-ink mb-2">Import from GitHub</h3>
-        <p className="text-muted text-sm">TexOwl downloads the latest version of the repository into a new project. Your GitHub repository is not changed.</p>
+        <p className="text-muted text-sm">TypeTeX downloads the latest version of the repository into a new project. Your GitHub repository is not changed.</p>
       </div>
 
       <div className="space-y-6 flex-1">
@@ -311,7 +312,7 @@ export function GithubImportStep({ onBack, onImported }) {
           {showPrivate && (
             <div className="px-5 pb-5 space-y-3 text-sm text-muted">
               {account?.connected ? (
-                <p>TexOwl uses your GitHub account for this download. To use a different account for this one repository, paste an access token:</p>
+                <p>TypeTeX uses your GitHub account for this download. To use a different account for this one repository, paste an access token:</p>
               ) : account?.configured ? (
                 <>
                   <button
@@ -340,7 +341,7 @@ export function GithubImportStep({ onBack, onImported }) {
               <p className="text-xs">
                 Create a fine-grained token at{' '}
                 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer" className="text-accent hover:underline">github.com/settings/personal-access-tokens</a>
-                {' '}with read-only <b>Contents</b> access to this repository. TexOwl uses it for this download only and does not save it.
+                {' '}with read-only <b>Contents</b> access to this repository. TypeTeX uses it for this download only and does not save it.
               </p>
             </div>
           )}
@@ -386,7 +387,7 @@ export function ImportResult({ result, onOpen }) {
           {skipped.length} file{skipped.length === 1 ? ' was' : 's were'} left out
         </p>
         <p className="text-xs text-muted mb-3">
-          TexOwl keeps LaTeX sources, bibliographies and PDF, PNG, JPG, WebP or EPS images. If the document uses one of these files, convert it (for example .svg to .pdf) and upload it in the editor.
+          TypeTeX keeps LaTeX sources, bibliographies and PDF, PNG, JPG, WebP or EPS images. If the document uses one of these files, convert it (for example .svg to .pdf) and upload it in the editor.
         </p>
         <ul className="max-h-56 overflow-y-auto space-y-1.5 text-xs">
           {skipped.map((s) => (

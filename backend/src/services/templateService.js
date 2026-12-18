@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -20,7 +21,7 @@ export function copyTemplate(projectId, templateId = 'article') {
 
   if (!fs.existsSync(templateDir)) {
     // Fallback: create a minimal main.tex
-    const defaultContent = `\\documentclass{article}\n\\begin{document}\n\nHello, TexOwl!\n\n\\end{document}\n`;
+    const defaultContent = `\\documentclass{article}\n\\begin{document}\n\nHello, TypeTeX!\n\n\\end{document}\n`;
     fs.writeFileSync(path.join(projectDir, 'main.tex'), defaultContent);
     return [{ path: 'main.tex', type: 'tex' }];
   }

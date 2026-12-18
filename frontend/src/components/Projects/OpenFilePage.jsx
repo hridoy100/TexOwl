@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertTriangle, Copy, FileText, FolderOpen, Loader2 } from 'lucide-react';
@@ -30,7 +31,7 @@ export default function OpenFilePage() {
         setProblem(err.response.data);
         setPhase('choose');
       } else {
-        setProblem({ message: errorMessage(err, 'TexOwl could not open this file.') });
+        setProblem({ message: errorMessage(err, 'TypeTeX could not open this file.') });
         setPhase('error');
       }
     }
@@ -62,8 +63,8 @@ export default function OpenFilePage() {
       {phase === 'choose' && (
         <div className="space-y-5">
           <p className="text-sm text-muted">
-            This file is in <span className="font-mono text-ink">{problem.folder}</span>, which TexOwl does not open as a
-            project because {problem.reason === 'too-big' ? 'it is too big' : problem.reason === 'contains-projects' ? 'it contains other TexOwl projects' : 'it holds more than one document'}.
+            This file is in <span className="font-mono text-ink">{problem.folder}</span>, which TypeTeX does not open as a
+            project because {problem.reason === 'too-big' ? 'it is too big' : problem.reason === 'contains-projects' ? 'it contains other TypeTeX projects' : 'it holds more than one document'}.
           </p>
           <p className="text-sm text-muted">
             Tip: keep each document in its own folder (with its figures and .bib files), then open it again to edit it where it is.
@@ -78,7 +79,7 @@ export default function OpenFilePage() {
           </div>
           <p className="flex items-start gap-2 text-xs text-muted">
             <FolderOpen size={14} className="mt-px flex-shrink-0" />
-            The copy is kept in TexOwl&apos;s projects folder. The original file is not changed.
+            The copy is kept in TypeTeX&apos;s projects folder. The original file is not changed.
           </p>
         </div>
       )}

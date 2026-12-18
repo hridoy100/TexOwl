@@ -1,12 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TexOwl">
-  <rect width="64" height="64" rx="14" fill="#0C1B26"/>
-  <g transform="translate(4 9.6) scale(.0875)">
-    <path fill="#EAF2F6" d="M182 52h-25c-44 0-68 27-68 74v48c0 32-12 47-42 56l-17 5v42l17 5c30 9 42 24 42 56v48c0 47 24 74 68 74h25v-50h-15c-18 0-27-10-27-31v-50c0-35-14-59-43-73 29-14 43-38 43-73v-50c0-21 9-31 27-31h15V52Z"/>
-    <path fill="#EAF2F6" d="M458 52h25c44 0 68 27 68 74v48c0 32 12 47 42 56l17 5v42l-17 5c-30 9-42 24-42 56v48c0 47-24 74-68 74h-25v-50h15c18 0 27-10 27-31v-50c0-35 14-59 43-73-29-14-43-38-43-73v-50c0-21-9-31-27-31h-15V52Z"/>
-    <circle cx="247" cy="232" r="37" fill="none" stroke="#2FBFA0" stroke-width="16"/>
-    <circle cx="393" cy="232" r="37" fill="none" stroke="#2FBFA0" stroke-width="16"/>
-    <circle cx="247" cy="232" r="13" fill="#EAF2F6"/>
-    <circle cx="393" cy="232" r="13" fill="#EAF2F6"/>
-    <path d="M320 279h34l-34 60-34-60h34Z" fill="#E3C57E"/>
-  </g>
-</svg>
+<!-- TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="TypeTeX"><!-- TypeTeX logo. Copyright (C) 2026 the TypeTeX contributors. GNU AGPL v3. -->
+<rect width="256" height="256" rx="56" fill="#1E1B4B"/><g fill="none" stroke-linecap="round"><path d="M84 156H172" stroke="#818CF8" stroke-width="20"/><path d="M128 120V192" stroke="#1E1B4B" stroke-width="44" stroke-linecap="butt"/><path d="M128 96V204" stroke="#F8FAFC" stroke-width="28"/><path d="M60 86H196" stroke="#1E1B4B" stroke-width="44"/><path d="M60 86H196" stroke="#A5B4FC" stroke-width="28"/></g></svg>

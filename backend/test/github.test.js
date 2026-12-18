@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * "Sign in with GitHub" (device flow) against a fake GitHub on 127.0.0.1.
  *
@@ -58,7 +59,7 @@ before(async () => {
 async function startServer(port, name, extraEnv = {}) {
   const child = spawn(process.execPath, ['src/index.js'], {
     cwd: path.join(__dirname, '..'),
-    env: { ...process.env, PORT: String(port), DATA_DIR: path.join(ROOT, name), NODE_ENV: 'production', TEXOWL_TEST_GITHUB: fakeBase, ...extraEnv },
+    env: { ...process.env, PORT: String(port), DATA_DIR: path.join(ROOT, name), NODE_ENV: 'production', TYPETEX_TEST_GITHUB: fakeBase, ...extraEnv },
     stdio: ['ignore', 'pipe', 'pipe'],
     windowsHide: true,
   });
@@ -72,7 +73,7 @@ async function startServer(port, name, extraEnv = {}) {
     await new Promise((r) => setTimeout(r, 250));
   }
   const call = async (url, { method = 'GET', local = true } = {}) => {
-    const resp = await fetch(`${base}${url}`, { method, headers: local ? { 'X-TexOwl': '1' } : {} });
+    const resp = await fetch(`${base}${url}`, { method, headers: local ? { 'X-TypeTeX': '1' } : {} });
     const text = await resp.text();
     return { status: resp.status, body: text ? JSON.parse(text) : null, text };
   };
@@ -95,7 +96,7 @@ after(async () => {
 });
 
 test('GitHub sign-in is local-only and hidden when no Client ID is set', async () => {
-  const { call, stop } = await startServer(3793, 'unconfigured', { TEXOWL_GITHUB_CLIENT_ID: '' });
+  const { call, stop } = await startServer(3793, 'unconfigured', { TYPETEX_GITHUB_CLIENT_ID: '' });
   try {
     assert.equal((await call('/github', { local: false })).status, 403);
     const status = await call('/github');
@@ -111,7 +112,7 @@ test('GitHub sign-in is local-only and hidden when no Client ID is set', async (
 });
 
 test('device flow connects, stores the token encrypted, and survives a restart with the same key', async () => {
-  const env = { TEXOWL_GITHUB_CLIENT_ID: 'test-client', TEXOWL_VAULT_KEY: KEY };
+  const env = { TYPETEX_GITHUB_CLIENT_ID: 'test-client', TYPETEX_VAULT_KEY: KEY };
   const accountFile = path.join(ROOT, 'flow', 'github-account.json');
 
   let server = await startServer(3792, 'flow', env);
@@ -149,7 +150,7 @@ test('device flow connects, stores the token encrypted, and survives a restart w
   }
 
   // A different key (keychain reset, or another user): the file is useless.
-  server = await startServer(3792, 'flow', { ...env, TEXOWL_VAULT_KEY: crypto.randomBytes(32).toString('hex') });
+  server = await startServer(3792, 'flow', { ...env, TYPETEX_VAULT_KEY: crypto.randomBytes(32).toString('hex') });
   try {
     assert.equal((await server.call('/github')).body.data.connected, false);
   } finally {
@@ -169,7 +170,7 @@ test('device flow connects, stores the token encrypted, and survives a restart w
 });
 
 test('without a keychain key the sign-in is kept in memory only', async () => {
-  const { call, stop } = await startServer(3791, 'memory', { TEXOWL_GITHUB_CLIENT_ID: 'test-client', TEXOWL_VAULT_KEY: '' });
+  const { call, stop } = await startServer(3791, 'memory', { TYPETEX_GITHUB_CLIENT_ID: 'test-client', TYPETEX_VAULT_KEY: '' });
   try {
     const started = await call('/github/device', { method: 'POST' });
     const polled = await call(`/github/device/${started.body.data.id}/poll`, { method: 'POST' });

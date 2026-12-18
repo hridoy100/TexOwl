@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import fs from 'fs';
 import { EventEmitter } from 'events';
 import path from 'path';
@@ -23,11 +24,11 @@ const execFileAsync = promisify(execFile);
 export const historyEvents = new EventEmitter();
 historyEvents.setMaxListeners(20);
 const GIT = process.env.GIT_EXECUTABLE || 'git';
-const HISTORY_AUTHOR_NAME = process.env.TEXOWL_HISTORY_AUTHOR_NAME || 'TexOwl History';
-const HISTORY_AUTHOR_EMAIL = process.env.TEXOWL_HISTORY_AUTHOR_EMAIL || 'history@texowl.local';
-const AUTOSAVE_IDLE_MS = Math.max(5_000, Number(process.env.TEXOWL_HISTORY_IDLE_MS) || 45_000);
-const AUTOSAVE_MAX_MS = Math.max(AUTOSAVE_IDLE_MS, Number(process.env.TEXOWL_HISTORY_MAX_MS) || 300_000);
-const BACKUP_DELAY_MS = Math.max(5_000, Number(process.env.TEXOWL_BACKUP_DELAY_MS) || 300_000);
+const HISTORY_AUTHOR_NAME = process.env.TYPETEX_HISTORY_AUTHOR_NAME || 'TypeTeX History';
+const HISTORY_AUTHOR_EMAIL = process.env.TYPETEX_HISTORY_AUTHOR_EMAIL || 'history@typetex.local';
+const AUTOSAVE_IDLE_MS = Math.max(5_000, Number(process.env.TYPETEX_HISTORY_IDLE_MS) || 45_000);
+const AUTOSAVE_MAX_MS = Math.max(AUTOSAVE_IDLE_MS, Number(process.env.TYPETEX_HISTORY_MAX_MS) || 300_000);
+const BACKUP_DELAY_MS = Math.max(5_000, Number(process.env.TYPETEX_BACKUP_DELAY_MS) || 300_000);
 const MAX_GIT_OUTPUT = 16 * 1024 * 1024;
 
 const queues = new Map();
@@ -35,7 +36,7 @@ const checkpointTimers = new Map();
 const backupTimers = new Map();
 const generations = new Map();
 
-// History is kept with Git. TexOwl works without it (no history then), so a
+// History is kept with Git. TypeTeX works without it (no history then), so a
 // computer without Git can still create and edit projects.
 let gitCheck = null;
 export function historyAvailable() {
@@ -46,7 +47,7 @@ export function historyAvailable() {
 function historyUnavailable() {
   return Object.assign(new Error(
     'Project history needs Git, which was not found on this computer. '
-    + 'Install Git from https://git-scm.com and restart TexOwl. Your projects work normally without it.',
+    + 'Install Git from https://git-scm.com and restart TypeTeX. Your projects work normally without it.',
   ), { status: 503, code: 'HISTORY_UNAVAILABLE' });
 }
 
@@ -135,7 +136,7 @@ function cleanText(value, fallback, maxLength = 120) {
 }
 
 const HISTORY_EXCLUDES = [
-  '# Written by TexOwl: build files are not part of the history',
+  '# Written by TypeTeX: build files are not part of the history',
   ...IGNORED_BUILD_SUFFIXES.map((suffix) => `*${suffix}`),
   '',
 ].join('\n');
@@ -172,7 +173,7 @@ async function ensureRepositoryInternal(projectId) {
     await runGit(projectId, ['config', 'receive.denyCurrentBranch', 'ignore'], { workTree: false });
   }
 
-  // TexOwl restores the exact repository bytes on every platform. Inherit no
+  // TypeTeX restores the exact repository bytes on every platform. Inherit no
   // machine-global line-ending conversion (especially core.autocrlf on Windows).
   await runGit(projectId, ['config', 'core.autocrlf', 'false'], { workTree: false });
   await runGit(projectId, ['config', 'core.eol', 'lf'], { workTree: false });
@@ -264,7 +265,7 @@ function filesInside(root, folder) {
 /**
  * Record the files of folders that are Git repositories of their own, as
  * ordinary files: new and changed ones are added, ones no longer on disk are
- * removed. A placeholder an older TexOwl recorded for such a folder goes.
+ * removed. A placeholder an older TypeTeX recorded for such a folder goes.
  */
 async function recordNestedFiles(projectId, folders) {
   if (!folders.length) return;
@@ -332,7 +333,7 @@ function linkChecker(root) {
 function linkedPathError(link) {
   return Object.assign(new Error(
     `This version has files inside "${link}", which is a link to a folder outside the project. `
-    + 'TexOwl will not write through it. Remove the link from the project folder, then restore again.',
+    + 'TypeTeX will not write through it. Remove the link from the project folder, then restore again.',
   ), { status: 400 });
 }
 
@@ -341,7 +342,7 @@ async function checkpointInternal(projectId, options = {}) {
   clearStaleIndexLock(projectId);
   const { links, nested } = scanProjectFolder(projectPath(projectId));
   if (links.length) {
-    // Drop anything an older TexOwl already recorded through a link.
+    // Drop anything an older TypeTeX already recorded through a link.
     await runGit(projectId, ['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ...links.map((link) => `:(literal)${link}`)]);
   }
   if (options.forget?.length) {
@@ -375,11 +376,11 @@ async function checkpointInternal(projectId, options = {}) {
 
   const trigger = cleanText(options.trigger, 'manual', 40).toLowerCase();
   const label = options.label ? cleanText(options.label, '', 100) : '';
-  const subject = cleanText(options.message, label ? `Version: ${label}` : 'TexOwl checkpoint');
-  const metadata = [`TexOwl-Trigger: ${trigger}`];
-  if (label) metadata.push(`TexOwl-Label: ${label}`);
+  const subject = cleanText(options.message, label ? `Version: ${label}` : 'TypeTeX checkpoint');
+  const metadata = [`TypeTeX-Trigger: ${trigger}`];
+  if (label) metadata.push(`TypeTeX-Label: ${label}`);
   // --no-verify: a global hook of the user's (core.hooksPath) must not block
-  // TexOwl's private history.
+  // TypeTeX's private history.
   const args = ['commit', '--no-gpg-sign', '--no-verify', '-m', subject, '-m', metadata.join('\n')];
   if (!changed) args.push('--allow-empty');
   await runGit(projectId, args);
@@ -466,8 +467,8 @@ export async function tryProjectCheckpoint(projectId, options = {}) {
 
 function parseMetadata(body) {
   return {
-    trigger: body.match(/^TexOwl-Trigger:\s*(.+)$/mi)?.[1]?.trim() || 'external',
-    label: body.match(/^TexOwl-Label:\s*(.+)$/mi)?.[1]?.trim() || null,
+    trigger: body.match(/^(?:TypeTeX|TexOwl)-Trigger:\s*(.+)$/mi)?.[1]?.trim() || 'external',
+    label: body.match(/^(?:TypeTeX|TexOwl)-Label:\s*(.+)$/mi)?.[1]?.trim() || null,
   };
 }
 
@@ -590,7 +591,7 @@ export function createRevisionArchive(projectId, revision) {
 }
 
 /**
- * The tree a whole-project restore writes. Older TexOwl recorded a folder
+ * The tree a whole-project restore writes. Older TypeTeX recorded a folder
  * that is a Git repository of its own as one link to a commit of that
  * repository, not as files. Such a version says nothing about the folder's
  * files, so restoring it leaves them as they are now; taken literally, it

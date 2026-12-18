@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import express from 'express';
 import db from '../db/database.js';
 import fs from 'fs';
@@ -637,7 +638,7 @@ router.delete('/:path(*)', async (req, res) => {
       console.error('[history pre-delete]', error.message);
       return res.status(503).json({
         error: true,
-        message: 'Nothing was deleted: TexOwl could not save the safety copy in Project history first. Try again in a moment.',
+        message: 'Nothing was deleted: TypeTeX could not save the safety copy in Project history first. Try again in a moment.',
       });
     }
 

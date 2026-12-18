@@ -1,10 +1,11 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * Opening a .tex file from the computer ("Open with TexOwl", double-click).
+ * Opening a .tex file from the computer ("Open with TypeTeX", double-click).
  *
- * 1. The file is already part of a TexOwl project: open that project.
+ * 1. The file is already part of a TypeTeX project: open that project.
  * 2. Otherwise its folder becomes a project, edited in place (like the
  *    projects saved in "A folder I choose"). The folder is never moved,
- *    copied or deleted; TexOwl's history and build files stay in its data
+ *    copied or deleted; TypeTeX's history and build files stay in its data
  *    directory.
  * 3. A folder that is not a project folder (the home folder, Desktop,
  *    Downloads, a drive root...) or that is too big is not taken over:
@@ -41,7 +42,7 @@ function validateFile(input) {
   const raw = typeof input === 'string' ? input.trim() : '';
   if (!raw || !path.isAbsolute(raw)) throw fail(400, 'Open a file by its full path.');
   const file = path.resolve(raw);
-  if (!OPENABLE.test(file)) throw fail(400, 'TexOwl opens LaTeX files (.tex).');
+  if (!OPENABLE.test(file)) throw fail(400, 'TypeTeX opens LaTeX files (.tex).');
   let stat;
   try { stat = fs.statSync(file); } catch { throw fail(404, `${file} does not exist.`); }
   if (!stat.isFile()) throw fail(400, `${file} is not a file.`);
@@ -86,7 +87,7 @@ function inspectFolder(folder) {
   if (path.parse(folder).root === folder) return { reason: 'root' };
   if (generalFolders().some((g) => caseFold(g) === caseFold(folder))) return { reason: 'general' };
   if (inside(folder, dataDir)) return { reason: 'general' };
-  // A folder holding other TexOwl projects is not one project itself.
+  // A folder holding other TypeTeX projects is not one project itself.
   if (customProjectFolders().some(([, f]) => inside(f, folder))) return { reason: 'contains-projects' };
 
   const files = [];
@@ -118,7 +119,7 @@ function inspectFolder(folder) {
 const REASONS = {
   root: 'it is the top of a drive',
   general: 'it holds more than one document',
-  'contains-projects': 'it contains other TexOwl projects',
+  'contains-projects': 'it contains other TypeTeX projects',
   'too-big': `it has more than ${FILE_LIMITS.maxProjectFiles} files or ${Math.round(FILE_LIMITS.maxProjectBytes / 1024 / 1024)} MB`,
 };
 
@@ -206,7 +207,7 @@ async function adoptFolder(folder, file, files) {
     })();
     await ensureProjectHistory(id);
   } catch (error) {
-    // Undo TexOwl's records only: the user's folder is left exactly as it was.
+    // Undo TypeTeX's records only: the user's folder is left exactly as it was.
     try {
       db.prepare('DELETE FROM files WHERE project_id = ?').run(id);
       db.prepare('DELETE FROM projects WHERE id = ?').run(id);
@@ -220,7 +221,7 @@ async function adoptFolder(folder, file, files) {
 
 /**
  * Open a .tex file. mode "auto" opens or adopts its folder; mode "copy"
- * copies just this file into a new project in TexOwl's projects folder.
+ * copies just this file into a new project in TypeTeX's projects folder.
  * Throws 409 { code: 'OPEN_AS_COPY', folder, reason } when the folder
  * should not be taken over.
  */
@@ -241,7 +242,7 @@ export async function openTexFile(input, { mode = 'auto' } = {}) {
   const folder = projectFolderFor(file);
   const { reason, files } = inspectFolder(folder);
   if (reason) {
-    throw fail(409, `TexOwl will not open ${folder} as a project because ${REASONS[reason]}.`, {
+    throw fail(409, `TypeTeX will not open ${folder} as a project because ${REASONS[reason]}.`, {
       code: 'OPEN_AS_COPY', folder, reason,
     });
   }

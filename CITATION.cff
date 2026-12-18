@@ -1,14 +1,16 @@
+# TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 cff-version: 1.2.0
-message: "If you use or build on TexOwl, please cite it as below."
-title: "TexOwl: a free, offline LaTeX editor"
-abstract: "TexOwl is a free, open-source LaTeX editor for Windows, macOS and Linux that works like Overleaf but compiles on the user's own computer."
+message: "If you use or build on TypeTeX, please cite it as below. TypeTeX is based on TexOwl by Ripon Chandra Malo and Matily (https://github.com/MatilyLabs/TexOwl)."
+title: "TypeTeX: a free, offline LaTeX editor"
+abstract: "TypeTeX is a free, open-source LaTeX editor for Windows, macOS and Linux that works like Overleaf but compiles on the user's own computer."
 type: software
 authors:
+  - name: "TypeTeX contributors"
   - family-names: "Malo"
     given-names: "Ripon Chandra"
   - name: "Matily"
     website: "https://matily.org"
-repository-code: "https://github.com/MatilyLabs/TexOwl"
+repository-code: "https://github.com/hridoy100/TexOwl"
 license: AGPL-3.0-only
 version: 1.0.3
 date-released: 2026-12-08

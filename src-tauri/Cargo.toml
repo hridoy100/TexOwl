@@ -1,10 +1,11 @@
+# TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 [package]
-name = "texowl"
+name = "typetex"
 version = "1.0.3"
-description = "TexOwl: a free, offline LaTeX editor"
-authors = ["Ripon Chandra Malo", "Matily"]
+description = "TypeTeX: a free, offline LaTeX editor"
+authors = ["TypeTeX contributors", "Ripon Chandra Malo (TexOwl)", "Matily (TexOwl)"]
 license = "AGPL-3.0-only"
-repository = "https://github.com/MatilyLabs/TexOwl"
+repository = "https://github.com/hridoy100/TexOwl"
 edition = "2021"
 
 [build-dependencies]

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import api from '../../services/api.js';
 import { projectFileUrl } from '../../services/files.js';
@@ -298,7 +299,7 @@ export default function Sidebar({
       console.error(err);
       await dialog.alert({
         title: 'Upload could not start',
-        message: err.response?.data?.message || 'TexOwl could not prepare the selected files. Check that the backend is running and try again.',
+        message: err.response?.data?.message || 'TypeTeX could not prepare the selected files. Check that the backend is running and try again.',
         tone: 'danger',
       });
     } finally {
@@ -323,7 +324,7 @@ export default function Sidebar({
       if (items.length) await uploadFiles(targetFolder, items);
     } catch (error) {
       console.error(error);
-      await dialog.alert({ title: 'Folder could not be read', message: 'TexOwl could not read the dropped files or folder.', tone: 'danger' });
+      await dialog.alert({ title: 'Folder could not be read', message: 'TypeTeX could not read the dropped files or folder.', tone: 'danger' });
     }
   }, [dialog, uploadFiles]);
 
@@ -343,7 +344,7 @@ export default function Sidebar({
       await api.post(`/projects/${projectId}/files`, { path: full });
       fetchTree();
     } catch (err) {
-      await dialog.alert({ title: 'File not created', message: err.response?.data?.message || 'TexOwl could not create this file.', tone: 'danger' });
+      await dialog.alert({ title: 'File not created', message: err.response?.data?.message || 'TypeTeX could not create this file.', tone: 'danger' });
     }
   }, [dialog, projectId, fetchTree]);
 
@@ -364,7 +365,7 @@ export default function Sidebar({
       await api.post(`/projects/${projectId}/files`, { path: full, isFolder: true });
       fetchTree();
     } catch (err) {
-      await dialog.alert({ title: 'Folder not created', message: err.response?.data?.message || 'TexOwl could not create this folder.', tone: 'danger' });
+      await dialog.alert({ title: 'Folder not created', message: err.response?.data?.message || 'TypeTeX could not create this folder.', tone: 'danger' });
     }
   }, [dialog, projectId, fetchTree]);
 
@@ -396,7 +397,7 @@ export default function Sidebar({
       onFileRenamed?.(node.path, newPath, node.type === 'folder');
       fetchTree();
     } catch (err) {
-      await dialog.alert({ title: 'Rename failed', message: err.response?.data?.message || 'TexOwl could not rename this item.', tone: 'danger' });
+      await dialog.alert({ title: 'Rename failed', message: err.response?.data?.message || 'TypeTeX could not rename this item.', tone: 'danger' });
     }
   }, [dialog, projectId, fetchTree, onFileRenamed, onBeforeFileChange]);
 
@@ -404,7 +405,7 @@ export default function Sidebar({
     const what = node.type === 'folder' ? `the folder "${node.name}" and everything inside it` : `"${node.name}"`;
     const confirmed = await dialog.confirm({
       title: `Delete ${node.type}?`,
-      message: `Delete ${what}?\n\nTexOwl will save a safety checkpoint first, so you can restore it from Project history.`,
+      message: `Delete ${what}?\n\nTypeTeX will save a safety checkpoint first, so you can restore it from Project history.`,
       confirmLabel: 'Delete',
       tone: 'danger',
     });
@@ -415,7 +416,7 @@ export default function Sidebar({
       onFileDeleted?.(node.path, node.type === 'folder', res.data?.mainFile);
       fetchTree();
     } catch (err) {
-      await dialog.alert({ title: 'Delete failed', message: err.response?.data?.message || 'TexOwl could not delete this item.', tone: 'danger' });
+      await dialog.alert({ title: 'Delete failed', message: err.response?.data?.message || 'TypeTeX could not delete this item.', tone: 'danger' });
     }
   }, [dialog, projectId, fetchTree, onFileDeleted, onBeforeFileChange]);
 
@@ -434,7 +435,7 @@ export default function Sidebar({
       fetchTree();
     } catch (err) {
       console.error(err);
-      await dialog.alert({ title: 'Move failed', message: err.response?.data?.message || 'TexOwl could not move this file.', tone: 'danger' });
+      await dialog.alert({ title: 'Move failed', message: err.response?.data?.message || 'TypeTeX could not move this file.', tone: 'danger' });
     }
   }, [dialog, projectId, fetchTree, onFileRenamed, onBeforeFileChange]);
 
@@ -492,16 +493,16 @@ export default function Sidebar({
     const handleUpload = () => pickAndUpload('');
     const handleRefresh = () => fetchTree();
 
-    window.addEventListener('texowl:new-file', handleNewFile);
-    window.addEventListener('texowl:new-folder', handleNewFolder);
-    window.addEventListener('texowl:upload-file', handleUpload);
-    window.addEventListener('texowl:refresh-tree', handleRefresh);
+    window.addEventListener('typetex:new-file', handleNewFile);
+    window.addEventListener('typetex:new-folder', handleNewFolder);
+    window.addEventListener('typetex:upload-file', handleUpload);
+    window.addEventListener('typetex:refresh-tree', handleRefresh);
 
     return () => {
-      window.removeEventListener('texowl:new-file', handleNewFile);
-      window.removeEventListener('texowl:new-folder', handleNewFolder);
-      window.removeEventListener('texowl:upload-file', handleUpload);
-      window.removeEventListener('texowl:refresh-tree', handleRefresh);
+      window.removeEventListener('typetex:new-file', handleNewFile);
+      window.removeEventListener('typetex:new-folder', handleNewFolder);
+      window.removeEventListener('typetex:upload-file', handleUpload);
+      window.removeEventListener('typetex:refresh-tree', handleRefresh);
     };
   }, [projectId, fetchTree, handleCreateFile, handleCreateFolder, pickAndUpload]);
 

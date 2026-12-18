@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Parse a LaTeX .log into structured {type, file, line, message} entries.
  *
@@ -174,8 +175,8 @@ export function parseLatexLog(logText, { rootDirs = [] } = {}) {
 
     if (line.trim() === 'No pages of output.') {
       // An empty document body: TeX stops without any "!" error. A draft or
-      // partial build's main file is TexOwl's generated wrapper: no link.
-      const file = mainFile && !/(^|\/)__texowl_[^/]*\.tex$/.test(mainFile) ? mainFile : null;
+      // partial build's main file is TypeTeX's generated wrapper: no link.
+      const file = mainFile && !/(^|\/)__typetex_[^/]*\.tex$/.test(mainFile) ? mainFile : null;
       entries.push({
         type: 'error',
         file,

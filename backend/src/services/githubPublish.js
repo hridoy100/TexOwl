@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Push a project to a GitHub repository.
  *
@@ -7,7 +8,7 @@
  *
  * Rules:
  * - Nothing on GitHub is ever overwritten. The new commit goes on top of
- *   what the branch holds; when that is not what TexOwl pushed last, the
+ *   what the branch holds; when that is not what TypeTeX pushed last, the
  *   push stops and the user is asked first.
  * - GitHub refuses files over 100 MB. Such files are left out of the push
  *   and named to the user; they stay in the project and its local History.
@@ -16,7 +17,7 @@
  * - The local History is never changed by anything here. The commit is made
  *   in a small repository of its own (DATA_DIR/github/<project>.git) that
  *   borrows the file contents from the History repository. It keeps one
- *   reference, to the commit the branch held when TexOwl last looked, so
+ *   reference, to the commit the branch held when TypeTeX last looked, so
  *   that the next push sends only what changed.
  */
 import fs from 'fs';
@@ -38,23 +39,23 @@ const MB = 1024 * 1024;
 // Tests run against a fake GitHub on 127.0.0.1 (see githubAccount.js) and
 // push to bare repositories in a folder next to it. Outside tests the only
 // place a push can go is https://github.com.
-const TESTING = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.TEXOWL_TEST_GITHUB || '');
-const TEST_REMOTES = TESTING && process.env.TEXOWL_TEST_GITHUB_REMOTES ? process.env.TEXOWL_TEST_GITHUB_REMOTES : null;
+const TESTING = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.TYPETEX_TEST_GITHUB || '');
+const TEST_REMOTES = TESTING && process.env.TYPETEX_TEST_GITHUB_REMOTES ? process.env.TYPETEX_TEST_GITHUB_REMOTES : null;
 const testNumber = (name, fallback) => {
   const value = TESTING ? Number.parseInt(process.env[name] || '', 10) : NaN;
   return Number.isFinite(value) && value > 0 ? value : fallback;
 };
 // GitHub's own limits: a file over 100 MB is refused, one over 50 MB is
 // accepted with a warning.
-const REFUSED_BYTES = testNumber('TEXOWL_TEST_GITHUB_REFUSED_BYTES', 100 * MB);
-const WARNED_BYTES = testNumber('TEXOWL_TEST_GITHUB_WARNED_BYTES', 50 * MB);
+const REFUSED_BYTES = testNumber('TYPETEX_TEST_GITHUB_REFUSED_BYTES', 100 * MB);
+const WARNED_BYTES = testNumber('TYPETEX_TEST_GITHUB_WARNED_BYTES', 50 * MB);
 const NETWORK_TIMEOUT_MS = 10 * 60 * 1000;
 
 const fail = (status, message, code) => Object.assign(new Error(message), { status, ...(code ? { code } : {}) });
 const signedOut = () => fail(401, 'Connect your GitHub account first.', 'GITHUB_SIGNED_OUT');
 
 const OWN_REPOSITORY = 'This project\'s folder is a Git repository of your own. Push it with your own Git tools; '
-  + 'TexOwl does not push it, so the two never disagree about what is on GitHub.';
+  + 'TypeTeX does not push it, so the two never disagree about what is on GitHub.';
 
 /* ------------------------------------------------------------------ link -- */
 
@@ -79,13 +80,13 @@ function defaultBranch(data) {
   const branch = String(data?.default_branch || '');
   if (!branch) return 'main';
   if (!BRANCH.test(branch) || branch.includes('..') || branch.endsWith('/') || branch.endsWith('.lock')) {
-    throw fail(400, 'The main branch of this repository has a name TexOwl cannot push to. '
+    throw fail(400, 'The main branch of this repository has a name TypeTeX cannot push to. '
       + 'Rename the branch on github.com (letters, digits, dots, hyphens, underscores and slashes), then choose the repository again.');
   }
   return branch;
 }
 
-/** "owner/name" as GitHub gave it, when it is a name TexOwl would accept; otherwise the fallback. */
+/** "owner/name" as GitHub gave it, when it is a name TypeTeX would accept; otherwise the fallback. */
 function repositoryName(fullName, fallback) {
   try {
     const { owner, name } = parseRepository(fullName);
@@ -200,7 +201,7 @@ async function publishTree(projectId, git, { build = true } = {}) {
     const file = line.slice(tab + 1);
     const bytes = Number(size) || 0;
     if (type !== 'blob') {
-      // A link to a commit of another repository (recorded by older TexOwl).
+      // A link to a commit of another repository (recorded by older TypeTeX).
       snapshot.skipped.push({ path: file, bytes: 0, reason: 'repository' });
     } else if (bytes > REFUSED_BYTES) {
       snapshot.skipped.push({ path: file, bytes, reason: 'too-large' });
@@ -320,7 +321,7 @@ function networkError(error, token, link) {
     return fail(413, 'GitHub refused the push because a file is larger than it allows (100 MB).');
   }
   if (/protected branch|GH006/i.test(text)) {
-    return fail(403, `The branch ${link.branch} is protected on GitHub, so TexOwl cannot push to it.`);
+    return fail(403, `The branch ${link.branch} is protected on GitHub, so TypeTeX cannot push to it.`);
   }
   if (/GH013|rule violations|push declined/i.test(text)) {
     console.error('[github push]', text.slice(0, 2000));
@@ -331,17 +332,17 @@ function networkError(error, token, link) {
     return fail(404, `GitHub has no repository ${link.repo} any more, or your account cannot reach it. Connect the project to a repository again.`);
   }
   if (/transport '[^']*' not allowed/i.test(text)) {
-    return fail(502, 'Git on this computer is set up to reach GitHub another way than https, which TexOwl does not use. '
+    return fail(502, 'Git on this computer is set up to reach GitHub another way than https, which TypeTeX does not use. '
       + 'The log has the details.');
   }
   if (/\[rejected\]|non-fast-forward|fetch first|stale info/i.test(text)) {
-    return fail(409, 'The repository on GitHub changed while TexOwl was pushing. Push again.', 'GITHUB_REMOTE_CHANGED');
+    return fail(409, 'The repository on GitHub changed while TypeTeX was pushing. Push again.', 'GITHUB_REMOTE_CHANGED');
   }
   if (/HTTP 403|returned error: 403|Permission to .* denied/i.test(text)) {
     return fail(403, `Your GitHub account may not push to ${link.repo}.`);
   }
   if (/Could not resolve host|unable to access|Failed to connect|timed out|Connection (was )?reset|SSL/i.test(text)) {
-    return fail(503, 'TexOwl could not reach github.com. Check your internet connection.');
+    return fail(503, 'TypeTeX could not reach github.com. Check your internet connection.');
   }
   console.error('[github push]', text.slice(0, 2000));
   return fail(502, 'The push to GitHub did not go through. Try again; if it keeps failing, the log has the details.');
@@ -361,7 +362,7 @@ async function networkFailure(error, token, link) {
     return checked;
   }
   return fail(403, `GitHub did not let your account reach ${link.repo}. If the repository belongs to an organisation, `
-    + 'the organisation may have to approve TexOwl first (github.com, Settings, Applications).');
+    + 'the organisation may have to approve TypeTeX first (github.com, Settings, Applications).');
 }
 
 /** The commit the branch holds on GitHub now (fetched), or null when the branch is not there yet. */
@@ -387,7 +388,7 @@ async function fetchRemoteTip(projectId, link, token) {
 }
 
 /**
- * The branch TexOwl pushed to is not on GitHub any more: it was renamed
+ * The branch TypeTeX pushed to is not on GitHub any more: it was renamed
  * (master to main, say) or deleted. Pushing to the old name would make a
  * second, unrelated branch, so the push follows the repository's default
  * branch. Returns the changed connection, or null when there is nothing to
@@ -458,7 +459,7 @@ const cleanMessage = (message) => String(message || '').replace(/[\u0000-\u0008\
 
 /**
  * Push the project as it is now. `replaceRemote`: the user was told the
- * branch holds commits TexOwl did not push and chose to put the project on
+ * branch holds commits TypeTeX did not push and chose to put the project on
  * top of them (they stay in the repository's history).
  */
 export async function pushProject(projectId, { message, replaceRemote = false } = {}) {
@@ -468,14 +469,14 @@ export async function pushProject(projectId, { message, replaceRemote = false } 
   if (!link) throw fail(409, 'Connect this project to a GitHub repository first.', 'GITHUB_NOT_LINKED');
   if (hasOwnRepository(projectId)) throw fail(409, OWN_REPOSITORY, 'GITHUB_OWN_REPOSITORY');
   const user = signedInUser();
-  const login = user?.login || 'texowl';
+  const login = user?.login || 'typetex';
   const author = {
     // Git refuses a name without a letter or digit; the account name then stands in.
     name: /[\p{L}\p{N}]/u.test(user?.name || '') ? user.name : login,
     // GitHub's own private address of the account: the commit shows as theirs.
     email: user?.id ? `${user.id}+${login}@users.noreply.github.com` : `${login}@users.noreply.github.com`,
   };
-  const subject = cleanMessage(message) || 'Update from TexOwl';
+  const subject = cleanMessage(message) || 'Update from TypeTeX';
 
   assertNotPushing(projectId);
   pushing.add(projectId);
@@ -518,7 +519,7 @@ export async function pushProject(projectId, { message, replaceRemote = false } 
       }
       if (remoteTip !== link.pushed_commit && !replaceRemote) {
         throw fail(409, link.pushed_commit
-          ? `The branch ${link.branch} of ${link.repo} has changes that were not pushed from TexOwl.`
+          ? `The branch ${link.branch} of ${link.repo} has changes that were not pushed from TypeTeX.`
           : `The repository ${link.repo} already has content on its branch ${link.branch}.`, 'GITHUB_REMOTE_CHANGED');
       }
     }

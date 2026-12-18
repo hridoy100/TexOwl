@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Tidy a TexOwl draft release after every build job has uploaded.
+# TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
+"""Tidy a TypeTeX draft release after every build job has uploaded.
 
 tauri-action names files after Rust targets (aarch64, x64, amd64) and adds
 .sig files and update packages, which makes people download the wrong
 file. This step leaves only the installers people should click, named as
 the README links them, and keeps auto-update working:
 
-- installers are renamed (TexOwl-Windows-Setup.exe, TexOwl-Mac-AppleSilicon.dmg,
-  TexOwl-Mac-Intel.dmg, TexOwl-Linux.AppImage)
+- installers are renamed (TypeTeX-Windows-Setup.exe, TypeTeX-Mac-AppleSilicon.dmg,
+  TypeTeX-Mac-Intel.dmg, TypeTeX-Linux.AppImage)
 - macOS .app.tar.gz update packages move to the `updater-packages`
   pre-release (never shown as "latest")
 - .sig files are deleted: their signatures are already inside latest.json
@@ -26,16 +27,16 @@ import subprocess
 import sys
 import tempfile
 
-REPO = os.environ.get("GH_REPO", "MatilyLabs/TexOwl")
+REPO = os.environ.get("GH_REPO", "hridoy100/TexOwl")
 UPDATER_TAG = "updater-packages"
 DL = f"https://github.com/{REPO}/releases/download/"
 
 # suffix of tauri-action's file name -> public name
 RENAME = [
-    ("-setup.exe", "TexOwl-Windows-Setup.exe"),
-    ("aarch64.dmg", "TexOwl-Mac-AppleSilicon.dmg"),
-    ("x64.dmg", "TexOwl-Mac-Intel.dmg"),
-    (".AppImage", "TexOwl-Linux.AppImage"),
+    ("-setup.exe", "TypeTeX-Windows-Setup.exe"),
+    ("aarch64.dmg", "TypeTeX-Mac-AppleSilicon.dmg"),
+    ("x64.dmg", "TypeTeX-Mac-Intel.dmg"),
+    (".AppImage", "TypeTeX-Linux.AppImage"),
 ]
 MOVE_SUFFIXES = (".app.tar.gz",)
 
@@ -45,12 +46,12 @@ def notes(tag):
     return (
         "## Download\n\n"
         "| Your computer | Download |\n|---|---|\n"
-        f"| **Windows** 10 / 11 | [TexOwl-Windows-Setup.exe]({d}TexOwl-Windows-Setup.exe) |\n"
-        f"| **Mac** with Apple Silicon (M1, M2, M3, M4) | [TexOwl-Mac-AppleSilicon.dmg]({d}TexOwl-Mac-AppleSilicon.dmg) |\n"
-        f"| **Mac** with Intel | [TexOwl-Mac-Intel.dmg]({d}TexOwl-Mac-Intel.dmg) |\n"
-        f"| **Linux** x64 | [TexOwl-Linux.AppImage]({d}TexOwl-Linux.AppImage) |\n\n"
-        "TexOwl needs a TeX distribution (MiKTeX, TeX Live or MacTeX). "
-        "If none is installed, TexOwl shows you how to install it on first start.\n\n"
+        f"| **Windows** 10 / 11 | [TypeTeX-Windows-Setup.exe]({d}TypeTeX-Windows-Setup.exe) |\n"
+        f"| **Mac** with Apple Silicon (M1, M2, M3, M4) | [TypeTeX-Mac-AppleSilicon.dmg]({d}TypeTeX-Mac-AppleSilicon.dmg) |\n"
+        f"| **Mac** with Intel | [TypeTeX-Mac-Intel.dmg]({d}TypeTeX-Mac-Intel.dmg) |\n"
+        f"| **Linux** x64 | [TypeTeX-Linux.AppImage]({d}TypeTeX-Linux.AppImage) |\n\n"
+        "TypeTeX needs a TeX distribution (MiKTeX, TeX Live or MacTeX). "
+        "If none is installed, TypeTeX shows you how to install it on first start.\n\n"
         "## What's new\n\n- \n"
     )
 
@@ -104,8 +105,8 @@ def updater_release():
         gh("release", "create", UPDATER_TAG, "--repo", REPO, "--prerelease",
            "--target", "main",
            "--title", "Auto-update packages (not for download)",
-           "--notes", "These files are used by TexOwl's built-in updater. "
-           f"To install TexOwl, go to https://github.com/{REPO}/releases/latest")
+           "--notes", "These files are used by TypeTeX's built-in updater. "
+           f"To install TypeTeX, go to https://github.com/{REPO}/releases/latest")
         return api(f"repos/{REPO}/releases/tags/{UPDATER_TAG}")
 
 
@@ -126,7 +127,7 @@ def plan_moves(tag, version, assets):
             taken.add(public)
             final[name] = f"{DL}{tag}/{public}"
         elif kind == "move":
-            public = name if version in name else name.replace("TexOwl_", f"TexOwl_{version}_", 1)
+            public = name if version in name else name.replace("TypeTeX_", f"TypeTeX_{version}_", 1)
             final[name] = f"{DL}{UPDATER_TAG}/{public}"
         elif kind == "delete":
             final[name] = None

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React from 'react';
 import {
   Bold, BookOpen, Crosshair, Heading, ImagePlus, Italic, Link,
@@ -77,7 +78,7 @@ export default function EditorToolbar({
           <span
             role="alert"
             title={saveRetrying
-              ? `${saveProblem} TexOwl keeps your text and tries again.`
+              ? `${saveProblem} TypeTeX keeps your text and tries again.`
               : `${saveProblem} The text stays in the editor, but it is not in the file.`}
             className="ml-2 rounded-full border border-danger/40 bg-danger/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-danger"
           >

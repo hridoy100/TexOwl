@@ -1,9 +1,9 @@
 {
-  "name": "texowl",
+  "name": "typetex",
   "version": "1.0.3",
   "private": true,
   "type": "module",
-  "description": "TexOwl is a free, open-source, offline LaTeX editor: an Overleaf alternative that compiles on your own computer.",
+  "description": "TypeTeX is a free, open-source, offline LaTeX editor: an Overleaf alternative that compiles on your own computer.",
   "license": "AGPL-3.0-only",
   "scripts": {
     "setup": "npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend run doctor -- --fix",
@@ -22,7 +22,7 @@
   "engines": {
     "node": ">=18"
   },
-  "homepage": "https://github.com/MatilyLabs/TexOwl#readme",
+  "homepage": "https://github.com/hridoy100/TexOwl#readme",
   "keywords": [
     "latex",
     "latex-editor",
@@ -34,7 +34,7 @@
     "latexmk",
     "thesis"
   ],
-  "author": "Ripon Chandra Malo and Matily (https://matily.org)",
+  "author": "TypeTeX contributors (based on TexOwl by Ripon Chandra Malo and Matily, https://github.com/MatilyLabs/TexOwl)",
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0"
   }

@@ -1,6 +1,7 @@
-// TexOwl desktop shell.
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
+// TypeTeX desktop shell.
 //
-// Starts TexOwl's Node backend (bundled Node runtime + backend sources from
+// Starts TypeTeX's Node backend (bundled Node runtime + backend sources from
 // the app resources) on 127.0.0.1, shows a splash page until it answers,
 // then loads the web app from it in a native window. The backend never
 // listens on the network.
@@ -39,9 +40,9 @@ struct BackendConfig {
 
 fn node_binary_name() -> &'static str {
     if cfg!(windows) {
-        "texowl-node.exe"
+        "typetex-node.exe"
     } else {
-        "texowl-node"
+        "typetex-node"
     }
 }
 
@@ -65,7 +66,7 @@ fn pick_port() -> u16 {
         .unwrap_or(PREFERRED_PORT)
 }
 
-/// True when TexOwl's backend answers its health check on `port`.
+/// True when TypeTeX's backend answers its health check on `port`.
 fn backend_ready(port: u16) -> bool {
     let addr: SocketAddr = ([127, 0, 0, 1], port).into();
     let Ok(mut stream) = TcpStream::connect_timeout(&addr, Duration::from_millis(400)) else {
@@ -79,7 +80,7 @@ fn backend_ready(port: u16) -> bool {
     }
     let mut reply = String::new();
     let _ = stream.read_to_string(&mut reply);
-    reply.starts_with("HTTP/1.") && reply.contains("TexOwl backend")
+    reply.starts_with("HTTP/1.") && reply.contains("TypeTeX backend")
 }
 
 /// Stop the backend and every TeX process it started.
@@ -116,7 +117,7 @@ fn on_path(program: &str) -> bool {
         .unwrap_or(false)
 }
 
-/// Windows: use the Git that ships with TexOwl when the computer has none
+/// Windows: use the Git that ships with TypeTeX when the computer has none
 /// (project history and GitHub import need Git). An installed Git wins,
 /// because it carries the user's GitHub sign-in.
 fn bundled_git(resources: &Path) -> Option<PathBuf> {
@@ -149,7 +150,7 @@ fn backend_path_env() -> Option<std::ffi::OsString> {
 /// sign-in it saves on disk with it. None when no keychain is available; the
 /// backend then keeps the sign-in in memory only.
 fn vault_key() -> Option<String> {
-    let entry = keyring::Entry::new("org.matily.texowl", "vault-key").ok()?;
+    let entry = keyring::Entry::new("io.github.hridoy100.typetex", "vault-key").ok()?;
     match entry.get_password() {
         Ok(key) if key.len() == 64 && key.chars().all(|c| c.is_ascii_hexdigit()) => Some(key),
         Ok(_) | Err(keyring::Error::NoEntry) => {
@@ -176,7 +177,7 @@ fn start_backend(app: &AppHandle, port: u16, log_path: &Path) -> Result<Child, S
         return Err(format!("The bundled Node runtime is missing: {}", node.display()));
     }
     if !entry.exists() {
-        return Err(format!("The TexOwl backend is missing: {}", entry.display()));
+        return Err(format!("The TypeTeX backend is missing: {}", entry.display()));
     }
 
     let data_dir = plain_path(app.path().app_data_dir().map_err(|e| e.to_string())?);
@@ -191,7 +192,7 @@ fn start_backend(app: &AppHandle, port: u16, log_path: &Path) -> Result<Child, S
         .env("HOST", "127.0.0.1")
         .env("DATA_DIR", &data_dir)
         .env("NODE_ENV", "production")
-        .env("TEXOWL_DESKTOP", "1")
+        .env("TYPETEX_DESKTOP", "1")
         .current_dir(&data_dir)
         .stdin(Stdio::null())
         .stdout(Stdio::from(log))
@@ -200,7 +201,7 @@ fn start_backend(app: &AppHandle, port: u16, log_path: &Path) -> Result<Child, S
         cmd.env("PATH", path);
     }
     if let Some(key) = vault_key() {
-        cmd.env("TEXOWL_VAULT_KEY", key);
+        cmd.env("TYPETEX_VAULT_KEY", key);
     }
     if let Some(git) = bundled_git(&resources) {
         cmd.env("GIT_EXECUTABLE", git);
@@ -216,7 +217,7 @@ fn start_backend(app: &AppHandle, port: u16, log_path: &Path) -> Result<Child, S
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         cmd.creation_flags(CREATE_NO_WINDOW);
     }
-    cmd.spawn().map_err(|e| format!("The TexOwl backend could not start: {e}"))
+    cmd.spawn().map_err(|e| format!("The TypeTeX backend could not start: {e}"))
 }
 
 /// Start the backend with the app's BackendConfig and keep its process in
@@ -238,7 +239,7 @@ fn spawn_backend(app: &AppHandle) -> Result<(), String> {
 
 fn show_startup_error(window: &WebviewWindow, message: &str, log_path: &Path) {
     let payload = serde_json::json!({ "message": message, "log": log_path.display().to_string() });
-    let _ = window.eval(format!("window.texowlStartupError && window.texowlStartupError({payload})"));
+    let _ = window.eval(format!("window.typetexStartupError && window.typetexStartupError({payload})"));
 }
 
 /// Wait for the backend, then load the app (or explain what went wrong).
@@ -259,11 +260,11 @@ fn wait_and_load(app: AppHandle, window: WebviewWindow, port: u16, log_path: Pat
                 })
                 .is_some();
             if exited {
-                show_startup_error(&window, "The TexOwl backend stopped while starting.", &log_path);
+                show_startup_error(&window, "The TypeTeX backend stopped while starting.", &log_path);
                 return;
             }
             if started.elapsed() > STARTUP_TIMEOUT {
-                show_startup_error(&window, "The TexOwl backend did not answer in time.", &log_path);
+                show_startup_error(&window, "The TypeTeX backend did not answer in time.", &log_path);
                 return;
             }
             std::thread::sleep(Duration::from_millis(250));
@@ -271,7 +272,7 @@ fn wait_and_load(app: AppHandle, window: WebviewWindow, port: u16, log_path: Pat
     });
 }
 
-/// Is this address the splash page or TexOwl's own backend?
+/// Is this address the splash page or TypeTeX's own backend?
 fn is_app_url(url: &Url, port: u16) -> bool {
     match url.scheme() {
         "tauri" | "about" | "data" | "blob" => true,
@@ -319,7 +320,7 @@ fn spawn_update_check(handle: AppHandle) {
         let Ok(Some(update)) = updater.check().await else { return };
 
         let message = format!(
-            "TexOwl {} is available (you have {}).\n\nDownload and install it now? Your projects are kept.",
+            "TypeTeX {} is available (you have {}).\n\nDownload and install it now? Your projects are kept.",
             update.version, update.current_version
         );
         let install = handle
@@ -341,12 +342,12 @@ fn spawn_update_check(handle: AppHandle) {
     });
 }
 
-/// Ask the page to save pending edits now (it sets `window.texowlBeforeUpdate`,
-/// the same window-hook convention as `texowlFilesOpened`), then give it a
+/// Ask the page to save pending edits now (it sets `window.typetexBeforeUpdate`,
+/// the same window-hook convention as `typetexFilesOpened`), then give it a
 /// short, fixed time to do so while the backend is still running.
 async fn let_page_flush(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
-        let _ = window.eval("window.texowlBeforeUpdate && window.texowlBeforeUpdate()");
+        let _ = window.eval("window.typetexBeforeUpdate && window.typetexBeforeUpdate()");
     }
     let _ = tauri::async_runtime::spawn_blocking(|| std::thread::sleep(UPDATE_FLUSH_WAIT)).await;
 }
@@ -354,7 +355,7 @@ async fn let_page_flush(app: &AppHandle) {
 /// Download `update` while the backend keeps serving the page, then let the
 /// page flush its saves, stop the backend and install. If the install fails
 /// the backend is started again, so the app is never left without one.
-/// On success this restarts TexOwl (on Windows the installer ends the
+/// On success this restarts TypeTeX (on Windows the installer ends the
 /// process itself) and does not return.
 async fn download_and_apply_update(app: &AppHandle, update: Update) -> Result<(), String> {
     let bytes = update
@@ -369,7 +370,7 @@ async fn download_and_apply_update(app: &AppHandle, update: Update) -> Result<()
     if let Err(e) = update.install(&bytes) {
         let mut message = format!("The update could not be installed: {e}");
         if let Err(restart) = spawn_backend(app) {
-            message.push_str(&format!("\n\nThe TexOwl backend could not be started again: {restart}"));
+            message.push_str(&format!("\n\nThe TypeTeX backend could not be started again: {restart}"));
         }
         return Err(message);
     }
@@ -377,7 +378,7 @@ async fn download_and_apply_update(app: &AppHandle, update: Update) -> Result<()
 }
 
 // ---------------------------------------------------------------------------
-// Commands for TexOwl's web page (allowed in capabilities/app.json, only for
+// Commands for TypeTeX's web page (allowed in capabilities/app.json, only for
 // the local backend's address).
 
 #[derive(serde::Serialize)]
@@ -398,7 +399,7 @@ fn app_info(app: AppHandle) -> AppInfo {
     }
 }
 
-/// LaTeX files the user opened with TexOwl (double-click, "Open with",
+/// LaTeX files the user opened with TypeTeX (double-click, "Open with",
 /// dropped on the app icon) that the page has not picked up yet.
 struct OpenedFiles(Mutex<Vec<String>>);
 
@@ -441,7 +442,7 @@ fn queue_opened_files(app: &AppHandle, files: Vec<String>) {
         let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();
-        let _ = window.eval("window.texowlFilesOpened && window.texowlFilesOpened()");
+        let _ = window.eval("window.typetexFilesOpened && window.typetexFilesOpened()");
     }
 }
 
@@ -467,14 +468,14 @@ async fn pick_tex_file(app: AppHandle) -> Option<String> {
         .map(|path| plain_path(path).display().to_string())
 }
 
-/// Windows: open Settings > Default apps at TexOwl's page, where the user
-/// makes TexOwl the default for .tex files (Windows lets only the user do
+/// Windows: open Settings > Default apps at TypeTeX's page, where the user
+/// makes TypeTeX the default for .tex files (Windows lets only the user do
 /// that). Other systems: the page shows instructions instead.
 #[tauri::command]
 fn open_default_apps_settings() -> Result<(), String> {
     #[cfg(windows)]
     {
-        tauri_plugin_opener::open_url("ms-settings:defaultapps?registeredAppUser=TexOwl", None::<&str>)
+        tauri_plugin_opener::open_url("ms-settings:defaultapps?registeredAppUser=TypeTeX", None::<&str>)
             .map_err(|e| e.to_string())
     }
     #[cfg(not(windows))]
@@ -537,7 +538,7 @@ async fn check_update(app: AppHandle) -> Result<UpdateInfo, String> {
     })
 }
 
-/// Download and install the newest version, then restart TexOwl.
+/// Download and install the newest version, then restart TypeTeX.
 #[tauri::command]
 async fn install_update(app: AppHandle) -> Result<(), String> {
     let update = app
@@ -546,7 +547,7 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
         .check()
         .await
         .map_err(|e| e.to_string())?
-        .ok_or("TexOwl is already up to date.")?;
+        .ok_or("TypeTeX is already up to date.")?;
     download_and_apply_update(&app, update).await
 }
 
@@ -604,7 +605,7 @@ fn main() {
             let downloads = app.path().download_dir().ok();
 
             let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("TexOwl")
+                .title("TypeTeX")
                 .inner_size(1440.0, 900.0)
                 .min_inner_size(960.0, 620.0)
                 .center()
@@ -668,7 +669,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building TexOwl")
+        .expect("error while building TypeTeX")
         .run(|app, event| match event {
             tauri::RunEvent::Exit => stop_server(app),
             // macOS delivers opened files as an event, at launch and later.

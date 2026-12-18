@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import {
@@ -16,10 +17,10 @@ import {
 } from '../../services/desktop.js';
 import { useDialog } from '../Common/DialogProvider.jsx';
 
-const TEX_CACHE = 'texowl-doctor';
-const UPDATE_KEY = 'texowl-update-available';
-const CHECKLIST_HIDDEN = 'texowl-getting-started-hidden';
-const STARRED = 'texowl-starred';
+const TEX_CACHE = 'typetex-doctor';
+const UPDATE_KEY = 'typetex-update-available';
+const CHECKLIST_HIDDEN = 'typetex-getting-started-hidden';
+const STARRED = 'typetex-starred';
 
 const readStore = (store, key) => { try { return store.getItem(key); } catch { return null; } };
 const writeStore = (store, key, value) => { try { store.setItem(key, value); } catch { /* ignore */ } };
@@ -96,7 +97,7 @@ function ChecklistItem({ done, optional, label, hint, onClick }) {
 
 /**
  * Home page: quick actions, a getting-started checklist for new users, the
- * state of TeX / cloud sync / GitHub / TexOwl itself, and recent projects.
+ * state of TeX / cloud sync / GitHub / TypeTeX itself, and recent projects.
  */
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -127,7 +128,7 @@ export default function DashboardPage() {
   const disconnect = async () => {
     const ok = await dialog.confirm({
       title: 'Disconnect GitHub?',
-      message: `TexOwl forgets the sign-in for @${github?.user?.login} on this computer. Projects you imported stay as they are.\n\nTo revoke TexOwl's access completely, also remove it at github.com → Settings → Applications.`,
+      message: `TypeTeX forgets the sign-in for @${github?.user?.login} on this computer. Projects you imported stay as they are.\n\nTo revoke TypeTeX's access completely, also remove it at github.com → Settings → Applications.`,
       confirmLabel: 'Disconnect',
     });
     if (!ok) return;
@@ -153,12 +154,12 @@ export default function DashboardPage() {
   if (!tex && !texFailed) {
     texCard = { icon: Loader2, spin: true, tone: 'muted', status: 'Checking…', detail: 'Looking for a TeX installation and compiling a test document.' };
   } else if (!tex) {
-    texCard = { icon: AlertTriangle, tone: 'warn', status: 'Not checked', detail: 'TexOwl could not check your TeX installation.' };
+    texCard = { icon: AlertTriangle, tone: 'warn', status: 'Not checked', detail: 'TypeTeX could not check your TeX installation.' };
   } else if (tex.status === 'ready') {
     const dist = [tex.dist?.name, tex.dist?.version].filter(Boolean).join(' ');
     texCard = { icon: CheckCircle2, tone: 'good', status: `${dist || 'TeX'} is ready`, detail: 'Documents compile on this computer.' };
   } else if (tex.status === 'missing') {
-    texCard = { icon: XCircle, tone: 'bad', status: 'TeX is not installed', detail: 'Documents cannot compile until it is. TexOwl can install it for you.' };
+    texCard = { icon: XCircle, tone: 'bad', status: 'TeX is not installed', detail: 'Documents cannot compile until it is. TypeTeX can install it for you.' };
   } else {
     texCard = { icon: AlertTriangle, tone: 'warn', status: 'Needs attention', detail: tex.problems?.[0] || 'Some documents may not compile until this is fixed.' };
   }
@@ -194,7 +195,7 @@ export default function DashboardPage() {
     icon: Github,
     tone: 'good',
     status: `@${github.user?.login}`,
-    detail: `Connected. ${fromGithub} project${fromGithub === 1 ? '' : 's'} imported from GitHub. To push a project, open it and choose Project, Push to GitHub.${github.persistent ? '' : ' Sign-in lasts until TexOwl restarts.'}`,
+    detail: `Connected. ${fromGithub} project${fromGithub === 1 ? '' : 's'} imported from GitHub. To push a project, open it and choose Project, Push to GitHub.${github.persistent ? '' : ' Sign-in lasts until TypeTeX restarts.'}`,
     action: { label: 'Import', onClick: () => openCreate('github') },
     secondary: { label: 'Disconnect', onClick: disconnect },
   } : github?.configured ? {
@@ -203,28 +204,28 @@ export default function DashboardPage() {
     action: { label: 'Connect GitHub', onClick: () => setConnectOpen(true) },
   } : {
     icon: Github, tone: 'muted', status: 'Import from GitHub',
-    detail: 'Bring a public repository into TexOwl. Private ones need an access token.',
+    detail: 'Bring a public repository into TypeTeX. Private ones need an access token.',
     action: { label: 'Import a repository', onClick: () => openCreate('github') },
   };
 
-  // ------------------------------------------------------------- TexOwl --
+  // ------------------------------------------------------------- TypeTeX --
   const appCard = updateVersion ? {
-    icon: RefreshCw, tone: 'warn', status: `TexOwl ${updateVersion === 'new' ? 'update' : updateVersion} is available`,
+    icon: RefreshCw, tone: 'warn', status: `TypeTeX ${updateVersion === 'new' ? 'update' : updateVersion} is available`,
     detail: `You have version ${APP_VERSION}. Updating keeps all your projects.`,
     action: { label: 'Update now', onClick: () => navigate('/app/about') },
   } : {
-    icon: Info, tone: 'muted', status: `TexOwl ${APP_VERSION}`,
+    icon: Info, tone: 'muted', status: `TypeTeX ${APP_VERSION}`,
     detail: 'Report a bug, suggest a feature or check for updates.',
     action: { label: 'About', onClick: () => navigate('/app/about') },
   };
 
   // ---------------------------------------------------------- checklist --
   const steps = [
-    { key: 'tex', done: tex?.status === 'ready', label: 'Set up TeX', hint: 'TexOwl compiles with MiKTeX, TeX Live or MacTeX on your computer.', onClick: () => navigate('/app/setup') },
+    { key: 'tex', done: tex?.status === 'ready', label: 'Set up TeX', hint: 'TypeTeX compiles with MiKTeX, TeX Live or MacTeX on your computer.', onClick: () => navigate('/app/setup') },
     { key: 'project', done: (projects?.length || 0) > 0, label: 'Create your first project', hint: 'Start from a template, upload a .zip or import from GitHub.', onClick: () => openCreate() },
     { key: 'sync', optional: true, done: Boolean(syncRoot), label: 'Choose a sync folder', hint: 'A copy in your cloud drive, readable from any device.', onClick: () => navigate('/app/sync') },
     ...(github?.configured ? [{ key: 'github', optional: true, done: Boolean(github?.connected), label: 'Connect GitHub', hint: 'Import private repositories.', onClick: () => setConnectOpen(true) }] : []),
-    { key: 'star', optional: true, done: starred, label: 'Star TexOwl on GitHub', hint: 'It helps other people find a free LaTeX editor.', onClick: star },
+    { key: 'star', optional: true, done: starred, label: 'Star TypeTeX on GitHub', hint: 'It helps other people find a free LaTeX editor.', onClick: star },
   ];
   const doneCount = steps.filter((s) => s.done).length;
   const ready = projects !== null && sync !== null && (tex || texFailed);
@@ -238,7 +239,7 @@ export default function DashboardPage() {
       {/* Greeting and quick actions */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-ink">Welcome to TexOwl</h1>
+          <h1 className="text-2xl font-bold text-ink">Welcome to TypeTeX</h1>
           <p className="mt-1 text-sm text-muted">
             {projectCount === undefined || projectCount === null
               ? 'Your LaTeX projects, compiled on your own computer.'
@@ -285,7 +286,7 @@ export default function DashboardPage() {
         <StatusCard title="TeX" {...texCard} />
         <StatusCard title="Cloud sync" {...syncCard} />
         <StatusCard title="GitHub" {...githubCard} />
-        <StatusCard title="TexOwl" {...appCard} />
+        <StatusCard title="TypeTeX" {...appCard} />
       </section>
 
       {/* Recent projects */}
@@ -298,7 +299,7 @@ export default function DashboardPage() {
           className="flex w-full items-center gap-3 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-3 text-left text-sm hover:bg-accent/10"
         >
           <Star size={16} className="flex-shrink-0 text-accent" fill="currentColor" />
-          <span className="flex-1 text-muted"><b className="text-ink">Enjoying TexOwl?</b> A star on GitHub helps other students and researchers find it.</span>
+          <span className="flex-1 text-muted"><b className="text-ink">Enjoying TypeTeX?</b> A star on GitHub helps other students and researchers find it.</span>
           <span className="font-semibold text-accent">Star on GitHub</span>
         </button>
       )}

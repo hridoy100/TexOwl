@@ -1,6 +1,7 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-const STORAGE_KEY = 'texowl-split-ratio';
+const STORAGE_KEY = 'typetex-split-ratio';
 const MIN_RATIO = 0.2;
 const MAX_RATIO = 0.8;
 

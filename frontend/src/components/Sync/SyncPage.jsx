@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -33,7 +34,7 @@ function LocationPicker({ detected, current, onSave, saving }) {
 
   // Desktop app: the system's folder dialog instead of typing a path.
   const browse = async () => {
-    const picked = await pickFolder({ title: 'Choose the folder to sync TexOwl projects into', start: custom || undefined });
+    const picked = await pickFolder({ title: 'Choose the folder to sync TypeTeX projects into', start: custom || undefined });
     if (picked) {
       setCustom(picked);
       setSelected('__custom');
@@ -74,7 +75,7 @@ function LocationPicker({ detected, current, onSave, saving }) {
           <input
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
-            placeholder="C:\Users\you\Box\TexOwl"
+            placeholder="C:\Users\you\Box\TypeTeX"
             spellCheck={false}
             className="min-w-0 flex-1 rounded-lg border border-line bg-well px-3 py-2 font-mono text-sm text-ink outline-none focus:border-accent focus:ring-1 focus:ring-accent"
           />
@@ -115,7 +116,7 @@ export default function SyncPage() {
       setData(await getSyncOverview());
       setError(null);
     } catch (err) {
-      setError(errorMessage(err, 'Could not reach the TexOwl backend.'));
+      setError(errorMessage(err, 'Could not reach the TypeTeX backend.'));
     }
   }, []);
 
@@ -149,7 +150,7 @@ export default function SyncPage() {
   const disconnect = () => run('disconnect', async () => {
     const ok = await dialog.confirm({
       title: 'Stop cloud sync?',
-      message: `TexOwl stops updating ${settings.root}. The folder and everything in it stay where they are.`,
+      message: `TypeTeX stops updating ${settings.root}. The folder and everything in it stay where they are.`,
       confirmLabel: 'Stop syncing',
     });
     if (ok) await disconnectSync();
@@ -175,7 +176,7 @@ export default function SyncPage() {
                   <p className="mt-1 text-sm text-muted">
                     {configured
                       ? 'Each project has a readable folder here, named after the project, with its source, the latest PDF and its full history in one file.'
-                      : 'Pick a folder that your OneDrive, Google Drive, Dropbox or Box app keeps in sync. TexOwl keeps a readable copy of each project there and their app uploads it. No account or password is needed in TexOwl.'}
+                      : 'Pick a folder that your OneDrive, Google Drive, Dropbox or Box app keeps in sync. TypeTeX keeps a readable copy of each project there and their app uploads it. No account or password is needed in TypeTeX.'}
                   </p>
                   {configured && (
                     <div className="mt-3 flex items-center gap-2 rounded-lg border border-line bg-well px-3 py-2">
@@ -249,7 +250,7 @@ export default function SyncPage() {
             )}
 
             <p className="text-center text-xs text-muted">
-              Edits made in the folder (on another computer or in the cloud's web page) are never overwritten: TexOwl asks before importing them.
+              Edits made in the folder (on another computer or in the cloud's web page) are never overwritten: TypeTeX asks before importing them.
             </p>
           </>
         )}

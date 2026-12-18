@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
 } from 'react';
@@ -127,7 +128,7 @@ export function DialogProvider({ children }) {
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="texowl-dialog-title"
+            aria-labelledby="typetex-dialog-title"
             className="relative w-full max-w-md overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl outline-none"
           >
             <div className={`h-1 w-full ${danger ? 'bg-danger' : warning ? 'bg-warn' : 'bg-accent'}`} />
@@ -137,7 +138,7 @@ export function DialogProvider({ children }) {
                   <Icon size={20} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 id="texowl-dialog-title" className="text-lg font-bold text-ink">
+                  <h2 id="typetex-dialog-title" className="text-lg font-bold text-ink">
                     {dialog.title}
                   </h2>
                   {dialog.message && (
@@ -159,13 +160,13 @@ export function DialogProvider({ children }) {
               {dialog.type === 'prompt' && (
                 <div className="mt-5">
                   {dialog.label && (
-                    <label htmlFor="texowl-dialog-input" className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-muted">
+                    <label htmlFor="typetex-dialog-input" className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-muted">
                       {dialog.label}
                     </label>
                   )}
                   <input
                     ref={inputRef}
-                    id="texowl-dialog-input"
+                    id="typetex-dialog-input"
                     value={inputValue}
                     placeholder={dialog.placeholder}
                     onChange={(event) => { setInputValue(event.target.value); setValidationError(''); }}

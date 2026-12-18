@@ -1,9 +1,10 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Create projects from outside sources: a .zip (Overleaf download, GitHub
  * archive, any zipped folder), a single .tex file, or a GitHub repository.
  *
  * Every file goes through the same checks as an upload (path, type,
- * contents, project limits). Files TexOwl does not accept are skipped and
+ * contents, project limits). Files TypeTeX does not accept are skipped and
  * reported, never written.
  */
 import fs from 'fs';
@@ -29,7 +30,7 @@ const GIT = process.env.GIT_EXECUTABLE || 'git';
 const importTempDir = path.join(dataDir, 'import-temp');
 const MAX_ARCHIVE_ENTRIES = 20000;
 
-// Types a document may \input or \includegraphics that TexOwl does not keep:
+// Types a document may \input or \includegraphics that TypeTeX does not keep:
 // worth telling the user about. Anything else (scripts, licences, CI files)
 // is counted, not listed.
 const NOTABLE_EXTENSIONS = new Set([
@@ -82,7 +83,7 @@ export function readZipEntries(buffer) {
   const count = buffer.readUInt16LE(eocd + 10);
   const cdOffset = buffer.readUInt32LE(eocd + 16);
   if (count === 0xffff || cdOffset === 0xffffffff) {
-    throw fail(400, 'This zip uses the ZIP64 format, which TexOwl cannot read. Zip the folder again with your system\'s "Compress" command.');
+    throw fail(400, 'This zip uses the ZIP64 format, which TypeTeX cannot read. Zip the folder again with your system\'s "Compress" command.');
   }
   if (count > MAX_ARCHIVE_ENTRIES) throw fail(413, `The zip has more than ${MAX_ARCHIVE_ENTRIES} entries.`);
 
@@ -176,10 +177,10 @@ export function selectProjectFiles(candidates) {
 
     bytes += buffer.length;
     if (accepted.length + 1 > FILE_LIMITS.maxProjectFiles) {
-      throw fail(413, `This project has more than ${FILE_LIMITS.maxProjectFiles} files, TexOwl's limit for one project.`);
+      throw fail(413, `This project has more than ${FILE_LIMITS.maxProjectFiles} files, TypeTeX's limit for one project.`);
     }
     if (bytes > FILE_LIMITS.maxProjectBytes) {
-      throw fail(413, `This project is larger than ${Math.floor(FILE_LIMITS.maxProjectBytes / 1024 / 1024)} MB, TexOwl's limit for one project.`);
+      throw fail(413, `This project is larger than ${Math.floor(FILE_LIMITS.maxProjectBytes / 1024 / 1024)} MB, TypeTeX's limit for one project.`);
     }
     seen.add(key);
     for (const parent of parents) folders.add(parent);
@@ -381,14 +382,14 @@ function gitError(stderr, source, auth) {
     return fail(400, `The branch "${source.ref}" does not exist in ${source.owner}/${source.repo}.`);
   }
   if (/Could not resolve host|unable to access.*(Failed to connect|timed out)/i.test(text)) {
-    return fail(503, 'TexOwl could not reach github.com. Check your internet connection.');
+    return fail(503, 'TypeTeX could not reach github.com. Check your internet connection.');
   }
   if (/not found|could not read Username|Authentication failed|terminal prompts disabled|403|401/i.test(text)) {
     return fail(404, auth === 'token'
       ? `GitHub did not allow access to ${source.owner}/${source.repo} with that token. Check the name, and that the token can read this repository's contents.`
       : auth === 'account'
-        ? `${source.owner}/${source.repo} was not found, or your GitHub account cannot read it. Check the name, and that the repository's organisation allows TexOwl.`
-        : `${source.owner}/${source.repo} was not found. If it is private, connect your GitHub account in TexOwl or add an access token.`);
+        ? `${source.owner}/${source.repo} was not found, or your GitHub account cannot read it. Check the name, and that the repository's organisation allows TypeTeX.`
+        : `${source.owner}/${source.repo} was not found. If it is private, connect your GitHub account in TypeTeX or add an access token.`);
   }
   return fail(502, `Git could not download the repository. ${text.split('\n').filter(Boolean).slice(-1)[0] || ''}`.trim());
 }
@@ -434,7 +435,7 @@ export async function importGithub({ url, branch, token, name, compiler, locatio
     try {
       await execFileAsync(GIT, args, { env, windowsHide: true, timeout: 180000, maxBuffer: 4 * 1024 * 1024 });
     } catch (e) {
-      if (e.code === 'ENOENT') throw fail(500, 'Git is not installed, so TexOwl cannot download repositories.');
+      if (e.code === 'ENOENT') throw fail(500, 'Git is not installed, so TypeTeX cannot download repositories.');
       if (e.killed) throw fail(504, 'Downloading the repository took longer than 3 minutes.');
       throw gitError(secret ? String(e.stderr || '').split(secret).join('***') : e.stderr, source, pasted ? 'token' : accountToken ? 'account' : null);
     }

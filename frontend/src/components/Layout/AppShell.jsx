@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useState } from 'react';
 import Header from './Header.jsx';
 import useTheme from '../../hooks/useTheme.js';
@@ -8,8 +9,8 @@ export default function AppShell({ children }) {
 
   useEffect(() => {
     const handleFocusMode = (event) => setFocusMode(Boolean(event.detail?.active));
-    window.addEventListener('texowl:focus-mode-change', handleFocusMode);
-    return () => window.removeEventListener('texowl:focus-mode-change', handleFocusMode);
+    window.addEventListener('typetex:focus-mode-change', handleFocusMode);
+    return () => window.removeEventListener('typetex:focus-mode-change', handleFocusMode);
   }, []);
 
   return (

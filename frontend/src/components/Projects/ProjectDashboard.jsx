@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import {
@@ -46,7 +47,7 @@ export default function ProjectDashboard({ mode = 'recent', onLoaded }) {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState(() => {
-    try { return localStorage.getItem('texowl-project-sort') || 'modified'; } catch { return 'modified'; }
+    try { return localStorage.getItem('typetex-project-sort') || 'modified'; } catch { return 'modified'; }
   });
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export default function ProjectDashboard({ mode = 'recent', onLoaded }) {
 
   const changeSort = (value) => {
     setSort(value);
-    try { localStorage.setItem('texowl-project-sort', value); } catch { /* ignore */ }
+    try { localStorage.setItem('typetex-project-sort', value); } catch { /* ignore */ }
   };
 
   const searching = Boolean(query.trim());
@@ -83,9 +84,9 @@ export default function ProjectDashboard({ mode = 'recent', onLoaded }) {
     // A project saved in a folder the user chose is only removed from the
     // list; its folder and files stay where they are.
     const confirmed = await dialog.confirm(project.location ? {
-      title: 'Remove project from TexOwl?',
-      message: `“${project.name}” will be removed from your project list, and its history in TexOwl is deleted.\n\nThe folder and its files stay on your computer:\n${project.location}`,
-      confirmLabel: 'Remove from TexOwl',
+      title: 'Remove project from TypeTeX?',
+      message: `“${project.name}” will be removed from your project list, and its history in TypeTeX is deleted.\n\nThe folder and its files stay on your computer:\n${project.location}`,
+      confirmLabel: 'Remove from TypeTeX',
       tone: 'danger',
     } : {
       title: 'Delete project?',
@@ -102,7 +103,7 @@ export default function ProjectDashboard({ mode = 'recent', onLoaded }) {
         return next;
       });
     } catch (err) {
-      await dialog.alert({ title: 'Project not deleted', message: err.response?.data?.message || 'TexOwl could not delete this project.', tone: 'danger' });
+      await dialog.alert({ title: 'Project not deleted', message: err.response?.data?.message || 'TypeTeX could not delete this project.', tone: 'danger' });
     }
   };
 
@@ -112,7 +113,7 @@ export default function ProjectDashboard({ mode = 'recent', onLoaded }) {
       const res = await api.post(`/projects/${id}/duplicate`);
       if (res.data?.data?.id) navigate(`/app/editor/${res.data.data.id}`);
     } catch (err) {
-      await dialog.alert({ title: 'Project not duplicated', message: err.response?.data?.message || 'TexOwl could not duplicate this project.', tone: 'danger' });
+      await dialog.alert({ title: 'Project not duplicated', message: err.response?.data?.message || 'TypeTeX could not duplicate this project.', tone: 'danger' });
     }
   };
 

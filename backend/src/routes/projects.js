@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import express from 'express';
 import db from '../db/database.js';
 import { v4 as uuidv4 } from 'uuid';
@@ -54,8 +55,8 @@ router.get('/:id', validateProject, (req, res) => {
   res.json({ data: req.project });
 });
 
-// A folder chosen by the user is outside TexOwl's data directory, so only
-// TexOwl's own page may ask for one.
+// A folder chosen by the user is outside TypeTeX's data directory, so only
+// TypeTeX's own page may ask for one.
 const localWhenLocation = (req, res, next) => (
   req.body?.location ? requireLocalAction(req, res, next) : next()
 );
@@ -192,7 +193,7 @@ router.post('/import/github', requireLocalAction, async (req, res, next) => {
 });
 
 // POST /api/projects/open-file - a .tex file opened from the computer
-// ("Open with TexOwl"). { path, mode: 'auto' | 'copy' } -> { data: project, file }
+// ("Open with TypeTeX"). { path, mode: 'auto' | 'copy' } -> { data: project, file }
 router.post('/open-file', requireLocalAction, async (req, res, next) => {
   try {
     const { path: filePath, mode } = req.body || {};
@@ -265,7 +266,7 @@ router.put('/:id', validateProject, (req, res, next) => {
 });
 
 // DELETE /api/projects/:id - delete project, its files, and build artifacts.
-// A project saved in a folder the user chose is only removed from TexOwl:
+// A project saved in a folder the user chose is only removed from TypeTeX:
 // that folder and its files are never deleted.
 router.delete('/:id', validateProjectRecord, async (req, res, next) => {
   const { id } = req.project;
@@ -286,7 +287,7 @@ router.delete('/:id', validateProjectRecord, async (req, res, next) => {
     // either works for the whole folder or, while a program still holds a
     // file in it (Windows), fails and leaves the project exactly as it was.
     // Removing the list entry first used to leave the files behind with no
-    // way to delete them from TexOwl.
+    // way to delete them from TypeTeX.
     const folder = projectPath(id);
     const aside = `${folder}.deleting-${Date.now()}`;
     let setAside = false;
@@ -420,7 +421,7 @@ router.get('/:id/pdf', validateProject, (req, res) => {
     if (req.accepts(['json', 'html']) === 'html') {
       return res.status(404).type('html').send('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         + '<meta name="color-scheme" content="light dark"><title>No PDF yet</title></head>'
-        + '<body><h1>No PDF yet</h1><p>This project has not been compiled. Compile it in TexOwl, then try again.</p></body></html>');
+        + '<body><h1>No PDF yet</h1><p>This project has not been compiled. Compile it in TypeTeX, then try again.</p></body></html>');
     }
     return res.status(404).json({ error: true, message: 'PDF not found. Please compile the project first.' });
   }

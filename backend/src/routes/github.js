@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import express from 'express';
 import { requireLocalAction } from '../middleware/localAction.js';
 import {
@@ -7,7 +8,7 @@ import {
 const router = express.Router();
 const route = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
-// Everything here concerns the user's GitHub account: only TexOwl's own page may ask.
+// Everything here concerns the user's GitHub account: only TypeTeX's own page may ask.
 router.use(requireLocalAction);
 
 /** GET /api/github  → { configured, connected, user, persistent } */

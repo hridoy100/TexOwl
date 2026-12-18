@@ -1,7 +1,8 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import React from 'react';
 
 /**
- * TexOwl file-type icons, "Solid color" set.
+ * TypeTeX file-type icons, "Solid color" set.
  *
  * Each file is a solid page in its type color with the glyph cut out of it.
  * Colors come from the --ft-* tokens in src/index.css, which match the

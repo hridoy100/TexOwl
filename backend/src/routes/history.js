@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -113,7 +114,7 @@ router.get('/:revision/diff', asyncRoute(async (req, res) => {
 
 router.get('/:revision/download', asyncRoute(async (req, res, next) => {
   const archive = await createRevisionArchive(req.project.id, req.params.revision);
-  res.download(archive, `texowl-${req.params.revision.slice(0, 8)}.zip`, (error) => {
+  res.download(archive, `typetex-${req.params.revision.slice(0, 8)}.zip`, (error) => {
     fs.rmSync(archive, { force: true });
     if (error) next(error);
   });

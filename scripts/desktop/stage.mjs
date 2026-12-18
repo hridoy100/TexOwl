@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Stage everything the desktop app ships besides the Tauri shell:
  *
@@ -9,7 +10,7 @@
  *     git/       (Windows only: portable Git for history and GitHub import)
  *     third-party/ (licences of bundled programs)
  *   build/desktop/installer-terms.txt  -> terms shown by the Windows installer
- *   src-tauri/binaries/texowl-node-<target-triple>[.exe]   (Node runtime)
+ *   src-tauri/binaries/typetex-node-<target-triple>[.exe]   (Node runtime)
  *
  * Usage: node scripts/desktop/stage.mjs [--target <rust-target-triple>]
  * Without --target the triple comes from TAURI_ENV_TARGET_TRIPLE or the host.
@@ -121,7 +122,7 @@ async function stageNode(triple, target) {
   run(tar, ['-xf', archivePath, '-C', extractDir, target.binary, licence]);
 
   fs.mkdirSync(BINARIES, { recursive: true });
-  const dest = path.join(BINARIES, `texowl-node-${triple}${target.exe}`);
+  const dest = path.join(BINARIES, `typetex-node-${triple}${target.exe}`);
   fs.copyFileSync(path.join(extractDir, target.binary), dest);
   fs.chmodSync(dest, 0o755);
   fs.mkdirSync(path.join(APP, 'third-party'), { recursive: true });
@@ -142,7 +143,7 @@ async function stageGit(target) {
     .map((p) => path.join(dest, p)).find((p) => fs.existsSync(p));
   if (licence) fs.copyFileSync(licence, path.join(APP, 'third-party', 'Git-for-Windows-LICENSE.txt'));
 
-  // TexOwl only uses local history and token-based GitHub imports (which set
+  // TypeTeX only uses local history and token-based GitHub imports (which set
   // their own credential.helper), so Git Credential Manager and its UI
   // libraries (~52 MB) are not needed. Drop them and stop Git looking for it.
   const bin = path.join(dest, 'ucrt64', 'bin');
@@ -238,7 +239,7 @@ function stageFrontend() {
   copy('frontend/dist', 'frontend/dist');
 }
 
-/** Terms page of the Windows installer: TexOwl's terms, then the full AGPL. */
+/** Terms page of the Windows installer: TypeTeX's terms, then the full AGPL. */
 function stageInstallerTerms() {
   const terms = fs.readFileSync(path.join(ROOT, 'src-tauri', 'installer', 'TERMS.txt'), 'utf8');
   const licence = fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8');

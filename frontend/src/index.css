@@ -1,9 +1,10 @@
+/* TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================================================
-   TexOwl design tokens: "Mercury Dusk"
+   TypeTeX design tokens: "Mercury Dusk"
    Default (night): soft charcoal with a faint violet cast.
    Light:           cool white surfaces, same periwinkle accent.
    Accent:          periwinkle #5B6CF0 at night, #4F5FE3 in light.

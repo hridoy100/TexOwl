@@ -1,5 +1,6 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
- * Projects saved in a folder the user chose, and TexOwl without Git.
+ * Projects saved in a folder the user chose, and TypeTeX without Git.
  *
  * Starts the real server twice with isolated data folders: once normally,
  * once with Git made unavailable.
@@ -35,7 +36,7 @@ async function startServer(port, name, extraEnv = {}) {
   const call = async (url, { method = 'GET', body, local = true } = {}) => {
     const resp = await fetch(`${base}${url}`, {
       method,
-      headers: { 'Content-Type': 'application/json', ...(local ? { 'X-TexOwl': '1' } : {}) },
+      headers: { 'Content-Type': 'application/json', ...(local ? { 'X-TypeTeX': '1' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
     const text = await resp.text();
@@ -59,7 +60,7 @@ test('a project can live in a folder the user chose, and removing it keeps the f
   const papers = path.join(home, 'My Papers');
   fs.mkdirSync(papers, { recursive: true });
 
-  // Only TexOwl's own page may write outside the data folder.
+  // Only TypeTeX's own page may write outside the data folder.
   const foreign = await call('/projects', { method: 'POST', local: false, body: { name: 'Thesis', location: papers } });
   assert.equal(foreign.status, 403);
 
@@ -75,7 +76,7 @@ test('a project can live in a folder the user chose, and removing it keeps the f
   assert.equal(second.status, 201, JSON.stringify(second.body));
   assert.equal(path.resolve(second.body.data.location), path.resolve(`${folder} (2)`));
 
-  // Edits made outside TexOwl show up, and TexOwl's saves land in the folder.
+  // Edits made outside TypeTeX show up, and TypeTeX's saves land in the folder.
   fs.writeFileSync(path.join(folder, 'notes.tex'), 'Outside edit');
   const tree = await call(`/projects/${project.id}/files`);
   assert.ok(JSON.stringify(tree.body).includes('notes.tex'));
@@ -91,7 +92,7 @@ test('a project can live in a folder the user chose, and removing it keeps the f
   assert.ok(fs.existsSync(path.join(folder, 'notes.tex')));
 });
 
-test('a chosen folder must exist, be absolute and lie outside TexOwl\'s data folder', async () => {
+test('a chosen folder must exist, be absolute and lie outside TypeTeX\'s data folder', async () => {
   const { call, dataDir } = await startServer(3795, 'invalid');
   const relative = await call('/projects', { method: 'POST', body: { name: 'A', location: 'papers' } });
   assert.equal(relative.status, 400);
@@ -103,7 +104,7 @@ test('a chosen folder must exist, be absolute and lie outside TexOwl\'s data fol
 
   const insideData = await call('/projects', { method: 'POST', body: { name: 'A', location: dataDir } });
   assert.equal(insideData.status, 400);
-  assert.match(insideData.body.message, /outside TexOwl/);
+  assert.match(insideData.body.message, /outside TypeTeX/);
 });
 
 test('without Git, projects still work and history explains what is missing', async () => {

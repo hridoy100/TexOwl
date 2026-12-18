@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 /**
  * Shared constants between frontend and backend.
  * Import in both: import { MAX_TEXT_FILE_SIZE } from '../../shared/constants.js';
@@ -12,9 +13,12 @@ export const LATEX_TIMEOUT = 60000;          // 60 seconds
 export const MAX_CONCURRENT_COMPILES = 2;
 export const COMPILE_LOG_MAX_LENGTH = 5000;  // chars stored in DB
 
-// "Sign in with GitHub": Client ID of the TexOwl OAuth App (device flow
+// "Sign in with GitHub": Client ID of the TypeTeX OAuth App (device flow
 // enabled). A Client ID is public, not a secret. Empty: sign-in is hidden.
-export const GITHUB_CLIENT_ID = 'Ov23livVrrMzVSzjZ9qB';
+// TODO(TypeTeX): register a TypeTeX OAuth App on GitHub and put its Client ID
+// here. The upstream TexOwl app's ID was removed so sign-in never shows the
+// TexOwl name. Until then, set TYPETEX_GITHUB_CLIENT_ID to test sign-in.
+export const GITHUB_CLIENT_ID = '';
 
 // Supported compilers
 export const COMPILERS = ['pdflatex', 'xelatex', 'lualatex'];

@@ -1,3 +1,4 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -8,7 +9,7 @@ import {
 import useTheme from '../../hooks/useTheme.js';
 import { useSettingsStore } from '../../store/settingsStore.js';
 import { useDialog } from '../Common/DialogProvider.jsx';
-import TexOwlLogo from '../Brand/TexOwlLogo.jsx';
+import TypeTeXLogo from '../Brand/TypeTeXLogo.jsx';
 import SyncMenu from '../Sync/SyncMenu.jsx';
 import api from '../../services/api.js';
 import { BUG_URL, FEATURE_URL } from '../../services/desktop.js';
@@ -83,7 +84,7 @@ export default function Header() {
   // Text typed just now is written first, so a copy or a download of the
   // project holds it (the editor sets this while a project is open).
   const saveFirst = async () => {
-    try { await window.texowlBeforeUpdate?.(); } catch { /* the copy is made from what is on disk */ }
+    try { await window.typetexBeforeUpdate?.(); } catch { /* the copy is made from what is on disk */ }
   };
 
   const duplicateProject = async () => {
@@ -94,7 +95,7 @@ export default function Header() {
     } catch (error) {
       await dialog.alert({
         title: 'Project not duplicated',
-        message: error.response?.data?.message || 'TexOwl could not make a copy of this project.',
+        message: error.response?.data?.message || 'TypeTeX could not make a copy of this project.',
         tone: 'danger',
       });
     }
@@ -102,16 +103,16 @@ export default function Header() {
 
   const menus = useMemo(() => ({
     File: [
-      { label: 'New file', icon: <FilePlus size={14} />, onClick: () => dispatchEditorEvent('texowl:new-file') },
-      { label: 'New folder', icon: <FolderPlus size={14} />, onClick: () => dispatchEditorEvent('texowl:new-folder') },
-      { label: 'Add files or folder', icon: <Upload size={14} />, onClick: () => dispatchEditorEvent('texowl:upload-file') },
+      { label: 'New file', icon: <FilePlus size={14} />, onClick: () => dispatchEditorEvent('typetex:new-file') },
+      { label: 'New folder', icon: <FolderPlus size={14} />, onClick: () => dispatchEditorEvent('typetex:new-folder') },
+      { label: 'Add files or folder', icon: <Upload size={14} />, onClick: () => dispatchEditorEvent('typetex:upload-file') },
       { divider: true },
       { label: 'Download project source', icon: <FileArchive size={14} />, onClick: async () => { await saveFirst(); window.open(`${api.defaults.baseURL}/projects/${id}/zip`, '_blank'); } },
       { label: 'Download compiled PDF', icon: <FileType size={14} />, onClick: () => window.open(`${api.defaults.baseURL}/projects/${id}/pdf?download=1`, '_blank') },
     ],
     View: [
-      { label: 'Toggle file panel', icon: <Menu size={14} />, onClick: () => dispatchEditorEvent('texowl:toggle-sidebar') },
-      { label: 'Find in active file', icon: <FileSearch size={14} />, shortcut: 'Ctrl F', onClick: () => dispatchEditorEvent('texowl:search-editor') },
+      { label: 'Toggle file panel', icon: <Menu size={14} />, onClick: () => dispatchEditorEvent('typetex:toggle-sidebar') },
+      { label: 'Find in active file', icon: <FileSearch size={14} />, shortcut: 'Ctrl F', onClick: () => dispatchEditorEvent('typetex:search-editor') },
       { label: 'Word wrap', icon: <WrapText size={14} />, checked: wordWrap, onClick: () => setWordWrap(!wordWrap) },
       { divider: true },
       { label: 'Increase editor text', icon: <ZoomIn size={14} />, onClick: () => setFontSize(Math.min(24, fontSize + 1)) },
@@ -119,11 +120,11 @@ export default function Header() {
       { label: isDark ? 'Use Porcelain appearance' : 'Use Midnight Harbor appearance', icon: isDark ? <Sun size={14} /> : <Moon size={14} />, onClick: toggleTheme },
     ],
     Project: [
-      { label: 'Compile document', icon: <Play size={14} />, shortcut: 'Ctrl Enter', onClick: () => dispatchEditorEvent('texowl:compile') },
-      { label: 'Recompile from scratch', icon: <RefreshCw size={14} />, onClick: () => dispatchEditorEvent('texowl:compile', { clean: true }) },
-      { label: 'Project settings', icon: <Settings size={14} />, onClick: () => dispatchEditorEvent('texowl:project-settings') },
+      { label: 'Compile document', icon: <Play size={14} />, shortcut: 'Ctrl Enter', onClick: () => dispatchEditorEvent('typetex:compile') },
+      { label: 'Recompile from scratch', icon: <RefreshCw size={14} />, onClick: () => dispatchEditorEvent('typetex:compile', { clean: true }) },
+      { label: 'Project settings', icon: <Settings size={14} />, onClick: () => dispatchEditorEvent('typetex:project-settings') },
       { divider: true },
-      { label: 'Word count', icon: <ChartBar size={14} />, onClick: () => dispatchEditorEvent('texowl:request-word-count') },
+      { label: 'Word count', icon: <ChartBar size={14} />, onClick: () => dispatchEditorEvent('typetex:request-word-count') },
       { label: 'Make a project copy', icon: <Copy size={14} />, onClick: duplicateProject },
       { divider: true },
       { label: 'Push to GitHub', icon: <Github size={14} />, onClick: () => dispatchEditorEvent(GITHUB_PUSH_EVENT) },
@@ -147,15 +148,15 @@ export default function Header() {
       { label: 'Report a bug', icon: <Bug size={14} />, onClick: () => window.open(BUG_URL, '_blank', 'noopener,noreferrer') },
       { label: 'Request a feature', icon: <Lightbulb size={14} />, onClick: () => window.open(FEATURE_URL, '_blank', 'noopener,noreferrer') },
       // Version, licence and the AGPL notices live on the About page.
-      { label: 'About TexOwl', icon: <HelpCircle size={14} />, onClick: () => navigate('/app/about') },
+      { label: 'About TypeTeX', icon: <HelpCircle size={14} />, onClick: () => navigate('/app/about') },
     ],
   }), [dialog, duplicateProject, fontSize, id, isDark, navigate, setFontSize, setWordWrap, toggleTheme, wordWrap]);
 
   return (
     <header className="relative z-50 flex h-14 flex-shrink-0 items-center justify-between border-b border-line bg-chrome px-4">
       <div className="flex items-center gap-4">
-        <Link to="/app/dashboard" className="group flex items-center text-ink transition-opacity hover:opacity-80" aria-label="TexOwl dashboard">
-          <TexOwlLogo className="h-8 w-auto" />
+        <Link to="/app/dashboard" className="group flex items-center text-ink transition-opacity hover:opacity-80" aria-label="TypeTeX dashboard">
+          <TypeTeXLogo className="h-8 w-auto" />
         </Link>
 
         {id && (

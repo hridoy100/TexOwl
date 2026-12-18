@@ -1,6 +1,7 @@
+// TypeTeX: modified from TexOwl (https://github.com/MatilyLabs/TexOwl), 2026-12-18: renamed to TypeTeX. See CHANGES.md.
 import { linter } from '@codemirror/lint';
 
-const DIAGNOSTIC_SOURCE = 'TexOwl syntax';
+const DIAGNOSTIC_SOURCE = 'TypeTeX syntax';
 const LITERAL_ENVIRONMENTS = new Set([
   'verbatim', 'verbatim*', 'Verbatim', 'BVerbatim', 'LVerbatim',
   'lstlisting', 'minted', 'comment', 'filecontents', 'filecontents*',
