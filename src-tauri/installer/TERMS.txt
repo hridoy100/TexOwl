@@ -2,7 +2,7 @@ TYPETEX - TERMS OF USE
 
 TypeTeX
 Copyright (C) 2026 the TypeTeX contributors
-https://github.com/hridoy100/TexOwl
+https://github.com/hridoy100/TypeTeX
 
 Based on TexOwl by Ripon Chandra Malo and Matily
 https://github.com/MatilyLabs/TexOwl
@@ -59,4 +59,4 @@ Please read these terms. By installing or using TypeTeX you agree to them.
    product names are trademarks of their owners. TypeTeX is an independent
    project and is not affiliated with or endorsed by Overleaf.
 
-Questions or problems: https://github.com/hridoy100/TexOwl/issues
+Questions or problems: https://github.com/hridoy100/TypeTeX/issues

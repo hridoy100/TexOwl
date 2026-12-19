@@ -7,19 +7,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Windows-Setup.exe"><img src="assets/buttons/get-windows.svg" alt="Download TypeTeX for Windows x64 (EXE installer)" width="200" height="53"></a>
-  <a href="https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Mac-AppleSilicon.dmg"><img src="assets/buttons/get-mac-apple-silicon.svg" alt="Download TypeTeX for Mac with Apple Silicon (DMG)" width="200" height="53"></a>
-  <a href="https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Mac-Intel.dmg"><img src="assets/buttons/get-mac-intel.svg" alt="Download TypeTeX for Mac with Intel (DMG)" width="200" height="53"></a>
-  <a href="https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Linux.AppImage"><img src="assets/buttons/get-linux.svg" alt="Download TypeTeX for Linux x64 (AppImage)" width="200" height="53"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Windows-Setup.exe"><img src="assets/buttons/get-windows.svg" alt="Download TypeTeX for Windows x64 (EXE installer)" width="200" height="53"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Mac-AppleSilicon.dmg"><img src="assets/buttons/get-mac-apple-silicon.svg" alt="Download TypeTeX for Mac with Apple Silicon (DMG)" width="200" height="53"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Mac-Intel.dmg"><img src="assets/buttons/get-mac-intel.svg" alt="Download TypeTeX for Mac with Intel (DMG)" width="200" height="53"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Linux.AppImage"><img src="assets/buttons/get-linux.svg" alt="Download TypeTeX for Linux x64 (AppImage)" width="200" height="53"></a>
 </p>
 
-<p align="center"><sub>Free forever · No account · Works offline · <a href="#download">All downloads</a> · <a href="https://github.com/hridoy100/TexOwl/releases/latest">Release notes</a> · <a href="#frequently-asked-questions">FAQ</a></sub></p>
+<p align="center"><sub>Free forever · No account · Works offline · <a href="#download">All downloads</a> · <a href="https://github.com/hridoy100/TypeTeX/releases/latest">Release notes</a> · <a href="#frequently-asked-questions">FAQ</a></sub></p>
 
 <p align="center">
-  <a href="https://github.com/hridoy100/TexOwl/releases/latest"><img src="https://img.shields.io/github/v/release/hridoy100/TexOwl?style=for-the-badge&color=5B6CF0&label=Release" alt="Latest release"></a>
-  <a href="https://github.com/hridoy100/TexOwl/releases"><img src="https://img.shields.io/github/downloads/hridoy100/TexOwl/total?style=for-the-badge&color=1C9C82&label=Downloads" alt="Total downloads"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/releases/latest"><img src="https://img.shields.io/github/v/release/hridoy100/TypeTeX?style=for-the-badge&color=5B6CF0&label=Release" alt="Latest release"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/releases"><img src="https://img.shields.io/github/downloads/hridoy100/TypeTeX/total?style=for-the-badge&color=1C9C82&label=Downloads" alt="Total downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-C99A45?style=for-the-badge" alt="GNU AGPL v3 license"></a>
-  <a href="https://github.com/hridoy100/TexOwl/stargazers"><img src="https://img.shields.io/github/stars/hridoy100/TexOwl?style=for-the-badge&color=3A3A48&label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/hridoy100/TypeTeX/stargazers"><img src="https://img.shields.io/github/stars/hridoy100/TypeTeX?style=for-the-badge&color=3A3A48&label=Stars" alt="GitHub stars"></a>
 </p>
 
 # TypeTeX: free, offline LaTeX editor and Overleaf alternative
@@ -146,10 +146,10 @@ Long documents get slow to compile, and the slow part is usually the figures. Ty
 
 | Your computer | Download | Notes |
 |---|---|---|
-| **Windows** 10 / 11 | [TypeTeX-Windows-Setup.exe](https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Windows-Setup.exe) | Installer |
-| **Mac** with Apple Silicon (M1, M2, M3, M4) | [TypeTeX-Mac-AppleSilicon.dmg](https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Mac-AppleSilicon.dmg) | Macs from late 2020 onward. Not sure? Apple menu → About This Mac → "Chip" |
-| **Mac** with Intel | [TypeTeX-Mac-Intel.dmg](https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Mac-Intel.dmg) | Older Macs with an Intel processor |
-| **Linux** x64 | [TypeTeX-Linux.AppImage](https://github.com/hridoy100/TexOwl/releases/latest/download/TypeTeX-Linux.AppImage) | Any distribution: make it executable, then run |
+| **Windows** 10 / 11 | [TypeTeX-Windows-Setup.exe](https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Windows-Setup.exe) | Installer |
+| **Mac** with Apple Silicon (M1, M2, M3, M4) | [TypeTeX-Mac-AppleSilicon.dmg](https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Mac-AppleSilicon.dmg) | Macs from late 2020 onward. Not sure? Apple menu → About This Mac → "Chip" |
+| **Mac** with Intel | [TypeTeX-Mac-Intel.dmg](https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Mac-Intel.dmg) | Older Macs with an Intel processor |
+| **Linux** x64 | [TypeTeX-Linux.AppImage](https://github.com/hridoy100/TypeTeX/releases/latest/download/TypeTeX-Linux.AppImage) | Any distribution: make it executable, then run |
 
 The Windows installer is code-signed. The Mac apps are signed with an Apple Developer ID and notarized by Apple.
 
@@ -221,7 +221,7 @@ Both are free and work offline. TypeTeX looks and works like Overleaf (project d
 Requirements: Node.js 18 or newer and a TeX distribution with latexmk.
 
 ```bash
-git clone https://github.com/hridoy100/TexOwl.git
+git clone https://github.com/hridoy100/TypeTeX.git
 cd typetex
 npm run setup   # installs dependencies, builds the app, checks your TeX setup
 npm start       # open http://localhost:3001

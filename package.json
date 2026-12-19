@@ -22,7 +22,7 @@
   "engines": {
     "node": ">=18"
   },
-  "homepage": "https://github.com/hridoy100/TexOwl#readme",
+  "homepage": "https://github.com/hridoy100/TypeTeX#readme",
   "keywords": [
     "latex",
     "latex-editor",

@@ -27,7 +27,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO = os.environ.get("GH_REPO", "hridoy100/TexOwl")
+REPO = os.environ.get("GH_REPO", "hridoy100/TypeTeX")
 UPDATER_TAG = "updater-packages"
 DL = f"https://github.com/{REPO}/releases/download/"
 

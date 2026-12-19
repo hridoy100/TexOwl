@@ -96,7 +96,7 @@ export default function AboutPage() {
   useEffect(() => {
     getAppInfo().then(setInfo);
     check();
-    fetch('https://api.github.com/repos/hridoy100/TexOwl', { headers: { Accept: 'application/vnd.github+json' } })
+    fetch('https://api.github.com/repos/hridoy100/TypeTeX', { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : null))
       .then((repo) => repo && setStars(repo.stargazers_count))
       .catch(() => {});

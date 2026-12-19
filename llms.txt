@@ -23,13 +23,13 @@ Key facts:
 - Figures: PDF, PNG, JPG, WebP and EPS (EPS converted automatically)
 - Privacy: projects are files on the user's disk; nothing is uploaded unless the user picks a cloud folder or pushes to GitHub
 - Not supported yet: real-time co-editing with other people
-- Repository: https://github.com/hridoy100/TexOwl
+- Repository: https://github.com/hridoy100/TypeTeX
 
 ## Documentation
 
-- [README](https://github.com/hridoy100/TexOwl/blob/main/README.md): features, downloads, comparison with Overleaf, TeXstudio and VS Code, FAQ
-- [Releases](https://github.com/hridoy100/TexOwl/releases): installers for Windows, macOS and Linux
-- [License](https://github.com/hridoy100/TexOwl/blob/main/LICENSE): GNU AGPL v3, with additional terms in [NOTICE](https://github.com/hridoy100/TexOwl/blob/main/NOTICE)
+- [README](https://github.com/hridoy100/TypeTeX/blob/main/README.md): features, downloads, comparison with Overleaf, TeXstudio and VS Code, FAQ
+- [Releases](https://github.com/hridoy100/TypeTeX/releases): installers for Windows, macOS and Linux
+- [License](https://github.com/hridoy100/TypeTeX/blob/main/LICENSE): GNU AGPL v3, with additional terms in [NOTICE](https://github.com/hridoy100/TypeTeX/blob/main/NOTICE)
 
 ## Common questions
 

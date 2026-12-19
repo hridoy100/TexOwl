@@ -10,7 +10,7 @@ authors:
     given-names: "Ripon Chandra"
   - name: "Matily"
     website: "https://matily.org"
-repository-code: "https://github.com/hridoy100/TexOwl"
+repository-code: "https://github.com/hridoy100/TypeTeX"
 license: AGPL-3.0-only
 version: 1.0.3
 date-released: 2026-12-08

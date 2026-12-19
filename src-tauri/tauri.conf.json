@@ -17,7 +17,7 @@
     "active": true,
     "targets": "all",
     "publisher": "TypeTeX",
-    "homepage": "https://github.com/hridoy100/TexOwl",
+    "homepage": "https://github.com/hridoy100/TypeTeX",
     "copyright": "Copyright © 2026 the TypeTeX contributors. Based on TexOwl, copyright © 2026 Ripon Chandra Malo and Matily. GNU AGPL v3.",
     "license": "AGPL-3.0-only",
     "licenseFile": "../build/desktop/installer-terms.txt",

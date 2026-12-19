@@ -27,7 +27,7 @@ files that cannot hold a comment are listed below.
   key is `Software\TypeTeX\TypeTeX`, and the keychain entry uses the new app ID.
   TypeTeX therefore keeps its data separately from an installed TexOwl.
 - **Links.** Source, release, update and issue links point to the TypeTeX
-  repository at https://github.com/hridoy100/TexOwl.
+  repository at https://github.com/hridoy100/TypeTeX.
 - **Environment variables.** Settings are read from `TYPETEX_*` variables. Old
   `TEXOWL_*` variables still work (`backend/src/config/legacyEnv.js`).
 - **Project history.** New history checkpoints are written with

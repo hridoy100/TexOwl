@@ -9,7 +9,7 @@
 
 /* global __APP_VERSION__ */
 export const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0';
-export const REPO_URL = 'https://github.com/hridoy100/TexOwl';
+export const REPO_URL = 'https://github.com/hridoy100/TypeTeX';
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const BUG_URL = `${REPO_URL}/issues/new?labels=bug&title=${encodeURIComponent('Bug: ')}`;
 export const FEATURE_URL = `${REPO_URL}/issues/new?labels=enhancement&title=${encodeURIComponent('Feature request: ')}`;
@@ -71,7 +71,7 @@ export async function checkForUpdate() {
       return { available: info.available, version: info.version, notes: info.notes, canInstall: info.available, url: RELEASES_URL };
     }
   }
-  const resp = await fetch('https://api.github.com/repos/hridoy100/TexOwl/releases/latest', {
+  const resp = await fetch('https://api.github.com/repos/hridoy100/TypeTeX/releases/latest', {
     headers: { Accept: 'application/vnd.github+json' },
   });
   if (resp.status === 404) return { available: false, version: null, notes: null, canInstall: false, url: RELEASES_URL };
